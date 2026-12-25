@@ -33,7 +33,7 @@ HAND = {  # text found in the host -> channel id prefix
 }
 LANG_FIX = {"NHKWorldJapan.jp": ("eng",)}  # the open list has these wrong
 # Feeds a broadcaster makes for one licensed partner, not for the public
-PARTNER = re.compile(r"ptnr|partner|syndicat|yupp|samsung|xiaomi|mitv|tatasky|tataplay|airtel|jiotv|rakuten|roku|firetv|plutotv|waves|prasar", re.I)
+PARTNER = re.compile(r"ptnr|partner|syndicat|yupp|samsung|xiaomi|abpmitv|tatasky|tataplay|airtel|jiotv|rakuten|roku|firetv|plutotv|waves|prasar", re.I)
 GENRE = {
     "news": "News", "weather": "News", "business": "Business", "music": "Music", "religious": "Faith",
     "entertainment": "Entertainment", "comedy": "Entertainment", "interactive": "Entertainment",
@@ -143,7 +143,7 @@ def main():
                 continue
             if re.search(r"[?&][^=]*(token|hdnts|exp|hmac|sig|auth|key)[^=]*=", url, re.I):
                 continue
-            if PARTNER.search(url):
+            if PARTNER.search(url.split("?")[0]):
                 continue
             how = source(url, ch)
             if not how:
@@ -163,7 +163,7 @@ def main():
         old = [k for k in groups if k[0] == y["id"]]
         key = old[0] if old else (y["id"], tuple(y["l"]))
         g = groups.setdefault(key, dict(ch=ch, feed=main_feed.get(y["id"]) or {"timezones": "Asia/Kolkata"}, s=[]))
-        g["s"].append(["yt:" + y["yt"], 0, 0, "youtube"])
+        g["s"].append([f"yt:{y['yt']}|{y['who']}", 0, 0, "youtube"])
 
     many = collections.Counter(cid for cid, _ in groups)
     out = []

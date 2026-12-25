@@ -1,1 +1,16 @@
-[]
+[
+{"id": "24News.in", "yt": "UCup3etEdjyF1L3sRbU-rKLw", "who": "24", "n": "24 News", "l": ["mal"], "w": "https://www.twentyfournews.com/"},
+{"id": "MediaOne.in", "yt": "UC-f7r46JhYv78q5pGrO6ivA", "who": "mediaone", "n": "Media One", "l": ["mal"], "w": "https://www.mediaoneonline.com/"},
+{"id": "MathrubhumiNews.in", "yt": "UCwXrBBZnIh2ER4lal6WbAHw", "who": "mathrubhumi", "n": "Mathrubhumi News", "l": ["mal"], "w": "https://tv.mathrubhumi.com/"},
+{"id": "AsianetNews.in", "yt": "UCf8w5m0YsRa8MHQ5bwSGmbw", "who": "asianet", "n": "Asianet News", "l": ["mal"], "w": "https://www.asianetnews.com/"},
+{"id": "ManoramaNews.in", "yt": "UCP0uG-mcMImgKnJz-VjJZmQ", "who": "manorama", "n": "Manorama News", "l": ["mal"], "w": "https://www.manoramanews.com"},
+{"id": "News18Kerala.in", "yt": "UC-mMi78WJST4N5o8_i1FoXw", "who": "news18", "n": "News18 Kerala", "l": ["mal"], "w": "https://malayalam.news18.com/"},
+{"id": "JaihindTV.in", "yt": "UChtWcZy3HqvIypuk9787POA", "who": "jaihind", "n": "Jaihind TV", "l": ["mal"], "w": "https://jaihindtv.in/"},
+{"id": "PolimerNews.in", "yt": "UC8Z-VjXBtDJTvq6aqkIskPg", "who": "polimer", "n": "Polimer News", "l": ["tam"], "w": "https://polimernews.com/"},
+{"id": "News7Tamil.in", "yt": "UC2f4w_ppqHplvjiNaoTAK9w", "who": "news7", "n": "News 7 Tamil", "l": ["tam"], "w": "https://www.news7tamil.live/"},
+{"id": "News18TamilNadu.in", "yt": "UCat88i6_rELqI_prwvjspRA", "who": "news18", "n": "News18 Tamil Nadu", "l": ["tam"], "w": "https://tamil.news18.com/"},
+{"id": "TV9Kannada.in", "yt": "UC8dnBi4WUErqYQHZ4PfsLTg", "who": "tv9", "n": "TV9 Kannada", "l": ["kan"], "w": "https://tv9kannada.com/"},
+{"id": "TV5Kannada.in", "yt": "UCpzsmNuUEmod64DGgBDPO-Q", "who": "tv5", "n": "TV5 Kannada", "l": ["kan"], "w": "https://tv5kannada.com/"},
+{"id": "NewsFirstKannada.in", "yt": "UCFRlIV1mX-traJb5fd7S3nw", "who": "newsfirst", "n": "NewsFirst Kannada", "l": ["kan"], "w": "https://newsfirstlive.com/"},
+{"id": "AsianetSuvarnaNews.in", "yt": "UCjElJyiXmQXnWmceQ1JyKrA", "who": "suvarna", "n": "Asianet Suvarna News", "l": ["kan"], "w": "https://kannada.asianetnews.com/"}
+]
