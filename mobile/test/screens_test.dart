@@ -1,0 +1,146 @@
+@Tags(['screens'])
+library;
+
+import 'package:channelhop/look.dart';
+import 'package:channelhop/state.dart';
+import 'package:channelhop/ui/home.dart';
+import 'package:channelhop/ui/shell.dart';
+import 'package:channelhop/ui/tube.dart';
+import 'package:channelhop/watch.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fakes.dart';
+
+/// Pictures of the main screens, for looking at. Made in CI with --update-goldens.
+void main() {
+  setUpAll(() async {
+    TubeView.enabled = false;
+    for (final (family, file) in const [('Archivo', 'Archivo'), ('ArchivoExt', 'ArchivoExt')]) {
+      await (FontLoader(family)
+            ..addFont(rootBundle.load('assets/fonts/$file.ttf'))
+            ..addFont(rootBundle.load('assets/fonts/$file-Italic.ttf')))
+          .load();
+    }
+  });
+
+  Future<(AppState, Watch)> boot(WidgetTester tester, {Size size = const Size(390, 844), Map<String, Object> kept = const {}, double text = 1}) async {
+    tester.view
+      ..physicalSize = size * 2
+      ..devicePixelRatio = 2
+      ..padding = const FakeViewPadding(top: 72, bottom: 36);
+    tester.platformDispatcher.textScaleFactorTestValue = text;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    final app = await tester.runAsync(() => makeApp(kept: kept)) as AppState, w = makeWatch(app);
+    await tester.runAsync(() => Earth.load(app, width: 2048));
+    await tester.pumpWidget(ChannelhopApp(app: app, watch: w, pictures: w.pictures));
+    await tester.pump();
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    return (app, w);
+  }
+
+  Future<void> shot(WidgetTester tester, String name) => expectLater(find.byType(MaterialApp), matchesGoldenFile('out/$name.png'));
+  Future<void> rest(WidgetTester tester) async {
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> close(WidgetTester tester, Watch w) async {
+    w.stop();
+    await tester.pumpWidget(const SizedBox());
+    w.dispose();
+    await tester.pump(const Duration(seconds: 12));
+  }
+
+  testWidgets('home', (tester) async {
+    final (app, w) = await boot(tester);
+    await shot(tester, '1-home');
+    final page = find.byType(Scrollable).first;
+    for (final (i, n) in const ['2-home', '3-home', '4-home'].indexed) {
+      await tester.drag(page, Offset(0, i == 0 ? -640 : -700));
+      await rest(tester);
+      await shot(tester, n);
+    }
+    expect(app.playing, greaterThan(400));
+    await close(tester, w);
+  });
+
+  testWidgets('live, mini player and lost', (tester) async {
+    final (app, w) = await boot(tester);
+    final row = app.starters.where((c) => !c.feeds.any((f) => f.tube)).toList();
+    app.line('start', app.starters);
+    w.play(row[0]);
+    app.go(const Spot('live'));
+    await rest(tester);
+    await shot(tester, '5-live');
+    await tester.pump(const Duration(seconds: 4));
+    app.go(const Spot('browse'));
+    await rest(tester);
+    await shot(tester, '6-browse-mini');
+    app.go(const Spot('live'));
+    w
+      ..phase = Phase.lost
+      ..message = 'This station isn’t answering right now. Hopping to the next one.'
+      ..link = 'https://www.example.org/live';
+    app.setShelf('home');
+    await rest(tester);
+    await shot(tester, '7-lost');
+    final tube = app.fromCountry('IN').firstWhere((c) => c.feeds.any((f) => f.tube));
+    w.play(tube);
+    w.tubeOn();
+    await rest(tester);
+    await shot(tester, '8-youtube');
+    await close(tester, w);
+  });
+
+  testWidgets('browse and sets', (tester) async {
+    final (app, w) = await boot(tester);
+    app.go(const Spot('browse'));
+    await rest(tester);
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -900));
+    await rest(tester);
+    await shot(tester, '9-languages');
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -2300));
+    await rest(tester);
+    await shot(tester, '10-countries');
+    for (final (n, f) in const [('11-kannada', {'lang': 'kan'}), ('12-evening', {'time': 'evening'}), ('13-music', {'genre': 'Music'}), ('14-india', {'country': 'IN'})]) {
+      app.go(Spot('set', f));
+      await rest(tester);
+      await shot(tester, n);
+    }
+    app.back();
+    expect(app.page.filters, {'genre': 'Music'});
+    await close(tester, w);
+  });
+
+  testWidgets('my dial', (tester) async {
+    final (app, w) = await boot(tester);
+    app.fillDial();
+    app.go(const Spot('mine'));
+    await rest(tester);
+    await shot(tester, '15-dial');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -1100));
+    await rest(tester);
+    await shot(tester, '16-settings');
+    await close(tester, w);
+  });
+
+  testWidgets('small phone with large text, and a phone on its side', (tester) async {
+    final (app, w) = await boot(tester, size: const Size(360, 640), text: 1.6);
+    await shot(tester, '17-small');
+    w.play(app.starters.firstWhere((c) => !c.feeds.any((f) => f.tube)));
+    app.go(const Spot('live'));
+    await rest(tester);
+    await shot(tester, '18-small-live');
+    tester.view.physicalSize = const Size(844, 390) * 2;
+    await rest(tester);
+    await shot(tester, '19-side');
+    expect(Hue.ground.a, 1);
+    await close(tester, w);
+  });
+}

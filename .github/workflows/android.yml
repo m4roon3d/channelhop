@@ -1,0 +1,137 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, android]
+    paths: ['mobile/**', '.github/workflows/android.yml', '.github/scripts/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Bring in last night's tested channel list
+        run: |
+          mkdir -p /tmp/ci
+          cp ../channels.json ../world.json assets/
+          if curl -fsSL --retry 3 -o /tmp/tested.json https://m4roon3d.github.io/channelhop/channels.json && python3 -c "import json;assert json.load(open('/tmp/tested.json'))[0]['checked']"; then
+            cp /tmp/tested.json assets/channels.json
+          else
+            echo "::warning::Using the untested list from the repo"
+          fi
+      - run: flutter --version | tee /tmp/ci/version.txt
+      - run: flutter pub get 2>&1 | tee /tmp/ci/pub.txt
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos 2>&1 | tee /tmp/ci/analyze.txt
+      - name: Test
+        run: flutter test 2>&1 | tee /tmp/ci/test.txt
+      - name: Pictures of the screens
+        if: github.ref != 'refs/heads/main'
+        run: |
+          flutter test --run-skipped --tags screens --update-goldens test/screens_test.dart 2>&1 | tee /tmp/ci/screens.txt
+          cp test/out/*.png /tmp/ci/
+      - name: Scan from here
+        if: github.ref != 'refs/heads/main'
+        continue-on-error: true
+        run: timeout 400 dart run tool/scan_here.dart 2>&1 | tee /tmp/ci/scan.txt
+      - name: Release signing key (from repository secrets, if set)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PW: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/channelhop-release.jks
+            printf 'storeFile=channelhop-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PW" "$KEY_ALIAS" "$KEY_PW" > android/key.properties
+            echo "SIGNING=release" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the APK is signed with a throwaway key, so updates need an uninstall first."
+            echo "SIGNING=throwaway" >> "$GITHUB_ENV"
+          fi
+      - name: Build APK
+        run: flutter build apk --release --build-number=${{ github.run_number }} 2>&1 | tee /tmp/ci/build.txt
+      - name: Check signature and icons
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          T=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          { "$T/apksigner" verify --print-certs "$APK" | head -4; echo "Signed with: $SIGNING key"; ls -la "$APK"; "$T/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdk|native-code"; } | tee /tmp/ci/apk.txt
+          RES=$("$T/aapt2" dump resources "$APK")
+          for n in ic_stat_channelhop audio_service_play_arrow audio_service_pause audio_service_skip_next audio_service_skip_previous audio_service_stop; do
+            echo "$RES" | grep "drawable/$n\b" > /dev/null || { echo "::error::drawable/$n missing from the APK"; exit 1; }
+          done
+          cp "$APK" "$GITHUB_WORKSPACE/channelhop-android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channelhop-android-apk
+          path: channelhop-android.apk
+          if-no-files-found: error
+      - name: Share results
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          cd /tmp/ci && git init -q -b ci-build && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-build
+      - name: Publish release (main only)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          gh release create "android-v${VERSION}-${{ github.run_number }}" "$GITHUB_WORKSPACE/channelhop-android.apk" \
+            --title "channelhop for Android ${VERSION} (build ${{ github.run_number }})" \
+            --notes "Download channelhop-android.apk on your phone and open it. Allow installs from your browser if asked. Signed with the ${SIGNING} key." \
+            --latest
+
+  device:
+    needs: build
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: channelhop-android-apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Watch real channels on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none
+          script: bash .github/scripts/android_probe.sh
+      - name: Share results
+        if: always()
+        run: |
+          mkdir -p /tmp/ci && cd /tmp/ci && git init -q -b ci-device && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-device

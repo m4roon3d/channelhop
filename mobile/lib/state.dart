@@ -1,0 +1,436 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import 'data.dart';
+import 'device.dart';
+import 'idents.dart';
+import 'scan.dart';
+import 'sun.dart';
+
+/// A place in the app: home, live, browse, mine, or a set of channels under one or more filters.
+class Spot {
+  const Spot(this.view, [this.filters = const {}]);
+  final String view;
+
+  /// genre, country, lang or time, to its value. The first is the page's subject.
+  final Map<String, String> filters;
+  String get key => '$view$filters';
+}
+
+/// A part of the day, and how its picture is painted.
+class PartOfDay {
+  const PartOfDay(this.key, this.name, this.from, this.to, this.sky, this.earth, this.orb, this.ink, this.under, this.top);
+  final String key, name;
+  final int from, to, sky, earth, orb, ink, under;
+  final double top;
+}
+
+const partsOfDay = [
+  PartOfDay('morning', 'Breakfast', 5, 11, 0xFFFFC3A0, 0xFFE88D7A, 0xFFFFF2DC, 0xFF3A1020, 0xFF3A1020, 56),
+  PartOfDay('midday', 'Daytime', 11, 17, 0xFF8FD0FF, 0xFF2F7FD0, 0xFFFFFBE2, 0xFF0C1840, 0xFFFFFFFF, 32),
+  PartOfDay('evening', 'Evening', 17, 22, 0xFFF0708A, 0xFF6A2A6E, 0xFFFFD0A8, 0xFFFFFFFF, 0xFFFFFFFF, 60),
+  PartOfDay('late', 'Late night', 22, 29, 0xFF16245C, 0xFF0A1236, 0xFFE9EDFF, 0xFFFFFFFF, 0xFFC9D4FF, 32),
+];
+
+/// A numbered run of channels to hop through.
+class Lineup {
+  const Lineup(this.key, this.channels);
+  final String key;
+  final List<Channel> channels;
+}
+
+String fold(String s) {
+  const from = 'àáâãäåçèéêëìíîïñòóôõöøùúûüýÿšžčćđğışţłńśźżąęėīūāēōțș', to = 'aaaaaaceeeeiiiinoooooouuuuyyszccdgistlnszzaeeiuaeots';
+  final b = StringBuffer();
+  for (final r in s.toLowerCase().runes) {
+    final c = String.fromCharCode(r), i = from.indexOf(c);
+    if (r >= 0x300 && r <= 0x36F) continue;
+    b.write(i < 0 ? c : to[i]);
+  }
+  return b.toString();
+}
+
+/// Everything the app knows: the channels, what plays here, your presets, and where you are in the app.
+class AppState extends ChangeNotifier {
+  AppState(this.prefs, this.world, Catalogue c, {DateTime Function()? clock}) : now = clock ?? DateTime.now, cat = c {
+    saved = prefs.getStringList('saved') ?? [];
+    recent = prefs.getStringList('recent') ?? [];
+    pictures = prefs.getBool('pictures') ?? true;
+    leaving = Leaving.values[(prefs.getInt('leaving') ?? 0).clamp(0, 2)];
+    later = DateTime.fromMillisecondsSinceEpoch(prefs.getInt('later') ?? 0);
+    try {
+      _own = [for (final j in jsonDecode(prefs.getString('own') ?? '[]') as List) Channel(j as Map<String, dynamic>)];
+      _miss = (jsonDecode(prefs.getString('miss') ?? '{}') as Map<String, dynamic>).cast();
+      final s = prefs.getString('scan');
+      if (s != null) scan = ScanResult.fromJson(jsonDecode(s) as Map<String, dynamic>);
+      if (scan?.fresh == false) scan = null;
+    } catch (_) {}
+    adopt(c);
+  }
+
+  final SharedPreferences prefs;
+  final World world;
+  final DateTime Function() now;
+  Catalogue cat;
+
+  List<Channel> all = [];
+  Map<String, Channel> _by = {};
+  late List<String> saved, recent;
+  List<Channel> _own = [];
+  Map<String, int> _miss = {};
+  ScanResult? scan;
+  late bool pictures;
+  late Leaving leaving;
+  late DateTime later;
+
+  /// The country this phone is in, as the list spells it. Empty when unknown.
+  String home = '';
+
+  void _keep(String k, Object v) => prefs.setString(k, jsonEncode(v));
+
+  // ---- the list ----
+
+  /// Takes a channel list: numbers the channels and gives neighbours different colours.
+  void adopt(Catalogue c) {
+    cat = c;
+    all = [...c.channels, ..._own];
+    _by = {for (final x in all) x.id: x};
+    _clock.clear();
+    int order(Channel a, Channel b) => a.local == b.local ? a.name.compareTo(b.name) : (a.local ? 1 : -1);
+    final groups = <String, List<Channel>>{};
+    for (final x in all) {
+      (groups[x.genres.firstOrNull ?? 'General'] ??= []).add(x);
+    }
+    for (final (i, id) in starting.indexed) {
+      _by[id]?.tint = i;
+    }
+    for (final (i, g) in genreNames.indexed) {
+      final l = groups[g] ?? [];
+      l.sort(order);
+      for (final (n, x) in l.indexed) {
+        x.no = 100 * (i + 1) + n + 1;
+      }
+      final places = <String>[...{for (final x in spread(l)) x.country}], seen = <String, int>{};
+      for (final x in l) {
+        if (x.tint != null) continue;
+        final n = seen[x.country] = (seen[x.country] ?? -1) + 1;
+        x.tint = n + math.max(0, places.indexOf(x.country));
+      }
+    }
+    Ident.forget();
+    notifyListeners();
+  }
+
+  Channel? by(String id) => _by[id];
+
+  void setHome(String zone, String network) {
+    final z = zone.replaceAll('Calcutta', 'Kolkata'), n = network == 'GB' ? 'UK' : network;
+    home = cat.countries.containsKey(n) ? n : all.where((c) => c.zone == z && !c.own).firstOrNull?.country ?? '';
+    notifyListeners();
+  }
+
+  // ---- what plays here ----
+
+  bool _good(Channel c, Feed f) {
+    if (f.tube || f.mark == 1 || f.mark == 2 || (f.mark == null && !f.inCountry)) return true;
+    return c.country == home && (f.mark == 3 || f.mark == null);
+  }
+
+  bool alive(Channel c) {
+    if (c.own) return true;
+    if (now().millisecondsSinceEpoch - (_miss[c.id] ?? 0) < Duration.millisecondsPerDay) return false;
+    if (scan?.ok.containsKey(c.id) ?? false) return true;
+    if (scan?.no.contains(c.id) ?? false) return c.feeds.any((f) => f.tube);
+    return c.feeds.any((f) => _good(c, f));
+  }
+
+  /// On air, but only for viewers in its own country.
+  bool locked(Channel c) => !alive(c) && c.country != home && c.feeds.any((f) => f.inCountry || f.mark == 3);
+
+  /// Best feed first: the one the scan found, then those that passed last night.
+  List<Feed> ranked(Channel c) {
+    int s(Feed f) => (scan?.ok[c.id] == f.url ? 8 : 0) + (f.mark == 1 ? 4 : f.mark == 2 ? 3 : 0) + (f.tube ? 1 : 0);
+    final l = [for (final (i, f) in c.feeds.indexed) (i, f)]..sort((a, b) => s(b.$2) != s(a.$2) ? s(b.$2) - s(a.$2) : a.$1 - b.$1);
+    return [for (final x in l) x.$2];
+  }
+
+  /// Leaves a channel out of the lists for a day.
+  void missed(Channel c) {
+    if (c.own) return;
+    final t = now().millisecondsSinceEpoch;
+    _miss[c.id] = t;
+    _miss.removeWhere((_, at) => t - at > Duration.millisecondsPerDay);
+    _keep('miss', _miss);
+    notifyListeners();
+  }
+
+  void answered(Channel c) {
+    if (_miss.remove(c.id) == null) return;
+    _keep('miss', _miss);
+    notifyListeners();
+  }
+
+  void finishScan(ScanResult r) {
+    scan = r;
+    _miss.clear();
+    _keep('scan', r.toJson());
+    _keep('miss', _miss);
+    notifyListeners();
+  }
+
+  int get playing => all.where((c) => !c.own && alive(c)).length;
+
+  // ---- names and clocks ----
+
+  String land(Channel c) => c.own ? 'Your playlist' : countryName(c.country);
+  String countryName(String code) => cat.countries[code]?.$1 ?? code;
+  String tongue(String l) => cat.languages[l] ?? l;
+  String sub(Channel c) => c.local && c.country != home && !(scan?.ok.containsKey(c.id) ?? false) ? '${land(c)} only' : [land(c), if (c.langs.isNotEmpty) tongue(c.langs[0])].where((x) => x.isNotEmpty).join(', ');
+
+  final _clock = <String, String>{};
+  void tick() {
+    _clock.clear();
+    notifyListeners();
+  }
+
+  String clock(String zone) => _clock[zone] ??= () {
+    try {
+      final t = tz.TZDateTime.from(now(), tz.getLocation(zone));
+      return '${'${t.hour}'.padLeft(2, '0')}:${'${t.minute}'.padLeft(2, '0')}';
+    } catch (_) {
+      return '';
+    }
+  }();
+  int _hour(Channel c) => int.tryParse(clock(c.zone).split(':').first) ?? 12;
+  bool inPart(Channel c, String key) {
+    final p = partsOfDay.firstWhere((p) => p.key == key), h = _hour(c);
+    return (h >= p.from && h < p.to) || (h + 24 >= p.from && h + 24 < p.to);
+  }
+
+  // ---- lists ----
+
+  Map<String, int> count(Iterable<String> Function(Channel c) of, [Iterable<Channel>? from]) {
+    final m = <String, int>{};
+    for (final c in from ?? all) {
+      if (!alive(c)) continue;
+      for (final k in of(c)) {
+        m[k] = (m[k] ?? 0) + 1;
+      }
+    }
+    return m;
+  }
+
+  /// One from each country in turn, so no country fills a row.
+  List<Channel> spread(Iterable<Channel> from) {
+    final m = <String, List<Channel>>{};
+    final open = [for (final c in from) if (alive(c)) c];
+    for (final c in [...open.where((c) => !c.local), ...open.where((c) => c.local)]) {
+      (m[c.country] ??= []).add(c);
+    }
+    final rows = [...m.values.where((l) => !l[0].local), ...m.values.where((l) => l[0].local)], out = <Channel>[];
+    for (var i = 0; out.length < open.length; i++) {
+      for (final r in rows) {
+        if (i < r.length) out.add(r[i]);
+      }
+    }
+    return out;
+  }
+
+  List<Channel> openFirst(Iterable<Channel> l) => [...l.where((c) => !c.local), ...l.where((c) => c.local)];
+  List<Channel> get dial => [for (final i in saved) ?_by[i]];
+  List<Channel> get lately => [for (final i in recent) ?_by[i]];
+  List<Channel> get starters => [for (final i in starting) if (_by[i] case final c? when alive(c)) c];
+  List<Channel> fromCountry(String code) => openFirst(all.where((c) => c.country == code && alive(c)));
+
+  /// The lists down the side of the guide.
+  List<(String, String)> get guideLists => [
+    if (saved.isNotEmpty) ('dial', 'My dial'),
+    ('start', 'Start here'),
+    if (home.isNotEmpty) ('home', countryName(home)),
+    if (lineup.key == 'list' && lineup.channels.isNotEmpty) ('list', 'Your last list'),
+    for (final g in genreNames) (g, g),
+  ];
+
+  List<Channel> listOf(String key) => switch (key) {
+    'dial' => dial,
+    'start' => starters,
+    'home' => fromCountry(home),
+    'list' => lineup.key == 'list' ? lineup.channels : const [],
+    _ => openFirst((all.where((c) => alive(c) && c.genres.contains(key)).toList()..sort((a, b) => a.no - b.no))),
+  };
+
+  /// What channel up and down move through.
+  Lineup lineup = const Lineup('start', []);
+  String shelf = 'start';
+  void line(String key, List<Channel> l) {
+    lineup = Lineup(key, l);
+    shelf = key;
+    notifyListeners();
+  }
+
+  void setShelf(String key) {
+    shelf = key;
+    notifyListeners();
+  }
+
+  Channel? neighbour(Channel cur, int step) {
+    bool on(Channel c) => c == cur || alive(c);
+    var a = [for (final c in lineup.channels.length > 1 && lineup.channels.contains(cur) ? lineup.channels : listOf(shelf)) if (on(c)) c];
+    if (!a.contains(cur) || a.length < 2) a = [for (final c in all) if (on(c)) c];
+    return a.length < 2 ? null : a[(a.indexOf(cur) + step) % a.length];
+  }
+
+  Channel? surprise(Channel? cur) {
+    final a = [for (final c in all) if (alive(c) && !c.local && c != cur) c];
+    return a.isEmpty ? null : a[math.Random().nextInt(a.length)];
+  }
+
+  int number(Channel c) {
+    final i = saved.indexOf(c.id);
+    return i >= 0 ? i + 1 : c.no;
+  }
+
+  // ---- filters ----
+
+  bool _passes(Channel c, String kind, String v) => switch (kind) {
+    'genre' => c.genres.contains(v),
+    'country' => c.country == v,
+    'lang' => c.langs.contains(v),
+    _ => inPart(c, v),
+  };
+  List<Channel> matching(Map<String, String> f) => [for (final c in all) if (alive(c) && f.entries.every((e) => _passes(c, e.key, e.value))) c];
+  String label(String kind, String v) => switch (kind) {
+    'genre' => v,
+    'country' => countryName(v),
+    'lang' => tongue(v),
+    _ => partsOfDay.firstWhere((p) => p.key == v).name,
+  };
+
+  final _words = <String, String>{};
+  List<Channel> find(String q) {
+    final want = fold(q.trim()), w = want.split(RegExp(r'\s+'));
+    final hit = [
+      for (final c in all)
+        if (alive(c) && w.every((_words[c.id] ??= fold([c.name, land(c), for (final l in c.langs) '${tongue(l)} ${world.native[l]?.$1 ?? ''}', ...c.genres].join(' '))).contains)) c,
+    ];
+    int score(Channel c) => (fold(c.name).startsWith(want) ? 0 : 2) + (c.local ? 1 : 0);
+    return hit..sort((a, b) => score(a) != score(b) ? score(a) - score(b) : a.no - b.no);
+  }
+
+  // ---- the tour ----
+
+  /// Cities in the order the sun leaves them.
+  List<Stop> get stops {
+    final t = now();
+    double due(Stop s) {
+      final h = Dusk.at(s.la, s.lo, t)?.to ?? 24;
+      return h > 23.2 ? h - 24 : h;
+    }
+
+    return [for (final s in tour) if (_by[s.id] case final c? when alive(c)) (due(s), s)].sortedBy((x) => x.$1).map((x) => x.$2).toList();
+  }
+
+  // ---- your things ----
+
+  void toggleSaved(Channel c) {
+    saved.contains(c.id) ? saved.remove(c.id) : saved.add(c.id);
+    _keepSaved();
+  }
+
+  void moveSaved(String id, int by) {
+    final i = saved.indexOf(id);
+    if (i < 0) return;
+    if (by == 0) {
+      saved.removeAt(i);
+    } else if (i + by >= 0 && i + by < saved.length) {
+      saved[i] = saved[i + by];
+      saved[i + by] = id;
+    }
+    _keepSaved();
+  }
+
+  void fillDial() {
+    saved = [for (final c in starters) c.id];
+    _keepSaved();
+  }
+
+  void _keepSaved() {
+    prefs.setStringList('saved', saved);
+    notifyListeners();
+  }
+
+  void watched(Channel c) {
+    recent = [c.id, ...recent.where((i) => i != c.id)].take(14).toList();
+    prefs.setStringList('recent', recent);
+  }
+
+  int addPlaylist(String text, String zone) {
+    final found = readPlaylist(text);
+    for (final (name, url) in found) {
+      final id = 'own:$url';
+      if (!_by.containsKey(id)) _own.add(Channel({'id': id, 'n': name, 'g': ['Your channels'], 'z': zone, 's': [[url, 0, 0]], 'own': 1}));
+      if (!saved.contains(id)) saved.add(id);
+    }
+    if (found.isNotEmpty) {
+      _keep('own', [for (final c in _own) c.toJson()]);
+      prefs.setStringList('saved', saved);
+      adopt(cat);
+    }
+    return found.length;
+  }
+
+  void setPictures(bool v) {
+    pictures = v;
+    prefs.setBool('pictures', v);
+    notifyListeners();
+  }
+
+  void setLeaving(Leaving v) {
+    leaving = v;
+    prefs.setInt('leaving', v.index);
+    notifyListeners();
+  }
+
+  bool get askToScan => scan == null && now().difference(later).inDays >= 3;
+  void notNow() {
+    later = now();
+    prefs.setInt('later', later.millisecondsSinceEpoch);
+    notifyListeners();
+  }
+
+  // ---- pages ----
+
+  final pages = <Spot>[const Spot('home')];
+  Spot get page => pages.last;
+
+  /// Tabs start afresh; everything else can be backed out of.
+  void go(Spot p) {
+    if (p.key == page.key) return;
+    if (p.view == 'home') pages.clear();
+    pages.removeWhere((x) => x.key == p.key);
+    pages.add(p);
+    if (pages.first.view != 'home') pages.insert(0, const Spot('home'));
+    notifyListeners();
+  }
+
+  void refine(Map<String, String> f) {
+    pages.last = Spot('set', f);
+    notifyListeners();
+  }
+
+  bool back() {
+    if (pages.length < 2) return false;
+    pages.removeLast();
+    notifyListeners();
+    return true;
+  }
+}
+
+extension SortedBy<T> on Iterable<T> {
+  List<T> sortedBy(num Function(T x) key) => toList()..sort((a, b) => key(a).compareTo(key(b)));
+}

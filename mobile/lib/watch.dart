@@ -1,0 +1,370 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:audio_service/audio_service.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:video_player/video_player.dart';
+
+import 'data.dart';
+import 'device.dart';
+import 'idents.dart';
+import 'net.dart';
+import 'pictures.dart';
+import 'state.dart';
+
+enum Phase { idle, tuning, on, lost }
+
+/// Opens video. The real one is the phone's own player; tests use a stand-in.
+typedef Opener = VideoPlayerController Function(Feed f);
+
+VideoPlayerController openVideo(Feed f) => VideoPlayerController.networkUrl(
+  Uri.parse(f.url),
+  formatHint: RegExp(r'\.mpd(\?|$)').hasMatch(f.url)
+      ? VideoFormat.dash
+      : RegExp(r'\.(mp4|webm)(\?|$)').hasMatch(f.url)
+      ? VideoFormat.other
+      : VideoFormat.hls,
+  videoPlayerOptions: VideoPlayerOptions(allowBackgroundPlayback: true),
+);
+
+/// What is on, and everything the remote control does to it.
+class Watch extends ChangeNotifier with WidgetsBindingObserver {
+  Watch(this.app, this.device, this.pictures, {this.open = openVideo, this.patience = const Duration(seconds: 15)}) {
+    device.onWindow = _window;
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  final AppState app;
+  final Device device;
+  final Pictures pictures;
+  final Opener open;
+  final Duration patience;
+  Remote? remote;
+
+  Channel? cur;
+  Phase phase = Phase.idle;
+  VideoPlayerController? video;
+
+  /// The feed being tried, its place in the list, and the whole list, best first.
+  List<Feed> feeds = [];
+  int at = 0;
+  Feed? get feed => at < feeds.length ? feeds[at] : null;
+  bool get tube => phase != Phase.lost && (feed?.tube ?? false);
+
+  /// Why nothing is showing, and where else to watch it.
+  String message = '';
+  String link = '';
+
+  bool muted = false, paused = false, small = false, full = false;
+  int sleep = 0;
+  int _turn = 0, _hop = 0, _hops = 0;
+  bool _refused = false;
+  Timer? _wait, _sleep, _next;
+
+  bool get playing => phase == Phase.on && !paused;
+
+  // ---- tuning ----
+
+  void play(Channel c, {int hop = 0}) {
+    _hop = hop;
+    _next?.cancel();
+    cur = c;
+    feeds = app.ranked(c);
+    app.watched(c);
+    pictures.paused = true;
+    paused = false;
+    _refused = false;
+    device.allowNotifications();
+    unawaited(_tune(0));
+  }
+
+  void pick(int i) => unawaited(_tune(i));
+
+  Future<void> _drop() async {
+    _wait?.cancel();
+    final v = video;
+    video = null;
+    v?.removeListener(_look);
+    await v?.dispose();
+  }
+
+  Future<void> _tune(int i) async {
+    final me = ++_turn, c = cur!;
+    unawaited(_drop());
+    at = i;
+    message = link = '';
+    if (i >= feeds.length) return _lost(c, me);
+    phase = Phase.tuning;
+    _tell();
+    if (feeds[i].tube) return; // The page in the player reports back through tubeOn and tubeLost
+    final v = open(feeds[i]);
+    void fail() {
+      if (me == _turn) unawaited(_failed(i));
+    }
+
+    _wait = Timer(patience, fail);
+    try {
+      await v.initialize();
+      if (me != _turn) return unawaited(v.dispose());
+      video = v..addListener(_look);
+      await v.setVolume(muted ? 0 : 1);
+      await v.play();
+      _tell();
+    } catch (_) {
+      unawaited(v.dispose());
+      fail();
+    }
+  }
+
+  Duration _seen = Duration.zero;
+  DateTime _again = DateTime(2000);
+  void _look() {
+    final v = video;
+    if (v == null) return;
+    final s = v.value;
+    if (s.hasError) {
+      // A picture that was fine gets one fresh start before the next feed is tried
+      final now = DateTime.now();
+      if (phase == Phase.on && now.difference(_again).inSeconds > 60) {
+        _again = now;
+        return unawaited(_tune(at));
+      }
+      return unawaited(_failed(at));
+    }
+    if (phase == Phase.tuning && s.isPlaying && s.position > Duration.zero && !s.isBuffering && s.position != _seen) _on();
+    _seen = s.position;
+    final stopped = phase == Phase.on && !s.isPlaying && !s.isBuffering;
+    if (stopped != paused && phase == Phase.on) {
+      paused = stopped;
+      _tell();
+    }
+  }
+
+  void _on() {
+    _wait?.cancel();
+    phase = Phase.on;
+    _hops = 0;
+    app.answered(cur!);
+    _tell();
+  }
+
+  void tubeOn() {
+    if (tube && phase == Phase.tuning) _on();
+  }
+
+  void tubeLost() {
+    if (tube) unawaited(_failed(at));
+  }
+
+  Future<void> _failed(int i) async {
+    final me = _turn, f = feeds[i];
+    // Ask the station itself whether the door is shut, or nobody is home
+    if (!f.tube) {
+      try {
+        await fetch(Uri.parse(f.url), max: 200, cut: true, limit: const Duration(seconds: 3));
+      } on Refused catch (e) {
+        if (const [401, 403, 451].contains(e.status)) _refused = true;
+      } catch (_) {}
+    }
+    if (me == _turn) unawaited(_tune(i + 1));
+  }
+
+  void _lost(Channel c, int me) {
+    phase = Phase.lost;
+    final tube = c.feeds.where((f) => f.tube).firstOrNull, here = app.home.isEmpty ? 'your country' : app.countryName(app.home);
+    message = tube != null
+        ? 'This broadcaster keeps its live stream on YouTube, and nothing is live there right now.'
+        : _refused || c.local && c.country != app.home
+        ? 'This station doesn’t open to viewers in $here.'
+        : 'This station isn’t answering right now.';
+    link = tube?.tubeLive ?? c.site;
+    final again = _hop != 0 && _hops < 6;
+    if (again) {
+      message += ' Hopping to the next one.';
+      _hops++;
+      _next = Timer(const Duration(milliseconds: 1600), () {
+        if (me == _turn) hop(_hop, auto: true);
+      });
+    }
+    // Leave it out of the lists for a day, unless it's really our own connection that is down
+    if (!c.own) {
+      fetch(Uri.parse('${siteBase}youtube.json'), max: 50, cut: true).then((_) => app.missed(c)).ignore();
+    }
+    _tell();
+  }
+
+  // ---- the remote ----
+
+  void hop(int step, {bool auto = false}) {
+    final c = cur;
+    if (c == null) return;
+    if (!auto) _hops = 0;
+    HapticFeedback.selectionClick().ignore();
+    final n = app.neighbour(c, step);
+    if (n != null) play(n, hop: step);
+  }
+
+  void playPause() {
+    final v = video;
+    if (v != null) {
+      v.value.isPlaying ? v.pause() : v.play();
+    } else if (phase == Phase.lost && cur != null) {
+      play(cur!);
+    }
+  }
+
+  void pause() => video?.pause();
+  void resume() {
+    if (video != null) {
+      video!.play();
+    } else if (cur != null) {
+      play(cur!);
+    }
+  }
+
+  void toggleMute() {
+    muted = !muted;
+    video?.setVolume(muted ? 0 : 1);
+    notifyListeners();
+  }
+
+  void stop() {
+    _turn++;
+    _next?.cancel();
+    _sleep?.cancel();
+    sleep = 0;
+    unawaited(_drop());
+    cur = null;
+    feeds = [];
+    phase = Phase.idle;
+    if (full) setFull(false);
+    pictures.resume();
+    _tell();
+  }
+
+  void setSleep(int minutes) {
+    _sleep?.cancel();
+    sleep = minutes;
+    if (minutes > 0) _sleep = Timer(Duration(minutes: minutes), stop);
+    notifyListeners();
+  }
+
+  void setFull(bool on) {
+    full = on;
+    if (on) {
+      SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    } else {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+      Timer(const Duration(seconds: 2), () {
+        if (!full) SystemChrome.setPreferredOrientations([]);
+      });
+    }
+    notifyListeners();
+  }
+
+  // ---- leaving the app ----
+
+  void _window(bool on, bool closed) {
+    small = on;
+    if (closed) stop();
+    notifyListeners();
+  }
+
+  /// YouTube's player may not run in the background, so it is told to pause.
+  void Function()? pauseTube;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.paused) return;
+    if (tube) pauseTube?.call();
+    if (app.leaving == Leaving.stop && !small) pause();
+  }
+
+  void arm() => device.armWindow(
+    app.leaving == Leaving.window && phase == Phase.on && !paused && video != null,
+    w: video?.value.size.width.round().clamp(1, 9999) ?? 16,
+    h: video?.value.size.height.round().clamp(1, 9999) ?? 9,
+  );
+
+  void _tell() {
+    device.awake(phase == Phase.tuning || playing);
+    arm();
+    remote?.show(this);
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _wait?.cancel();
+    _sleep?.cancel();
+    _next?.cancel();
+    super.dispose();
+  }
+}
+
+/// The lock screen, the notification, headset and Bluetooth buttons.
+class Remote extends BaseAudioHandler {
+  Watch? _watch;
+  final _art = <String, Uri>{};
+
+  void show(Watch w) {
+    _watch = w;
+    final c = w.cur;
+    // YouTube's own player can't be driven from here
+    if (c == null || w.tube) {
+      playbackState.add(PlaybackState());
+      mediaItem.add(null);
+      return;
+    }
+    if (mediaItem.value?.id != c.id) unawaited(_card(c, w.app));
+    playbackState.add(
+      PlaybackState(
+        controls: [MediaControl.skipToPrevious, w.paused ? MediaControl.play : MediaControl.pause, MediaControl.skipToNext, MediaControl.stop],
+        androidCompactActionIndices: const [0, 1, 2],
+        processingState: w.phase == Phase.on ? AudioProcessingState.ready : AudioProcessingState.buffering,
+        playing: w.phase != Phase.lost && !w.paused,
+      ),
+    );
+  }
+
+  Future<void> _card(Channel c, AppState app) async {
+    MediaItem item(Uri? art) => MediaItem(id: c.id, title: c.name, artist: app.sub(c), album: 'channelhop', isLive: true, artUri: art);
+    mediaItem.add(item(_art[c.id]));
+    if (_art.containsKey(c.id)) return;
+    try {
+      final rec = ui.PictureRecorder(), canvas = Canvas(rec);
+      Ident.of(c).paint(canvas, const Size(640, 360));
+      final image = await rec.endRecording().toImage(640, 360), png = await image.toByteData(format: ui.ImageByteFormat.png);
+      image.dispose();
+      final dir = await getTemporaryDirectory(), f = File('${dir.path}/now${seed(c.id)}.png');
+      await f.writeAsBytes(png!.buffer.asUint8List());
+      _art[c.id] = f.uri;
+      if (mediaItem.value?.id == c.id) mediaItem.add(item(f.uri));
+    } catch (_) {
+      // The notification does without a picture
+    }
+  }
+
+  @override
+  Future<void> play() async => _watch?.resume();
+  @override
+  Future<void> pause() async => _watch?.pause();
+  @override
+  Future<void> stop() async {
+    _watch?.stop();
+    await super.stop();
+  }
+
+  @override
+  Future<void> skipToNext() async => _watch?.hop(1);
+  @override
+  Future<void> skipToPrevious() async => _watch?.hop(-1);
+  @override
+  Future<void> onTaskRemoved() async => stop();
+}

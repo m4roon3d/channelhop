@@ -1,0 +1,47 @@
+name: channelhop
+description: "channelhop: world live TV, tuned from where the sun is setting."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  video_player: ^2.9.0
+  audio_service: ^0.18.19
+  webview_flutter: ^4.10.0
+  webview_flutter_android: ^4.3.0
+  shared_preferences: ^2.3.0
+  path_provider: ^2.1.5
+  url_launcher: ^6.3.0
+  timezone: ^0.10.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Copied in from the repo root before a build: see README.md
+    - assets/channels.json
+    - assets/world.json
+    - assets/fonts/OFL.txt
+  shaders:
+    - shaders/globe.frag
+  fonts:
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/Archivo.ttf
+        - asset: assets/fonts/Archivo-Italic.ttf
+          style: italic
+    - family: ArchivoExt
+      fonts:
+        - asset: assets/fonts/ArchivoExt.ttf
+        - asset: assets/fonts/ArchivoExt-Italic.ttf
+          style: italic
