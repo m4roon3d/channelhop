@@ -18,7 +18,7 @@ function tick(){const n=new Date;for(const z of new Set(all.map(c=>c.z)))try{clo
 const hr=c=>+(clock[c.z]||'12').slice(0,2),land=c=>c.own?'Your playlist':head.countries[c.c]?.[0]||c.c||'',tongue=l=>head.langs[l]||l,langs=c=>c.l.map(tongue);
 // Tests run from a server abroad, so a home channel that didn't answer there still gets shown
 // YouTube channels that failed check.html on this device are hidden here
-const off1=new Set(load('channelhop:off',[]));
+const off1=new Set(load('channelhop:blocked',[]));
 const alive=c=>!c.s.length||!(off1.has(c.id)&&c.s.every(isYT))&&(c.c==homeland||c.s.some(s=>s[3]!==0)),local=c=>c.s.length>0&&c.s.every(s=>s[2]);
 const sub=c=>local(c)?`${land(c)} only`:[land(c),langs(c)[0]].filter(Boolean).join(', ');
 const count=(fn,a=all)=>{const m={};a.filter(alive).forEach(c=>fn(c).forEach(x=>m[x]=(m[x]||0)+1));return m};

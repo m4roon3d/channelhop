@@ -18,10 +18,10 @@ const one=c=>new Promise(ok=>{const w=document.createElement('div');$('box').app
   fail:({seen,blocked,wrong})=>done(false,wrong?'Wrong channel':blocked?'Plays only on YouTube':seen?'Nothing live right now':'Stream not found',seen)})});
 $('go').onclick=async()=>{$('go').hidden=true;let list;
  try{list=await(await fetch('youtube.json')).json();await Tube.api()}catch{$('state').textContent='Could not reach YouTube. Check the connection and reload.';return}
- let i=0,good=0;const bad=[];const run=async()=>{while(i<list.length){const r=await one(list[i++]);log.push(`${r.c.id} | ${r.author||'-'} | ${r.why}`);const li=document.createElement('li'),s=document.createElement('span');li.className=r.works?'y':'';s.textContent=r.why;li.append(r.c.n,s);$('out').append(li);if(r.works)good++;else if(r.why!='Nothing live right now')bad.push(r.c.id);$('state').textContent=`Checked ${log.length} of ${list.length}, ${good} work so far. Keep this page open.`}};
+ let i=0,good=0;const bad=[],total=list.length,again=new Set;const run=async()=>{while(i<list.length){const r=await one(list[i++]);if(r.why=='Stream not found'&&!again.has(r.c.id)){again.add(r.c.id);list.push(r.c);continue}log.push(`${r.c.id} | ${r.author||'-'} | ${r.why}`);const li=document.createElement('li'),s=document.createElement('span');li.className=r.works?'y':'';s.textContent=r.why;li.append(r.c.n,s);$('out').append(li);if(r.works)good++;else if(r.why=='Plays only on YouTube'||r.why=='Wrong channel')bad.push(r.c.id);$('state').textContent=`Checked ${log.length} of ${total}, ${good} work so far. Keep this page open.`}};
  await Promise.all([run(),run()]);
- try{localStorage.setItem('channelhop:off',JSON.stringify(bad));localStorage.removeItem('channelhop:yt')}catch{}
- $('state').textContent=`${good} of ${list.length} play on this device. Ones that can’t play are now hidden in channelhop here. Copy the results and paste them to Claude to fix the list for everyone.`;$('copy').hidden=false};
+ try{localStorage.setItem('channelhop:blocked',JSON.stringify(bad));for(const k of['off','yt'])localStorage.removeItem('channelhop:'+k)}catch{}
+ $('state').textContent=`${good} of ${total} play on this device. Ones the broadcaster keeps on YouTube are now hidden in channelhop here. Copy the results and paste them to Claude to fix the list for everyone.`;$('copy').hidden=false};
 $('copy').onclick=()=>navigator.clipboard.writeText(log.join('\n')).then(()=>$('copy').textContent='Copied').catch(()=>{const t=document.createElement('textarea');t.value=log.join('\n');t.style.cssText='width:100%;height:200px';$('copy').after(t);t.select()});
 }
 </script></body></html>
