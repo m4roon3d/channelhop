@@ -30,6 +30,8 @@ HAND = {  # text found in the host -> channel id prefix
     "mmtv-vglivessai": "MazhavilManorama", "live-dangal": "Dangal", "bharatvarshnews9": "", "vg-republictvlive": "Republic",
     "pl-indiatvnews": "IndiaTV", "aajtaklive.vgcdn.net": "GoodNewsToday", "feeds.intoday.in": "", "guaranteenews.in": "GuaranteeNews",
     "powertvkannada.com": "PowerTV", "rbmn-live.akamaized.net": "RedBullTV",
+    "gtcnews.akamaized.net": "GTCNews", "gtcpunjabi.akamaized.net": "GTCPunjabi", "punjabishorts.akamaized.net": "PunjabiShorts",
+    "vg-pitaaratvlive": "Pitaara.in",
 }
 LANG_FIX = {"NHKWorldJapan.jp": ("eng",)}  # the open list has these wrong
 # Feeds a broadcaster makes for one licensed partner, not for the public
@@ -159,10 +161,11 @@ def main():
     # Official YouTube live streams, listed by hand in youtube.json
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "youtube.json")
     for y in json.load(open(here, encoding="utf8")) if os.path.exists(here) else []:
-        ch = channels.get(y["id"]) or dict(id=y["id"], name=y["n"], country="IN", categories="news", website=y.get("w", ""))
+        ch = dict(channels.get(y["id"]) or dict(id=y["id"], country=y.get("c", "IN"), categories=y.get("g", "news")),
+                  name=y["n"], website=y.get("w", ""))
         old = [k for k in groups if k[0] == y["id"]]
         key = old[0] if old else (y["id"], tuple(y["l"]))
-        g = groups.setdefault(key, dict(ch=ch, feed=main_feed.get(y["id"]) or {"timezones": "Asia/Kolkata"}, s=[]))
+        g = groups.setdefault(key, dict(ch=ch, feed={"timezones": y["z"]} if "z" in y else main_feed.get(y["id"]) or {"timezones": "Asia/Kolkata"}, s=[]))
         g["s"].append([f"yt:{y['yt']}|{y['who']}|{y.get('first', 'list')}", 0, 0, "youtube"])
 
     many = collections.Counter(cid for cid, _ in groups)
