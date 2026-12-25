@@ -1,0 +1,20 @@
+
+::group::✅ Passing tests
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: station cards are drawn from the same numbers as on the web
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: the sun sets where it should
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: every channel has a number, a card and a clock
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: a channel shows only if it can play here
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: presets are kept, moved and removed
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: the scan follows a stream to its video
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: hopping skips past a dead channel by itself
+::endgroup::
+::group::⏭️ Skipped tests
+⏭️ /home/runner/work/channelhop/channelhop/mobile/test/screens_test.dart: (suite) (skipped)
+Skip: Screenshots only: run with --run-skipped --tags screens
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/channelhop/channelhop/mobile/test/swipe_test.dart: down shrinks, sideways hops, up fills the screen
+✅ /home/runner/work/channelhop/channelhop/mobile/test/swipe_test.dart: a YouTube channel shrinks without starting again
+::endgroup::
+
+🎉 9 tests passed, 1 skipped.

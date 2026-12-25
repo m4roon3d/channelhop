@@ -1,0 +1,9 @@
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 2e47dd5abb908d79f4eb1c0b973383ea20a4ebd4cb57c08354c020b60d606033
+V2 Signer: certificate SHA-1 digest: 5f2f98326ac475af60e65f23bd9e22bdb7611c1a
+V2 Signer: certificate MD5 digest: 9137e611816851213e5779ac6d637a32
+Signed with: throwaway key
+-rw-r--r-- 1 runner runner 56529520 Dec 25 11:44 build/app/outputs/flutter-apk/app-release.apk
+package: name='io.github.m4roon3d.channelhop' versionCode='11' versionName='1.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'

@@ -1,0 +1,10 @@
+
+::group::✅ Passing tests
+✅ home
+✅ live, mini player and lost
+✅ browse and sets
+✅ my dial
+✅ small phone with large text, and a phone on its side
+::endgroup::
+
+🎉 5 tests passed.
