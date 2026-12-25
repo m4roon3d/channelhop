@@ -1,0 +1,17 @@
+# channelhop
+
+Live TV from around the world, browsed by genre, country, language or the time of day where the station is.
+
+- `index.html`, `app.css`, `app.js`: the app. No build step and no server.
+- `globe.js`: the day and night globe, one WebGL shader lit from the sun's real position.
+- `idents.js`: draws a station card for every channel. The pattern belongs to the genre, the colours and lettering to the channel.
+- `world.json`: land outlines (Natural Earth, public domain, no national borders), city positions and native language names, made by `tools/build_world.mjs`.
+- `channels.json` is the catalogue: a header record, then one channel per line.
+- `tools/build_catalogue.py` makes the catalogue from the open iptv-org database. It keeps a stream only when the broadcaster serves it.
+- `tools/check_streams.py` tests each stream and records whether a browser can play it.
+- `tools/single_file.py` packs everything into one `channelhop.html`.
+- `.github/workflows/refresh.yml` rebuilds, tests and publishes to GitHub Pages every night.
+
+Setup: push to `main`, then set Settings > Pages > Source to GitHub Actions.
+
+channelhop hosts no video. Each picture comes from the broadcaster's own server, and channel names belong to their owners. To remove a channel, delete its record or add its id to the blocklist check in `build_catalogue.py`.

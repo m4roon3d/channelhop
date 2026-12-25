@@ -1,0 +1,209 @@
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ic=n=>`<svg><use href="#i-${n}"/></svg>`,B=document.body;
+const HLS='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+// The globe's stops: channel, the city it broadcasts from, latitude, longitude
+const TOUR=[['ArirangTV.kr~eng-kor','Seoul',37.6,127],['NHKWorldJapan.jp','Tokyo',35.7,139.7],['ABCNews.au','Sydney',-33.9,151.2],['MCOTHD.th','Bangkok',13.8,100.5],['TVRI.id~ind','Jakarta',-6.2,106.8],['AsianetSuvarnaNews.in','Bengaluru',13,77.6],['NDTV24x7.in','New Delhi',28.6,77.2],['DunyaNews.pk','Lahore',31.5,74.3],['SkyNewsArabia.ae','Abu Dhabi',24.5,54.4],['AlJazeera.qa~eng','Doha',25.3,51.5],['KamemeTV.ke','Nairobi',-1.3,36.8],['TRTWorld.tr','Istanbul',41,29],['YleTV1.fi','Helsinki',60.2,24.9],['DW.de~eng','Berlin',52.5,13.4],['RaiNews24.it','Rome',41.9,12.5],['France24.fr~eng','Paris',48.9,2.3],['24Horas.es','Madrid',40.4,-3.7],['TVCultura.br','São Paulo',-23.5,-46.6],['BloombergTV.us','New York',40.7,-74],['CityNewsToronto.ca','Toronto',43.7,-79.4],['Capital21.mx','Mexico City',19.4,-99.1]];
+const START=['France24.fr~eng','AlJazeera.qa~eng','NHKWorldJapan.jp','DW.de~eng','AsianetSuvarnaNews.in','NDTV24x7.in','RedBullTV.at','ArirangTV.kr~eng-kor','RadioItaliaTV.it','ABCNews.au','TRTWorld.tr','YleTV1.fi'];
+const GENRES=['News','Entertainment','Film and series','Music','Sport','Kids','Learning','Culture','Lifestyle','Business','Parliament','Faith','Shopping','General'];
+const TIMES=[['morning','Breakfast',5,11,'#ffc3a0','#e88d7a','#fff2dc','#3a1020','#3a1020','56px'],['midday','Daytime',11,17,'#8fd0ff','#2f7fd0','#fffbe2','#0c1840','#fff','32px'],['evening','Evening',17,22,'#f0708a','#6a2a6e','#ffd0a8','#fff','#fff','60px'],['late','Late night',22,29,'#16245c','#0a1236','#e9edff','#fff','#c9d4ff','32px']];
+let head={langs:{},countries:{}},world={zones:{},native:{},land:[]},all=[],by=new Map,list=[],cur=null,hls=null,blocked=false,wait=0,turn=0,sleep=0,sleepT=0,shown=60,f={},view='home',globe=null,stop=0,paused=false,tourT=0,shelfList='start';
+// The old key is the app's first name, kept so earlier presets still load
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const my={saved:[],recent:[],own:[],pics:true,...load('channelhop:v1',load('duskline:v1',{}))},keep=()=>store('channelhop:v1',my);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---- names, clocks, order ----
+const clock={};
+function tick(){const n=new Date;for(const z of new Set(all.map(c=>c.z)))try{clock[z]=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(n)}catch{clock[z]=''}}
+const hr=c=>+(clock[c.z]||'12').slice(0,2),land=c=>c.own?'Your playlist':head.countries[c.c]?.[0]||c.c||'',tongue=l=>head.langs[l]||l,langs=c=>c.l.map(tongue);
+const alive=c=>!c.s.length||c.s.some(s=>s[3]!==0),local=c=>c.s.length&&c.s.every(s=>s[2]);
+const sub=c=>local(c)?`${land(c)} only`:[land(c),langs(c)[0]].filter(Boolean).join(', ');
+const count=(fn,a=all)=>{const m={};a.filter(alive).forEach(c=>fn(c).forEach(x=>m[x]=(m[x]||0)+1));return m};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-'),many1=(n,w='channel')=>`${n} ${w}${n==1?'':'s'}`;
+const spread=a=>{const m={};[...a].filter(alive).sort((x,y)=>local(x)-local(y)).forEach(c=>(m[c.c]??=[]).push(c));const o=[],v=Object.values(m).sort((x,y)=>local(x[0])-local(y[0]));for(let i=0;o.length<a.length&&i<400;i++)v.forEach(x=>x[i]&&o.push(x[i]));return o};
+const starters=()=>START.map(i=>by.get(i)).filter(c=>c&&alive(c)),dials=()=>my.saved.map(i=>by.get(i)).filter(Boolean);
+let homeland='';
+
+// ---- cards ----
+const pics=new Map(Object.entries(load('channelhop:pics',load('duskline:pics',{}))));
+const pic=(c,x='')=>{const p=pics.get(c.id);return`<span class="pic" data-p="${esc(c.id)}" ${x}>${ident(c,esc)}${p?`<img src="${esc(p[0])}" alt=""><em>${esc(c.n)}</em>`:''}</span>`};
+const card=c=>`<button class="card" data-id="${esc(c.id)}" aria-label="${esc(c.n)}, ${esc(sub(c))}">${pic(c)}<small>${esc(sub(c))}</small></button>`;
+const line=c=>`<button class="line${c==cur?' on':''}" data-id="${esc(c.id)}"><span class="no">${num(c)}</span>${pic(c)}<span class="t"><b>${esc(c.n)}</b><span>${esc(sub(c))}</span></span><time>${esc(c.own?'':clock[c.z]||'')}</time></button>`;
+const num=c=>{const i=my.saved.indexOf(c.id);return i>=0?i+1:c.no||''};
+const rail=(t,cs,{kind='',href='',row=card,key=''}={})=>cs.length?`<section class="rail"><div><h2>${esc(t)}</h2>${href?`<a href="#${href}">See all</a>`:''}</div><div class="slide ${kind}" data-list="${key}">${cs.map(row).join('')}</div></section>`:'';
+
+// ---- live pictures: one real frame from each visible channel ----
+const thrifty=()=>{const n=navigator.connection;return n&&(n.saveData||n.type=='cellular')};
+const wantPics=()=>my.pics&&!blocked&&!cur&&!thrifty()&&fetched<24;
+let fetched=0,busy=0;const tried=new Set,queue=[];
+const eyes=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=e.target.dataset.p,p=pics.get(i);eyes.unobserve(e.target);if(!tried.has(i)&&!(p&&Date.now()-p[1]<9e5)){queue.push(i);pump()}}},{rootMargin:'60px'});
+const watch=el=>{if(my.pics&&!blocked)el.querySelectorAll('.card [data-p],.hc [data-p]').forEach(e=>eyes.observe(e))};
+function pump(){while(busy<2&&queue.length&&wantPics()){const c=by.get(queue.shift());if(!c||tried.has(c.id)||local(c))continue;tried.add(c.id);busy++;fetched++;frame(c).then(u=>u&&hang(c,u)).catch(()=>{}).finally(()=>{busy--;pump()})}}
+function grab(v){if(!v.videoWidth)return'';const k=document.createElement('canvas');k.width=384;k.height=216;const x=k.getContext('2d',{willReadFrequently:true}),s=Math.max(384/v.videoWidth,216/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;try{x.drawImage(v,(384-w)/2,(216-h)/2,w,h);const d=x.getImageData(0,0,384,216).data;let t=0;for(let i=0;i<d.length;i+=1604)t+=d[i]+d[i+1]+d[i+2];if(t/(d.length/1604)<36)return'';return k.toDataURL('image/jpeg',.72)}catch{return''}}
+async function frame(c){await lib();if(blocked||!window.Hls?.isSupported())return'';
+ return new Promise(ok=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;const h=new Hls({startLevel:0,maxBufferLength:2,maxMaxBufferLength:3,manifestLoadingMaxRetry:0,levelLoadingMaxRetry:0,fragLoadingMaxRetry:0,capLevelToPlayerSize:false});
+  const end=u=>{clearTimeout(t);h.destroy();ok(u||'')},t=setTimeout(end,9000);h.on(Hls.Events.ERROR,(_,d)=>d.fatal&&end());h.on(Hls.Events.MANIFEST_PARSED,()=>{h.autoLevelCapping=0});v.onloadeddata=()=>setTimeout(()=>end(grab(v)),120);const s=c.s.filter(s=>!s[2]&&s[3]!==0).sort((a,b)=>(b[3]===1)-(a[3]===1)||(a[1]||9e3)-(b[1]||9e3))[0];h.loadSource(s[0]);h.attachMedia(v)})}
+function hang(c,u){pics.set(c.id,[u,Date.now()]);const a=[...pics].sort((x,y)=>y[1][1]-x[1][1]).slice(0,40);store('channelhop:pics',Object.fromEntries(a));
+ document.querySelectorAll('[data-p]').forEach(e=>{if(e.dataset.p!=c.id)return;let i=e.querySelector('img');if(!i){i=new Image;i.alt='';const m=document.createElement('em');m.textContent=c.n;e.append(i,m)}i.src=u})}
+
+// ---- home ----
+const hours=h=>{const m=Math.round(h*60);return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`};
+function skyline(t){const d=Globe.dusk(t[2],t[3]);if(!d)return'';if(d.to<.4||d.since<.5)return'The sun is setting now';return d.night?`Dark since ${hours(d.since)} ago`.replace('Dark since','The sun set'):`Sunset in ${hours(d.to)}`}
+let tour=[];
+function hero(i,ms){
+ stop=(i+tour.length)%tour.length;const t=tour[stop],c=by.get(t[0]);
+ $('city').textContent=t[1];$('when').textContent=skyline(t);
+ $('hc').innerHTML=`<button class="card" data-id="${esc(c.id)}" aria-label="Watch ${esc(c.n)}">${pic(c)}</button><div><h2>${esc(c.n)}</h2><p>${esc(c.g[0])}, ${esc(langs(c)[0])}</p><button class="btn hot" data-id="${esc(c.id)}">${ic('play')}Watch</button></div>`;
+ $('hh').innerHTML=ic(paused?'play':'pause');$('hh').setAttribute('aria-label',paused?'Resume tour':'Pause tour');
+ globe?.fly(...aim(t),still?0:ms??1500);watch($('hc'));ride()}
+function ride(){clearTimeout(tourT);if(!paused&&!still)tourT=setTimeout(()=>{if(view=='home'&&!document.hidden&&scrollY<300)hero(stop+1);else ride()},9000)}
+const wide=()=>innerWidth>=900,aim=t=>wide()?[t[2]-6,t[3]-12]:[t[2]-16,t[3]+4];
+function fit(){const w=$('earth').clientWidth,h=$('earth').clientHeight;if(!w||!globe)return;wide()?globe.size(w*.69,h*.53,Math.min(h*.60,w*.36)):globe.size(w*.5,Math.min(h*.40,60+w*.58),w*.575)}
+function wire(){const t=tour[stop];if(!t)return;const p=globe.at(t[2],t[3]),on=!!p;for(const i of['wire','pin','ring'])$(i).style.display=on?'':'none';if(!on)return;const a=$('hero').getBoundingClientRect(),b=$('city').getBoundingClientRect(),x=wide()?Math.min(b.right+14,p[0]-30):b.left-a.left+4,y=wide()?b.top-a.top+b.height*.55:b.top-a.top-10;
+ $('wire').setAttribute('d',wide()?`M${p[0]} ${p[1]}L${x+(p[0]-x)*.35} ${y}L${x} ${y}`:`M${p[0]} ${p[1]}L${x+Math.abs(p[0]-x)*.42} ${y}L${x} ${y}`);for(const i of['pin','ring']){$(i).setAttribute('cx',p[0]);$(i).setAttribute('cy',p[1])}}
+function home(){
+ const g=x=>spread(all.filter(c=>c.g.includes(x))),n=count(c=>c.g),L=Object.entries(count(c=>c.l)).filter(([l])=>world.native[l]).sort((a,b)=>b[1]-a[1]);
+ const mine=dials(),near=homeland?all.filter(c=>c.c==homeland&&alive(c)).sort((a,b)=>local(a)-local(b)||(b.g[0]=='News')-(a.g[0]=='News')):[];
+ const t=TIMES.map(([k,name,a,b,...s])=>{const cs=all.filter(c=>alive(c)&&inTime(c,k)),m=count(c=>[c.c],cs),N=Object.keys(m).length;return`<a href="#time-${k}" style="--s:${s[0]};--e:${s[1]};--o:${s[2]};--k:${s[3]};--ek:${s[4]};--y:${s[5]}"><i></i><b>${name}</b><span>${N?N+(N==1?' country':' countries'):'Nowhere right now'}</span></a>`}).join('');
+ $('rails').innerHTML=(mine.length?rail('My dial',mine,{href:'mine',key:'dial'}):'')+rail('Start here',starters(),{kind:'xl',key:'start'})
+ +rail(`From ${head.countries[homeland]?.[0]}`,near.slice(0,16),{href:'country-'+homeland.toLowerCase(),key:'home'})
+ +`<section class="rail"><div><h2>Where it’s now…</h2></div><div class="day">${t}</div></section>`
+ +rail('News',g('News').slice(0,18),{kind:'rows',href:'genre-news',row:line,key:'News'})+rail('Music',g('Music').slice(0,14),{href:'genre-music',key:'Music'})
+ +rail('Film and series',g('Film and series').slice(0,14),{href:'genre-film-and-series',key:'Film and series'})
+ +`<section class="rail"><div><h2>In your language</h2><a href="#browse">All languages</a></div><div class="tongues">${L.slice(0,12).map(tone).join('')}</div></section>`
+ +rail('Kids',g('Kids').slice(0,14),{href:'genre-kids',key:'Kids'})+rail('Learning',g('Learning').slice(0,14),{href:'genre-learning',key:'Learning'})+rail('Sport',g('Sport').slice(0,14),{href:'genre-sport',key:'Sport'});
+ watch($('rails'))}
+const tone=([l,n])=>`<a href="#lang-${l}"><b lang="${esc(world.native[l]?.[1]||'')}">${esc(world.native[l]?.[0]||tongue(l))}</b><small>${n}</small></a>`;
+const inTime=(c,k)=>{const t=TIMES.find(x=>x[0]==k),h=hr(c);return(h>=t[2]&&h<t[3])||(h+24>=t[2]&&h+24<t[3])};
+
+// ---- guide ----
+const LISTS=()=>[...(my.saved.length?[['dial','My dial']]:[]),['start','Start here'],...(homeland?[['home',head.countries[homeland][0]]]:[]),...(list.length&&!list.key?[['list','Your last list']]:[]),...GENRES.map(g=>[g,g])];
+const listOf=k=>k=='dial'?dials():k=='start'?starters():k=='home'?all.filter(c=>c.c==homeland&&alive(c)):k=='list'?list:all.filter(c=>alive(c)&&c.g.includes(k)).sort((a,b)=>local(a)-local(b)||a.no-b.no);
+let depth=70;
+function guide(){const ls=LISTS();if(!ls.some(l=>l[0]==shelfList))shelfList=ls[0][0];const s=$('strip'),x=s.scrollLeft;s.innerHTML=ls.map(l=>`<button role="tab" data-g="${esc(l[0])}" aria-selected="${l[0]==shelfList}">${esc(l[1])}</button>`).join('');s.scrollLeft=x;
+ const a=listOf(shelfList);$('guide').innerHTML=a.slice(0,depth).map(line).join('')+(a.length>depth?'<button class="btn" id="deep" style="margin:16px auto;display:block">Show more</button>':'');if($('deep'))$('deep').onclick=()=>{depth+=100;guide()}}
+
+// ---- browse and sets ----
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),key=c=>c.k??=norm([c.n,land(c),...langs(c),...c.l.map(l=>world.native[l]?.[0]||''),...c.g].join(' '));
+const art=(g,i=0)=>{const p=PAL[PICK[g][i]],r=rng(seed(g)+7);return[p,`<svg class="art" viewBox="0 0 160 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${MOTIF[g](r,p[1],p[2])}</svg>`]};
+const GI={News:0,Business:0,Music:0,Faith:2,Entertainment:0,Learning:0,Parliament:0,'Film and series':3,Kids:0,Sport:0,Culture:1,Lifestyle:1,Shopping:1,General:7};
+function browse(){
+ const q=norm($('q').value.trim());
+ if(q){const w=q.split(/\s+/),r=all.filter(c=>alive(c)&&w.every(x=>key(c).includes(x))).sort((a,b)=>norm(b.n).startsWith(q)-norm(a.n).startsWith(q)||local(a)-local(b));list=r;$('shelf').innerHTML=r.length?`<h2>${many1(r.length)}</h2><div class="guide" data-list="list">${r.slice(0,80).map(line).join('')}</div>`:`<p class="none">Nothing matches “${esc($('q').value)}”. Try a country, a language, or part of a channel name.</p>`;return}
+ const n=count(c=>c.g),cc=count(c=>c.own?[]:[c.c]),reg={};Object.keys(cc).forEach(c=>(reg[head.countries[c][1]]??=[]).push(c));const L=Object.entries(count(c=>c.l)).sort((a,b)=>b[1]-a[1]);
+ $('shelf').innerHTML=`<h2>Genres</h2><div class="gen">${GENRES.filter(g=>n[g]).map(g=>{const[p,s]=art(g,GI[g]);return`<a href="#genre-${slug(g)}" style="background:${p[0]};color:${p[3]}">${s}<b>${g}</b><span>${n[g]}</span></a>`}).join('')}</div>
+ <h2>Languages</h2><div class="tongues all">${L.map(tone).join('')}</div><h2>Countries</h2><div class="lands">${Object.keys(reg).sort((a,b)=>reg[b].length-reg[a].length).map(r=>`<h3>${r}</h3>`+reg[r].sort((a,b)=>head.countries[a][0].localeCompare(head.countries[b][0])).map(c=>`<a href="#country-${c.toLowerCase()}"><span class="fan">${all.filter(x=>x.c==c&&alive(x)).slice(0,3).map(x=>pic(x)).join('')}</span><span>${esc(head.countries[c][0])}</span><small>${cc[c]}</small></a>`).join('')).join('')}</div>`}
+const TESTS={genre:v=>c=>slug2.g[v]&&c.g.includes(slug2.g[v]),country:v=>c=>c.c.toLowerCase()==v,lang:v=>c=>c.l.includes(v),time:v=>c=>inTime(c,v)},slug2={g:Object.fromEntries(GENRES.map(g=>[slug(g),g]))};
+const label=(k,v)=>k=='genre'?slug2.g[v]:k=='country'?head.countries[v.toUpperCase()]?.[0]:k=='lang'?tongue(v):TIMES.find(t=>t[0]==v)?.[1];
+function setPage(){
+ const ks=Object.keys(f),r=all.filter(c=>alive(c)&&ks.every(k=>TESTS[k](f[k])(c)));list=spread(r);const main=ks[0],v=f[main];
+ const g=main=='genre'?slug2.g[v]:Object.entries(count(c=>c.g,r)).filter(x=>x[0]!='General').sort((a,b)=>b[1]-a[1])[0]?.[0]||'General';let[p,s]=art(g in MOTIF?g:'General',main=='genre'?GI[g]:0);
+ let t=label(main,v),lang='',st=`background:${p[0]};color:${p[3]}`;if(main=='lang'&&world.native[v]){t=world.native[v][0];lang=world.native[v][1]}
+ if(main=='time'){const x=TIMES.find(x=>x[0]==v);st=`background:linear-gradient(${x[4]},${x[4]} 72%,${x[5]} 72%);color:${x[7]}`;s=''}
+ const where=Object.keys(count(c=>[c.c],r)).length,say=main=='lang'&&norm(t)!=norm(tongue(v))?tongue(v)+', ':'';
+ $('banner').style.cssText=st;$('banner').innerHTML=`${s}<button class="ic back" id="back" aria-label="Back">${ic('prev')}</button><h1 lang="${esc(lang)}">${esc(t)}</h1><p ${main=='time'?`style="color:${TIMES.find(x=>x[0]==v)[8]}"`:''}>${esc(say)}${many1(r.length)}${main=='country'?`, ${clock[r[0]?.z]||''} there now`:` in ${where} ${where==1?'country':'countries'}`}</p>`;
+ $('back').onclick=()=>history.length>1?history.back():location.hash='browse';
+ $('chips').innerHTML=['genre','country','lang'].filter(k=>k!=main).map(k=>`<button data-k="${k}" aria-pressed="${!!f[k]}">${f[k]?esc(label(k,f[k])):{genre:'Any genre',country:'Any country',lang:'Any language'}[k]}</button>`).join('');
+ $('grid').innerHTML=r.length?list.slice(0,shown).map(card).join(''):'<p class="none">No channels match both. Remove a filter to see more.</p>';$('grid').dataset.list='list';$('more').hidden=r.length<=shown;
+ const c0=r[0]?.c,near=c0&&r.length<9&&main!='country'?all.filter(c=>c.c==c0&&alive(c)&&!r.includes(c)).sort((a,b)=>local(a)-local(b)):[];$('also').innerHTML=rail('More from '+land(r[0]||{}),near.slice(0,16),{href:'country-'+(c0||'').toLowerCase(),key:'recent'});watch($('set'))}
+function sheet(title,items,pick){$('sht').textContent=title;$('shb').innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${!!x[2]}">${esc(x[0])}<span>${esc(x[1]??'')}</span></button>`).join('');$('shb').onclick=e=>{const b=e.target.closest('[data-i]');if(b){$('sheet').close();pick(items[b.dataset.i][3])}};$('sheet').showModal()}
+$('chips').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;const o=Object.keys(f).filter(x=>x!=k),r=all.filter(c=>alive(c)&&o.every(x=>TESTS[x](f[x])(c))),fn={genre:c=>c.g.map(slug),country:c=>c.c?[c.c.toLowerCase()]:[],lang:c=>c.l}[k],any={genre:'Any genre',country:'Any country',lang:'Any language'}[k];
+ sheet(any.replace('Any ','Choose a '),[[any,r.length,!f[k],''],...Object.entries(count(fn,r)).map(([v,n])=>[label(k,v)||v,n,f[k]==v,v]).sort((a,b)=>a[0].localeCompare(b[0]))],v=>{v?f[k]=v:delete f[k];shown=60;setPage()})};
+
+// ---- my dial ----
+let editing=false;
+function mine(){const d=dials();$('edit').hidden=!d.length;$('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
+ $('dial').innerHTML=(d.length?`<div class="pre${editing?' ed':''}" data-list="dial">${d.map((c,i)=>`<div><span class="n">${i+1}</span>${card(c)}<div class="mv"><button data-mv="-1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} earlier">${ic('prev')}</button><button data-mv="0" data-i="${esc(c.id)}" aria-label="Remove ${esc(c.n)}">${ic('x')}</button><button data-mv="1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} later">${ic('next')}</button></div></div>`).join('')}</div>`:`<div class="zero"><h2>No presets yet</h2><p>Save a channel while you watch it and it takes the next number here. On a keyboard, typing that number tunes to it.</p><button class="btn hot" id="s12">Fill with 12 to start</button></div>`)+rail('Watched lately',my.recent.map(i=>by.get(i)).filter(Boolean),{key:'recent'});
+ if($('s12'))$('s12').onclick=()=>{my.saved=starters().map(c=>c.id);keep();mine()};$('pics').checked=my.pics;
+ $('about').textContent=`iptv-org, an open community list, had ${(head.seen||0).toLocaleString()} links. channelhop keeps ${(head.kept||0).toLocaleString()} channels whose stream comes from the broadcaster’s own servers. ${head.checked?'Last tested '+head.checked+'.':'They haven’t been tested yet, so some will be off air.'}`}
+
+// ---- player ----
+document.addEventListener('securitypolicyviolation',e=>{if(/connect|media/.test(e.effectiveDirective||e.violatedDirective))blocked=true});
+const lib=()=>window.Hls?Promise.resolve():lib.p??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=HLS;s.onload=ok;s.onerror=()=>{lib.p=null;no()};document.head.append(s)});
+const V=$('v');
+function slate(msg){const s=$('slate');s.className='slate'+(msg?' say':' tune');s.innerHTML=ident(cur,esc)+(msg?`<p>${esc(msg)}${/^https?:/.test(cur.w||'')?`<br><a href="${esc(cur.w)}" target="_blank" rel="noopener">Watch on ${esc(new URL(cur.w).hostname.replace(/^www\./,''))}</a>`:''}</p>`:'')}
+function halt(){clearTimeout(wait);hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
+function play(c,go=true){
+ if(!c)return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
+ my.recent=[c.id,...my.recent.filter(i=>i!=c.id)].slice(0,14);keep();
+ $('pn').textContent=c.n;$('pm').textContent=c.own?'From your playlist':`${land(c)}, ${clock[c.z]} there now. ${langs(c).slice(0,3).join(', ')}.${local(c)?' Usually plays only inside the country.':''}`;
+ $('osd').textContent=`${num(c)}  ${c.n}`;$('osd').classList.add('on');clearTimeout(play.o);play.o=setTimeout(()=>$('osd').classList.remove('on'),2600);
+ const w=/^https?:/.test(c.w||'');$('site').hidden=!w;if(w)$('site').href=c.w;$('ver').hidden=c.s.length<2;
+ c.s=[...c.s].sort((a,b)=>(b[3]===1)-(a[3]===1));glow(palOf(c));mark();lit();
+ if('mediaSession'in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:c.n,artist:land(c)});try{navigator.mediaSession.setActionHandler('nexttrack',()=>zap(1));navigator.mediaSession.setActionHandler('previoustrack',()=>zap(-1))}catch{}}
+ $('near').innerHTML=c.own?'':rail('More from '+land(c),all.filter(x=>x.c==c.c&&x!=c&&alive(x)).sort((a,b)=>local(a)-local(b)).slice(0,14),{href:'country-'+c.c.toLowerCase(),key:'recent'});
+ if(go&&view!='live')location.hash='live';tune(0);poke()}
+const lit=()=>document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l.dataset.id==cur?.id));
+async function tune(i){
+ halt();const me=++turn,c=cur,s=c.s[i];tune.i=i;
+ if(!s){slate(blocked?'Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.':local(c)?`This one usually plays only inside ${land(c)}.`:'Off air right now, or it only plays on its own site.');return}
+ slate();const fail=()=>{if(me==turn){clearTimeout(wait);tune(i+1)}},ok=()=>{if(me==turn){clearTimeout(wait);$('slate').classList.add('off')}};
+ wait=setTimeout(fail,14000);V.onplaying=ok;const go=()=>V.play().catch(()=>{if(me!=turn||!V.paused)return;V.muted=true;V.play().catch(()=>{});icons()});
+ try{await lib()}catch{}if(me!=turn)return;
+ if(/\.(mp4|webm)(\?|$)/.test(s[0])||!(window.Hls&&Hls.isSupported())){V.onerror=fail;V.src=s[0];go();return}
+ hls=new Hls({manifestLoadingMaxRetry:0,levelLoadingMaxRetry:1});let fixed=0;
+ hls.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal||me!=turn)return;if(d.type=='mediaError'&&!fixed++)hls.recoverMediaError();else fail()});hls.on(Hls.Events.MANIFEST_PARSED,go);hls.loadSource(s[0]);hls.attachMedia(V)}
+function zap(d){let a=(list.length>1&&list.includes(cur)?list:listOf(shelfList)).filter(alive);if(!a.includes(cur))a=all.filter(alive);play(a[(a.indexOf(cur)+d+a.length)%a.length]);document.querySelector('#live .line.on')?.scrollIntoView({block:'nearest'})}
+function off(){turn++;halt();cur=null;$('player').hidden=true;B.classList.remove('playing');lit();if(view=='live')guide()}
+const mark=()=>{const on=my.saved.includes(cur.id);$('save').setAttribute('aria-pressed',on);$('save').lastChild.textContent=on?'Preset '+(my.saved.indexOf(cur.id)+1):'Save'};
+const icons=()=>{$('pp').innerHTML=ic(V.paused?'play':'pause');$('pp').setAttribute('aria-label',V.paused?'Play':'Pause');$('mu').innerHTML=ic(V.muted?'mute':'vol');$('mu').setAttribute('aria-label',V.muted?'Unmute':'Mute')};
+V.onplay=V.onpause=V.onvolumechange=icons;
+const poke=()=>{const s=$('stage');s.classList.add('show');clearTimeout(poke.t);poke.t=setTimeout(()=>s.classList.remove('show'),3200)};
+// Light from the picture spills around it, like a set in a dark room
+const amb=$('amb').getContext('2d');function glow(p){const g=amb.createLinearGradient(0,0,16,9);g.addColorStop(0,p[0]);g.addColorStop(1,p[2]);amb.globalAlpha=1;amb.fillStyle=g;amb.fillRect(0,0,16,9)}
+setInterval(()=>{if(cur&&view=='live'&&!V.paused&&V.videoWidth&&!document.hidden){amb.globalAlpha=.35;try{amb.drawImage(V,0,0,16,9)}catch{}}},400);
+
+// ---- events ----
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-id]');if(t){const c=by.get(t.dataset.id),k=t.closest('[data-list]')?.dataset.list;if(t.closest('#guide'))list=Object.assign([...listOf(shelfList)],{key:shelfList});else if(k&&k!='list'&&k!='recent'){list=Object.assign([...listOf(k)],{key:k});shelfList=k}else if(k=='list'){list=[...list];shelfList='list'}else{shelfList='start';list=Object.assign(starters(),{key:'start'})}depth=Math.max(70,list.indexOf(c)+20);return play(c)}
+ const g=e.target.closest('[data-g]');if(g){shelfList=g.dataset.g;depth=70;guide();g.scrollIntoView?.({inline:'center',block:'nearest'});if(!wide())scrollTo({top:$('live').offsetTop-$('stage').offsetHeight+1});else document.querySelector('main').scrollTop=0;return}
+ const m=e.target.closest('[data-mv]');if(m){const a=my.saved,i=a.indexOf(m.dataset.i),d=+m.dataset.mv;if(!d)a.splice(i,1);else if(a[i+d]!==undefined)[a[i],a[i+d]]=[a[i+d],a[i]];keep();if(!a.length)editing=false;mine()}});
+$('hp').onclick=()=>hero(stop-1);$('hn').onclick=()=>hero(stop+1);$('hh').onclick=()=>{paused=!paused;hero(stop,0)};
+$('find').onclick=()=>{location.hash='browse';if(view!='browse')route();$('q').focus()};
+$('q').oninput=browse;$('more').onclick=()=>{shown+=60;setPage()};$('edit').onclick=()=>{editing=!editing;mine()};
+$('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target==$('sheet'))$('sheet').close()};
+$('pics').onchange=e=>{my.pics=e.target.checked;keep()};
+$('big').onclick=()=>location.hash='live';$('shut').onclick=off;$('zu').onclick=()=>zap(-1);$('zd').onclick=()=>zap(1);
+$('pp').onclick=()=>V.paused?V.play().catch(()=>{}):V.pause();$('mu').onclick=()=>V.muted=!V.muted;
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?$('stage').requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{}):V.webkitEnterFullscreen?.();
+$('pip').hidden=!document.pictureInPictureEnabled;$('pip').onclick=()=>(document.pictureInPictureElement?document.exitPictureInPicture():V.requestPictureInPicture()).catch(()=>{});
+$('save').onclick=()=>{const i=my.saved.indexOf(cur.id);i<0?my.saved.push(cur.id):my.saved.splice(i,1);keep();mark();guide();lit()};
+$('dice').onclick=()=>{const a=all.filter(c=>alive(c)&&!local(c)&&c!=cur);play(a[Math.random()*a.length|0])};
+$('ver').onclick=()=>sheet('Quality',cur.s.map((s,i)=>[s[1]?s[1]+'p':'Automatic',s[2]?'In country only':'Stream '+(i+1),i==tune.i,i]),i=>tune(i));
+$('zzz').onclick=()=>sheet('Sleep timer',[0,15,30,60,90].map(m=>[m?`Stop in ${m} minutes`:'Off','',sleep==m,m]),m=>{sleep=m;clearTimeout(sleepT);if(m)sleepT=setTimeout(()=>{sleep=0;$('zzz').lastChild.textContent='Sleep';$('zzz').setAttribute('aria-pressed',false);off()},m*6e4);$('zzz').lastChild.textContent=m?m+' min':'Sleep';$('zzz').setAttribute('aria-pressed',!!m)});
+{let y=null,moved=false;const s=$('stage');s.onpointerdown=e=>{if(!e.target.closest('button,a')){y=e.clientY;moved=false}};s.onpointerup=e=>{if(y===null)return;const d=e.clientY-y;y=null;if(view!='live')return;if(Math.abs(d)>44)zap(d<0?1:-1);else s.classList.contains('show')&&e.pointerType!='mouse'?s.classList.remove('show'):poke()};s.onpointermove=e=>{if(e.pointerType=='mouse')poke()}}
+{let d=null;const c=$('earth');c.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,a:globe.lon,b:globe.lat,m:0};c.setPointerCapture(e.pointerId);cancelAnimationFrame(globe.f)};
+ c.onpointermove=e=>{if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;d.m=Math.max(d.m,Math.hypot(x,y));if(d.m>6){paused=true;clearTimeout(tourT);globe.lon=d.a-x/globe.R*57;globe.lat=Math.max(-65,Math.min(65,d.b+y/globe.R*57));globe.draw()}};
+ c.onpointercancel=()=>d=null;c.onpointerup=e=>{if(!d)return;const tap=d.m<=6;d=null;const h=$('hh');if(h&&paused){h.innerHTML=ic('play');h.setAttribute('aria-label','Resume tour')}if(!tap)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=34;for(const [z,p] of Object.entries(world.zones)){const q=globe.at(...p);if(q){const k=Math.hypot(q[0]-x,q[1]-y);if(k<bd){bd=k;best=z}}}if(best){const o=all.find(c=>c.z==best);if(o)location.hash='country-'+o.c.toLowerCase()}}}
+$('add').onclick=()=>{let name='',n=0;for(const raw of $('m3u').value.split(/\r?\n/)){const l=raw.trim();if(!l)continue;if(l.startsWith('#EXTINF')){name=l.slice(l.lastIndexOf(',')+1).trim();continue}if(l[0]=='#')continue;if(/^https:\/\//i.test(l)){const c={id:'own:'+l,n:name||new URL(l).hostname,c:'',l:[],g:['Your channels'],z:Intl.DateTimeFormat().resolvedOptions().timeZone,w:'',s:[[l,0,0]],own:1};if(!by.has(c.id)){my.own.push(c);all.push(c);by.set(c.id,c)}if(!my.saved.includes(c.id))my.saved.push(c.id);n++;name=''}else if(!/^http:/i.test(l))name=l}
+ $('said').textContent=n?`Added ${n}.`:'No https links found in that text.';if(n){$('m3u').value='';keep();tick();mine()}};
+let digits='',dt=0;
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('sheet').open||e.ctrlKey||e.metaKey||e.altKey){return}
+ if(e.key=='/'){e.preventDefault();$('find').click()}
+ if(/^\d$/.test(e.key)){digits+=e.key;$('osd').textContent=digits;$('osd').classList.add('on');clearTimeout(dt);dt=setTimeout(()=>{const n=+digits;digits='';play(n<=my.saved.length?by.get(my.saved[n-1]):all.find(c=>c.no==n))},900)}
+ if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
+function route(){
+ const h=location.hash.slice(1)||'home',m=h.match(/^(genre|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','browse','set','mine'].includes(v))v='home';
+ view=v;B.dataset.view=v;for(const s of['home','live','browse','set','mine'])$(s).hidden=s!=v;
+ const tabs={home:'#home',live:'#live',browse:'#browse',set:'#browse',mine:'#mine'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);
+ if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='home'){home();fit();hero(stop,0)}
+ if(v=='live'){if(!cur){const c=by.get(my.recent[0])||starters()[0];if(!list.length)list=Object.assign([...listOf(shelfList)],{key:shelfList});play(c,false)}guide();document.querySelector('#strip [aria-selected=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(wide())document.querySelector('.line.on')?.scrollIntoView({block:'center'});scrollTo(0,0)}}
+addEventListener('hashchange',route);addEventListener('resize',()=>{fit();wire()});
+
+const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(await fetch(n+'.json')).json()};
+(async()=>{
+ let d;try{[d,world]=await Promise.all([get('channels'),get('world')])}catch{$('when').textContent='The channel list did not load. Check the connection and reload the page.';return}
+ head=d[0];all=[...d.slice(1),...my.own];all.forEach(c=>by.set(c.id,c));tick();
+ // Channel numbers: 1 to 99 are your presets, then each genre has its own hundreds
+ GENRES.forEach((g,i)=>{let n=100*(i+1);all.filter(c=>c.g[0]==g).sort((a,b)=>local(a)-local(b)||a.n.localeCompare(b.n)).forEach(c=>c.no=++n)});
+ // Neighbouring cards never share a colour
+ START.forEach((i,n)=>{const c=by.get(i);if(c)c.pi=n});GENRES.forEach(g=>{const m={},o=[...new Set(spread(all.filter(c=>c.g[0]==g)).map(c=>c.c))];all.filter(c=>c.g[0]==g&&c.pi===undefined).sort((a,b)=>local(a)-local(b)).forEach(c=>{m[c.c]=(m[c.c]??-1)+1;c.pi=m[c.c]+o.indexOf(c.c)})});
+ const z=Intl.DateTimeFormat().resolvedOptions().timeZone.replace('Calcutta','Kolkata');homeland=all.find(c=>c.z==z&&!c.own)?.c||'';
+ const at=()=>{const s=TOUR.filter(t=>by.get(t[0])).map(t=>[...t,Globe.dusk(t[2],t[3])?.to??24]);tour=s.sort((a,b)=>(a[4]>23.2?a[4]-24:a[4])-(b[4]>23.2?b[4]-24:b[4]))};at();
+ try{const n=count(c=>[c.z]);globe=new Globe($('earth'),{land:world.land,lights:[...Object.entries(world.zones).map(([z,p])=>[...p,n[z]||1]),...TOUR.map(t=>[t[2],t[3],6])]});if(!globe.g)globe=null}catch(e){console.warn(e);globe=null}
+ if(globe){globe.sun=Globe.sun().v;globe.onframe=wire;const t=tour[0];globe.lat=aim(t)[0]+10;globe.lon=aim(t)[1]-50}
+ route();if(view=='home'&&globe&&!still)hero(0,2200);if(document.fonts)document.fonts.ready.then(wire);
+ setInterval(()=>{tick();if(globe)globe.sun=Globe.sun().v;if(view=='home'&&globe){$('when').textContent=skyline(tour[stop]);globe.draw()}},6e4)
+})();
+}
