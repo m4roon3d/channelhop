@@ -11,4 +11,4 @@ World live TV web app. Plain HTML, CSS and JavaScript, no build step. See README
 ## Ship
 target: github-pages
 merge: direct-to-main
-checks: python3 -m py_compile tools/*.py && for f in app.js idents.js globe.js; do node --check $f; done && python3 tools/single_file.py channelhop.html
+checks: python3 -m py_compile tools/*.py && for f in app.js idents.js globe.js tube.js; do node --check $f; done && python3 tools/single_file.py channelhop.html

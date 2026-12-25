@@ -7,7 +7,8 @@ Live TV from around the world, browsed by genre, country, language or the time o
 - `idents.js`: draws a station card for every channel. The pattern belongs to the genre, the colours and lettering to the channel.
 - `world.json`: land outlines (Natural Earth, public domain, no national borders), city positions and native language names, made by `tools/build_world.mjs`.
 - `channels.json` is the catalogue: a header record, then one channel per line.
-- `youtube.json`: official YouTube live streams that are in the catalogue. `youtube-candidates.json`: ones still to be confirmed.
+- `youtube.json`: official YouTube live streams that are in the catalogue.
+- `tube.js`: plays those in YouTube's own player and finds the stream that is live now.
 - `check.html`: plays every YouTube stream in turn and reports which work. Run it on a phone or home computer, as YouTube refuses servers.
 - `tools/build_catalogue.py` makes the catalogue from the open iptv-org database. It keeps a stream only when the broadcaster serves it.
 - `tools/check_streams.py` tests each stream and records whether a browser can play it.

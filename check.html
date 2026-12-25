@@ -9,20 +9,19 @@ ul{list-style:none;padding:0;margin:14px 0}li{display:grid;grid-template-columns
 <h1>Channel check</h1><p id="state">This plays each official YouTube live stream for a few seconds, without sound, to see which ones work on this device. It uses some data, so Wi-Fi is best.</p>
 <button id="go">Start the check</button><button id="copy" hidden>Copy results</button><a class="b" href="./">Back to channelhop</a>
 <div id="box"></div><ul id="out"></ul>
+<script src="tube.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),flat=s=>(s||'').toLowerCase().replace(/[^a-z0-9]/g,''),log=[];
-const api=()=>new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.append(s)});
-const one=c=>new Promise(ok=>{const w=document.createElement('div'),d=document.createElement('div');w.append(d);$('box').append(w);let p,t,err='',played=false,over=false;
- const end=()=>{if(over)return;over=true;clearTimeout(t);let v={};try{v=p.getVideoData()||{}}catch{}try{p.destroy()}catch{}w.remove();const same=flat(v.author).includes(c.who);ok({c,author:v.author||'',works:played&&same,why:played?(same?'Works':'Wrong channel: '+v.author):err==150||err==101?'Not allowed outside YouTube':err?'Not live (error '+err+')':'No answer'})};
- t=setTimeout(end,14000);
- p=new YT.Player(d,{width:'100%',height:200,videoId:'live_stream',playerVars:{channel:c.yt,autoplay:1,mute:1,playsinline:1,origin:location.origin},events:{onError:e=>{err=e.data;setTimeout(end,300)},onStateChange:e=>{if(e.data==1){played=true;setTimeout(end,900)}}}})});
-$('go').onclick=async()=>{$('go').hidden=true;$('out').textContent='';let list=[];
- try{for(const f of['youtube-candidates','youtube'])list.push(...await(await fetch(f+'.json')).json());await api()}catch{$('state').textContent='Could not reach YouTube. Check the connection and reload.';return}
- let i=0,good=[];const run=async()=>{while(i<list.length){const r=await one(list[i++]);log.push(`${r.c.id} | ${r.c.yt} | ${r.author||'-'} | ${r.why}`);const li=document.createElement('li'),s=document.createElement('span');li.className=r.works?'y':'';s.textContent=r.why;li.append(r.c.n,s);$('out').append(li);if(r.works)good.push(r.c);$('state').textContent=`Checked ${log.length} of ${list.length}, ${good.length} work so far.`}};
+const $=i=>document.getElementById(i),log=[];
+const one=c=>new Promise(ok=>{const w=document.createElement('div');$('box').append(w);const done=(works,why,author)=>{w.remove();ok({c,works,why,author})};let t;
+ t=Tube.open(w,{id:c.yt,who:c.who,first:c.first},{muted:true,needPlay:true,live:v=>setTimeout(()=>{t.stop();done(true,'Works',v.author)},900),
+  fail:({seen,blocked,wrong})=>done(false,wrong?'Wrong channel':blocked?'Plays only on YouTube':seen?'Nothing live right now':'Stream not found',seen)})});
+$('go').onclick=async()=>{$('go').hidden=true;let list;
+ try{list=await(await fetch('youtube.json')).json();await Tube.api()}catch{$('state').textContent='Could not reach YouTube. Check the connection and reload.';return}
+ let i=0,good=0;const bad=[];const run=async()=>{while(i<list.length){const r=await one(list[i++]);log.push(`${r.c.id} | ${r.author||'-'} | ${r.why}`);const li=document.createElement('li'),s=document.createElement('span');li.className=r.works?'y':'';s.textContent=r.why;li.append(r.c.n,s);$('out').append(li);if(r.works)good++;else if(r.why!='Nothing live right now')bad.push(r.c.id);$('state').textContent=`Checked ${log.length} of ${list.length}, ${good} work so far. Keep this page open.`}};
  await Promise.all([run(),run()]);
- try{localStorage.setItem('channelhop:yt',JSON.stringify(good))}catch{}
- $('state').textContent=`${good.length} of ${list.length} work on this device, and they are now in channelhop here. Copy the results and paste them to Claude to add them for everyone.`;$('copy').hidden=false};
+ try{localStorage.setItem('channelhop:off',JSON.stringify(bad));localStorage.removeItem('channelhop:yt')}catch{}
+ $('state').textContent=`${good} of ${list.length} play on this device. Ones that can’t play are now hidden in channelhop here. Copy the results and paste them to Claude to fix the list for everyone.`;$('copy').hidden=false};
 $('copy').onclick=()=>navigator.clipboard.writeText(log.join('\n')).then(()=>$('copy').textContent='Copied').catch(()=>{const t=document.createElement('textarea');t.value=log.join('\n');t.style.cssText='width:100%;height:200px';$('copy').after(t);t.select()});
 }
 </script></body></html>

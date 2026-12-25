@@ -163,7 +163,7 @@ def main():
         old = [k for k in groups if k[0] == y["id"]]
         key = old[0] if old else (y["id"], tuple(y["l"]))
         g = groups.setdefault(key, dict(ch=ch, feed=main_feed.get(y["id"]) or {"timezones": "Asia/Kolkata"}, s=[]))
-        g["s"].append([f"yt:{y['yt']}|{y['who']}", 0, 0, "youtube"])
+        g["s"].append([f"yt:{y['yt']}|{y['who']}|{y.get('first', 'list')}", 0, 0, "youtube"])
 
     many = collections.Counter(cid for cid, _ in groups)
     out = []

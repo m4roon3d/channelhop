@@ -1,8 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>lab</title></head><body><p id="state">Starting</p><pre id="out" style="white-space:pre-wrap"></pre><div id="box"></div><script>
-window.onYouTubeIframeAPIReady=async()=>{const $=i=>document.getElementById(i),a=location.hash.slice(1).split(',');let i=0,n=0;
-const one=k=>new Promise(ok=>{const d=document.createElement('div');$('box').append(d);const m=k[0],id=k.slice(2);let p,over=0,err='',pl='';
-const end=()=>{if(over)return;over=1;let v={};try{v=p.getVideoData()||{}}catch{}try{pl=pl||(p.getPlaylist()||[]).slice(0,4).join(' ')+' n='+(p.getPlaylist()||[]).length}catch{}$('out').append([k,v.author||'-',v.isLive?'LIVE':'no',err||'ok',v.video_id||'',(v.title||'').slice(0,50),pl].join(' | ')+'\n');try{p.destroy()}catch{}$('state').textContent='Done '+(++n)+' of '+a.length;ok()};
-setTimeout(end,9000);const o={width:240,height:200,playerVars:{autoplay:1,mute:1,playsinline:1,origin:location.origin},events:{onError:e=>{err='e'+e.data;setTimeout(end,700)}}};
-if(m=='v')o.videoId=id;if(m=='c'){o.videoId='live_stream';o.playerVars.channel=id}if(m=='l'){o.playerVars.listType='playlist';o.playerVars.list='UULV'+id.slice(2)}p=new YT.Player(d,o)});
-const run=async()=>{while(i<a.length)await one(a[i++])};await Promise.all([run(),run(),run(),run()]);$('state').textContent='Finished '+n};
-const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)</script></body></html>

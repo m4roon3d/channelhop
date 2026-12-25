@@ -93,7 +93,7 @@ body:not([data-view=home]) #find{display:none}
 @keyframes tune{to{left:66%}}
 .glow{position:absolute;inset:0 0 auto;aspect-ratio:16/9;z-index:-1;filter:blur(46px) saturate(1.500);opacity:.6;transform:scaleY(1.25)}
 .glow canvas{width:100%;height:100%;display:block}
-.osd{position:absolute;left:18px;top:14px;font-weight:820;font-size:clamp(24px,5.500cqw,64px);line-height:1;font-stretch:118%;text-shadow:0 2px 18px rgba(0,0,0,.6);opacity:0;transition:opacity .3s;pointer-events:none;right:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.15em}
+.osd{position:absolute;left:18px;top:14px;font-weight:820;font-size:clamp(24px,5.500cqw,64px);line-height:1;font-stretch:118%;text-shadow:0 1px 5px rgba(0,0,0,.55);opacity:0;transition:opacity .3s;pointer-events:none;right:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 .4em .4em 0}
 .osd.on{opacity:1}
 .ctl{position:absolute;inset:auto 0 0;display:flex;padding:26px 8px 4px;background:linear-gradient(transparent,rgba(0,0,0,.66));transition:opacity .25s}.ctl i{flex:1}
 .zap{position:absolute;right:8px;background:rgba(7,15,44,.62);transition:opacity .25s}.zap.up{top:calc(50% - 62px)}.zap.dn{top:calc(50% - 10px)}

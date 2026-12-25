@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ic=n=>`<svg><use href="#i-${n}"/></svg>`,B=document.body;
+const isYT=s=>s?.[0].startsWith('yt:'),$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ic=n=>`<svg><use href="#i-${n}"/></svg>`,B=document.body;
 const HLS='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
 // The globe's stops: channel, the city it broadcasts from, latitude, longitude
 const TOUR=[['ArirangTV.kr~eng-kor','Seoul',37.6,127],['NHKWorldJapan.jp','Tokyo',35.7,139.7],['ABCNews.au','Sydney',-33.9,151.2],['MCOTHD.th','Bangkok',13.8,100.5],['TVRI.id~ind','Jakarta',-6.2,106.8],['AsianetSuvarnaNews.in','Bengaluru',13,77.6],['NDTV24x7.in','New Delhi',28.6,77.2],['DunyaNews.pk','Lahore',31.5,74.3],['SkyNewsArabia.ae','Abu Dhabi',24.5,54.4],['AlJazeera.qa~eng','Doha',25.3,51.5],['KamemeTV.ke','Nairobi',-1.3,36.8],['TRTWorld.tr','Istanbul',41,29],['YleTV1.fi','Helsinki',60.2,24.9],['DW.de~eng','Berlin',52.5,13.4],['RaiNews24.it','Rome',41.9,12.5],['France24.fr~eng','Paris',48.9,2.3],['24Horas.es','Madrid',40.4,-3.7],['TVCultura.br','São Paulo',-23.5,-46.6],['BloombergTV.us','New York',40.7,-74],['CityNewsToronto.ca','Toronto',43.7,-79.4],['Capital21.mx','Mexico City',19.4,-99.1]];
@@ -17,7 +17,9 @@ const clock={};
 function tick(){const n=new Date;for(const z of new Set(all.map(c=>c.z)))try{clock[z]=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(n)}catch{clock[z]=''}}
 const hr=c=>+(clock[c.z]||'12').slice(0,2),land=c=>c.own?'Your playlist':head.countries[c.c]?.[0]||c.c||'',tongue=l=>head.langs[l]||l,langs=c=>c.l.map(tongue);
 // Tests run from a server abroad, so a home channel that didn't answer there still gets shown
-const alive=c=>!c.s.length||c.c==homeland||c.s.some(s=>s[3]!==0),local=c=>c.s.length>0&&c.s.every(s=>s[2]);
+// YouTube channels that failed check.html on this device are hidden here
+const off1=new Set(load('channelhop:off',[]));
+const alive=c=>!c.s.length||!(off1.has(c.id)&&c.s.every(isYT))&&(c.c==homeland||c.s.some(s=>s[3]!==0)),local=c=>c.s.length>0&&c.s.every(s=>s[2]);
 const sub=c=>local(c)?`${land(c)} only`:[land(c),langs(c)[0]].filter(Boolean).join(', ');
 const count=(fn,a=all)=>{const m={};a.filter(alive).forEach(c=>fn(c).forEach(x=>m[x]=(m[x]||0)+1));return m};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-'),many1=(n,w='channel')=>`${n} ${w}${n==1?'':'s'}`;
@@ -124,9 +126,8 @@ const lib=()=>window.Hls?Promise.resolve():lib.p??=new Promise((ok,no)=>{const s
 const V=$('v');
 function slate(msg,to){const s=$('slate'),w=to||cur.w;s.className='slate'+(msg?' say':' tune');s.innerHTML=ident(cur,esc)+(msg?`<p>${esc(msg)}${/^https?:/.test(w||'')?`<br><a href="${esc(w)}" target="_blank" rel="noopener">Watch on ${esc(new URL(w).hostname.replace(/^www\./,''))}</a>`:''}</p>`:'')}
 let yt=null;
-const ytLib=()=>window.YT?.Player?Promise.resolve():ytLib.p??=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytLib.p=null;no()};document.head.append(s)});
-const isYT=s=>s?.[0].startsWith('yt:'),ytId=s=>s[0].slice(3).split('|'),ytLive=s=>`https://www.youtube.com/channel/${ytId(s)[0]}/live`;
-function halt(){clearTimeout(wait);if(yt){try{yt.destroy()}catch{}yt=null}$('yt').innerHTML='';$('player').classList.remove('tube');hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
+const ytId=s=>s[0].slice(3).split('|'),ytLive=s=>`https://www.youtube.com/channel/${ytId(s)[0]}/live`;
+function halt(){clearTimeout(wait);yt?.stop();yt=null;$('player').classList.remove('tube');hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
 function play(c,go=true){
  if(!c)return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
  my.recent=[c.id,...my.recent.filter(i=>i!=c.id)].slice(0,14);keep();
@@ -140,13 +141,13 @@ function play(c,go=true){
 const lit=()=>document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l.dataset.id==cur?.id));
 async function tune(i){
  halt();const me=++turn,c=cur,s=c.s[i];tune.i=i;
- const tube=c.s.find(isYT);if(!s){slate(blocked?'Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.':local(c)?`This one usually plays only inside ${land(c)}.`:'Off air right now, or it only plays on its own site.',tube&&ytLive(tube));return}
+ const tube=c.s.find(isYT);if(!s){slate(blocked?'Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.':local(c)?`This one usually plays only inside ${land(c)}.`:tube?'This broadcaster keeps its live stream on YouTube.':'Off air right now, or it only plays on its own site.',tube&&ytLive(tube));return}
  slate();const fail=()=>{if(me==turn){clearTimeout(wait);tune(i+1)}},ok=()=>{if(me==turn){clearTimeout(wait);$('slate').classList.add('off')}};
  if(isYT(s)){
   if(location.protocol=='file:'){slate('This one plays in YouTube’s player, which only works in the hosted app.',ytLive(s));return}
-  wait=setTimeout(fail,15000);try{await ytLib()}catch{blocked=blocked||!window.YT;return fail()}if(me!=turn)return;
-  $('player').classList.add('tube');const d=document.createElement('div');$('yt').append(d);
-  yt=new YT.Player(d,{width:'100%',height:'100%',videoId:'live_stream',playerVars:{channel:ytId(s)[0],autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{onError:fail,onReady:()=>{const a=norm(yt?.getVideoData?.()?.author||'').replace(/[^a-z0-9]/g,'');a&&!a.includes(ytId(s)[1]||'')?fail():ok()}}});return}
+  try{await Tube.api()}catch{blocked=blocked||!window.YT;return fail()}if(me!=turn)return;
+  clearTimeout(wait);$('player').classList.add('tube');const[id,who,first]=ytId(s);
+  yt=Tube.open($('yt'),{id,who,first},{live:ok,fail:()=>{yt=null;fail()}});return}
  wait=setTimeout(fail,14000);V.onplaying=ok;const go=()=>V.play().catch(()=>{if(me!=turn||!V.paused)return;V.muted=true;V.play().catch(()=>{});icons()});
  try{await lib()}catch{}if(me!=turn)return;
  if(/\.(mp4|webm)(\?|$)/.test(s[0])||!(window.Hls&&Hls.isSupported())){V.onerror=fail;V.src=s[0];go();return}
@@ -190,7 +191,7 @@ let digits='',dt=0;
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('sheet').open||e.ctrlKey||e.metaKey||e.altKey){return}
  if(e.key=='/'){e.preventDefault();$('find').click()}
  if(/^\d$/.test(e.key)){digits+=e.key;$('osd').textContent=digits;$('osd').classList.add('on');clearTimeout(dt);dt=setTimeout(()=>{const n=+digits;digits='';play(n<=my.saved.length?by.get(my.saved[n-1]):all.find(c=>c.no==n))},900)}
- if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')yt?(yt.isMuted()?yt.unMute():yt.mute()):V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
+ if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')yt?yt.toggleMute():V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
 function route(){
  const h=location.hash.slice(1)||'home',m=h.match(/^(genre|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','browse','set','mine'].includes(v))v='home';
  view=v;B.dataset.view=v;for(const s of['home','live','browse','set','mine'])$(s).hidden=s!=v;
@@ -204,8 +205,7 @@ const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(awa
 (async()=>{
  let d;try{[d,world]=await Promise.all([get('channels'),get('world')])}catch{$('when').textContent='The channel list did not load. Check the connection and reload the page.';return}
  head=d[0];all=[...d.slice(1),...my.own];
- // Extra YouTube channels that passed check.html on this device
- for(const y of load('channelhop:yt',[])){const u=`yt:${y.yt}|${y.who}`,o=all.find(c=>c.id==y.id);if(o){if(!o.s.some(isYT))o.s.push([u,0,0])}else all.push({id:y.id,n:y.n,c:'IN',l:y.l,g:['News'],z:'Asia/Kolkata',w:y.w,s:[[u,0,0]]})}all.forEach(c=>by.set(c.id,c));tick();
+ all.forEach(c=>by.set(c.id,c));tick();
  // Channel numbers: 1 to 99 are your presets, then each genre has its own hundreds
  GENRES.forEach((g,i)=>{let n=100*(i+1);all.filter(c=>c.g[0]==g).sort((a,b)=>local(a)-local(b)||a.n.localeCompare(b.n)).forEach(c=>c.no=++n)});
  // Neighbouring cards never share a colour
