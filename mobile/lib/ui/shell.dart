@@ -64,6 +64,14 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   final _find = FocusNode();
   Timer? _minute;
+  bool _bare = false;
+
+  /// Hides the phone's own bars while the picture fills the screen.
+  void _bars(bool bare) {
+    if (bare == _bare) return;
+    _bare = bare;
+    WidgetsBinding.instance.addPostFrameCallback((_) => SystemChrome.setEnabledSystemUIMode(bare ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge));
+  }
 
   @override
   void initState() {
@@ -102,6 +110,7 @@ class _ShellState extends State<Shell> {
     if (w.small) return const Material(color: Colors.black, child: Stage());
     // Turning a phone on its side fills the screen with the picture
     final sideways = page.view == 'live' && w.cur != null && size.width > size.height && size.shortestSide < 600;
+    _bars(w.full || sideways);
     if (w.full || sideways) {
       return PopScope(
         canPop: false,
@@ -128,7 +137,10 @@ class _ShellState extends State<Shell> {
           body: Column(
             children: [
               Expanded(
-                child: switch (page.view) {
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    switch (page.view) {
                   'live' => const LiveView(),
                   'browse' => BrowseView(focus: _find),
                   'set' => SetView(page.filters),
@@ -140,7 +152,24 @@ class _ShellState extends State<Shell> {
                       WidgetsBinding.instance.addPostFrameCallback((_) => _find.requestFocus());
                     },
                   ),
-                },
+                    },
+                    // Keeps the clock and battery readable over whatever scrolls beneath them
+                    if (page.view == 'home' || page.view == 'mine')
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        height: MediaQuery.paddingOf(context).top * 1.3,
+                        child: const IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xF2070F2C), Color(0xCC070F2C), Color(0x00070F2C)], stops: [0, .6, 1]),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
               if (w.cur != null && page.view != 'live' && !w.tube) const MiniPlayer(),
             ],

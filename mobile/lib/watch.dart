@@ -100,11 +100,16 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
     if (i >= feeds.length) return _lost(c, me);
     phase = Phase.tuning;
     _tell();
-    if (feeds[i].tube) return; // The page in the player reports back through tubeOn and tubeLost
-    final v = open(feeds[i]);
     void fail() {
       if (me == _turn) unawaited(_failed(i));
     }
+
+    if (feeds[i].tube) {
+      // The page in the player reports back through tubeOn and tubeLost, unless it never loads
+      _wait = Timer(const Duration(seconds: 40), fail);
+      return;
+    }
+    final v = open(feeds[i]);
 
     _wait = Timer(patience, fail);
     try {
@@ -257,9 +262,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
     full = on;
     if (on) {
       SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     } else {
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
       SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
       Timer(const Duration(seconds: 2), () {
         if (!full) SystemChrome.setPreferredOrientations([]);

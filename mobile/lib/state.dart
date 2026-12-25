@@ -191,6 +191,12 @@ class AppState extends ChangeNotifier {
 
   String land(Channel c) => c.own ? 'Your playlist' : countryName(c.country);
   String countryName(String code) => cat.countries[code]?.$1 ?? code;
+  /// "From India", "From the Netherlands".
+  String from(String code) {
+    final n = countryName(code);
+    return RegExp('^(United|Netherlands|Philippines|Maldives|Bahamas|Gambia|Comoros|Seychelles|.* Republic|.* Islands)').hasMatch(n) ? 'From the $n' : 'From $n';
+  }
+
   String tongue(String l) => cat.languages[l] ?? l;
   String sub(Channel c) => c.local && c.country != home && !(scan?.ok.containsKey(c.id) ?? false) ? '${land(c)} only' : [land(c), if (c.langs.isNotEmpty) tongue(c.langs[0])].where((x) => x.isNotEmpty).join(', ');
 

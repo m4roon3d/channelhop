@@ -13,6 +13,7 @@ report() {
     adb shell dumpsys audio | grep -E "$PKG|state:started" | head -4; } >> $O/report.txt 2>&1
 }
 adb logcat -c
+adb shell dumpsys media.player | grep -E "decoder" | grep -iE "avc|h264" | head -4 > $O/report.txt
 adb logcat -v time > $O/logcat_all.txt 2>&1 &
 adb install -r channelhop-android.apk
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
@@ -39,8 +40,7 @@ adb emu network speed full; sleep 25; shot 13-size-fast
 adb shell input keyevent KEYCODE_BACK; sleep 3; shot 14-after-back
 watch "TV9Kannada.in"; sleep 28; shot 15-youtube; report "youtube"
 adb shell am start -W -n $PKG/.MainActivity > /dev/null
-adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
-watch "DW.de~eng"; sleep 14; shot 16-on-its-side
+adb shell settings put system accelerometer_rotation 0; watch "DW.de~eng"; sleep 12; adb shell settings put system user_rotation 1; sleep 6; shot 16-on-its-side
 grep -E "flutter |[Ii]mpeller|AndroidRuntime|FATAL|ExoPlayerImplInternal|$PKG" $O/logcat_all.txt | grep -v "GetInputBuffer" | tail -400 > $O/logcat.txt; rm -f $O/logcat_all.txt
 adb shell dumpsys meminfo $PKG | grep -E "TOTAL|Graphics" >> $O/report.txt
 exit 0

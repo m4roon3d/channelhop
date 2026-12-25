@@ -45,7 +45,7 @@ class HomeView extends StatelessWidget {
       if (app.askToScan) () => ScanPrompt(onScan: onScan),
       () => Rail('My dial', app.dial, list: 'dial', onMore: () => app.go(const Spot('mine'))),
       () => Rail('Start here', app.starters, list: 'start', width: math.min(300, MediaQuery.sizeOf(context).width * .68)),
-      if (near.isNotEmpty) () => Rail('From ${app.countryName(app.home)}', near.take(20).toList(), list: 'home', onMore: () => set('country', app.home)),
+      if (near.isNotEmpty) () => Rail(app.from(app.home), near.take(20).toList(), list: 'home', onMore: () => set('country', app.home)),
       () => const _DayParts(),
       () => _NewsRows(news, onMore: () => set('genre', 'News')),
       () => Rail('Music', some('Music', 14), list: 'Music', onMore: () => set('genre', 'Music')),
