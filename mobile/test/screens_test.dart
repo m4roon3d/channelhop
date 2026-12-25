@@ -95,6 +95,9 @@ void main() {
     w.tubeOn();
     await rest(tester);
     await shot(tester, '8-youtube');
+    app.go(const Spot('browse'));
+    await rest(tester);
+    await shot(tester, '8-youtube-mini');
     await close(tester, w);
   });
 

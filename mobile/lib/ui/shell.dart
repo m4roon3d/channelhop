@@ -118,8 +118,6 @@ class _ShellState extends State<Shell> {
         child: const Material(color: Colors.black, child: Stage(full: true)),
       );
     }
-    // YouTube's player can't shrink to the mini player
-    if (w.tube && page.view != 'live') WidgetsBinding.instance.addPostFrameCallback((_) => w.tube && app.page.view != 'live' ? w.stop() : null);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -171,7 +169,8 @@ class _ShellState extends State<Shell> {
                   ],
                 ),
               ),
-              if (w.cur != null && page.view != 'live' && !w.tube) const MiniPlayer(),
+              // Out of the way while typing in the search box, unless it's YouTube's, which would restart
+              if (w.cur != null && page.view != 'live' && (w.tube || MediaQuery.viewInsetsOf(context).bottom == 0)) const MiniPlayer(),
             ],
           ),
           bottomNavigationBar: _Tabs(view: page.view == 'set' ? 'browse' : page.view, onLive: _openLive),

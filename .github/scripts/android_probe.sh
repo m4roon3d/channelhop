@@ -33,14 +33,15 @@ adb shell input keyevent KEYCODE_SLEEP; sleep 8; report "screen off"
 adb shell input keyevent KEYCODE_WAKEUP; sleep 2; shot 9-lock-screen; adb shell wm dismiss-keyguard; sleep 3
 adb shell cmd media_session dispatch pause; sleep 3; report "paused from outside"
 adb shell cmd media_session dispatch next; sleep 14; shot 10-hopped; report "next from outside"
-# A stream that changes size as the connection does
-watch "AsianetNews.in"; sleep 15; shot 11-size-a
-adb emu network speed edge; sleep 25; shot 12-size-slow
-adb emu network speed full; sleep 25; shot 13-size-fast
-adb shell input keyevent KEYCODE_BACK; sleep 3; shot 14-after-back
-watch "TV9Kannada.in"; sleep 28; shot 15-youtube; report "youtube"
+# Swipes on the picture. The screen is 1080 by 2400, the picture from about 130 to 740.
+watch "DW.de~eng"; sleep 12
+adb shell input swipe 800 420 250 430 200; sleep 11; shot 11-swiped-left; report "swiped left"
+(adb shell input swipe 540 300 545 1500 2600 &) ; sleep 1.5; shot 12-pulling; sleep 4; shot 13-mini; report "swiped down"
+adb shell input tap 540 2010; sleep 3; shot 14-opened
+adb shell input swipe 540 600 540 250 150; sleep 5; shot 15-full; adb shell input swipe 1200 300 1200 900 200; sleep 5; shot 16-left-full
+watch "TV9Kannada.in"; sleep 9; shot 17-youtube; (adb shell input swipe 540 300 545 1500 2600 &) ; sleep 1.5; shot 18-youtube-pulling; sleep 4; shot 19-youtube-mini; adb shell input tap 300 1520; sleep 3; shot 20-youtube-opened
 adb shell am start -W -n $PKG/.MainActivity > /dev/null
-adb shell settings put system accelerometer_rotation 0; watch "DW.de~eng"; sleep 12; adb shell settings put system user_rotation 1; sleep 6; shot 16-on-its-side
+adb shell settings put system accelerometer_rotation 0; watch "DW.de~eng"; sleep 12; adb shell settings put system user_rotation 1; sleep 6; shot 21-on-its-side
 grep -E "flutter |[Ii]mpeller|AndroidRuntime|FATAL|ExoPlayerImplInternal|$PKG" $O/logcat_all.txt | grep -v "GetInputBuffer" | tail -400 > $O/logcat.txt; rm -f $O/logcat_all.txt
 adb shell dumpsys meminfo $PKG | grep -E "TOTAL|Graphics" >> $O/report.txt
 exit 0

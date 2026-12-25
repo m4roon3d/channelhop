@@ -15,6 +15,9 @@ class TubeView extends StatefulWidget {
   final Watch watch;
   final Feed feed;
 
+  /// There is only ever one, so moving between the large and the mini player doesn't restart it.
+  static final one = GlobalKey();
+
   /// Off in tests, where there is no web view.
   static bool enabled = true;
 
@@ -80,5 +83,12 @@ class _TubeViewState extends State<TubeView> {
   @override
   Widget build(BuildContext context) => _web == null
       ? const ColoredBox(color: Colors.black)
-      : WebViewWidget(controller: _web!, gestureRecognizers: {Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new)});
+      // Taps and sideways drags are YouTube's. Swipes up and down are left to the app, with nothing laid over the player.
+      : WebViewWidget(
+          controller: _web!,
+          gestureRecognizers: {
+            Factory<OneSequenceGestureRecognizer>(TapGestureRecognizer.new),
+            Factory<OneSequenceGestureRecognizer>(HorizontalDragGestureRecognizer.new),
+          },
+        );
 }

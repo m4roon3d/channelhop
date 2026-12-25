@@ -133,6 +133,8 @@ function slate(msg,to){const s=$('slate'),w=to||cur.w;s.className='slate'+(msg?'
 let yt=null;
 const ytId=s=>s[0].slice(3).split('|'),ytLive=s=>`https://www.youtube.com/channel/${ytId(s)[0]}/live`;
 function halt(){clearTimeout(wait);yt?.stop();yt=null;$('player').classList.remove('tube');hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
+// Leaves the picture playing at the bottom of the page it was opened from
+let from='home';const shrink=()=>location.hash=from;
 let hop=0,hops=0,why='';
 function play(c,go=true,dir=0){hop=dir;why='';
  if(!c)return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
@@ -201,7 +203,7 @@ $('find').onclick=()=>{location.hash='browse';if(view!='browse')route();$('q').f
 $('q').oninput=browse;$('more').onclick=()=>{shown+=60;setPage()};$('edit').onclick=()=>{editing=!editing;mine()};
 $('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target==$('sheet'))$('sheet').close()};
 $('pics').onchange=e=>{my.pics=e.target.checked;keep()};
-$('big').onclick=()=>location.hash='live';$('shut').onclick=off;for(const i of['zu','au'])$(i).onclick=()=>zap(-1);for(const i of['zd','ad'])$(i).onclick=()=>zap(1);
+$('big').onclick=$('grow').onclick=()=>location.hash='live';$('mini').onclick=shrink;$('shut').onclick=off;for(const i of['zu','au'])$(i).onclick=()=>zap(-1);for(const i of['zd','ad'])$(i).onclick=()=>zap(1);
 $('pp').onclick=()=>V.paused?V.play().catch(()=>{}):V.pause();$('mu').onclick=()=>V.muted=!V.muted;
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?$('stage').requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{}):V.webkitEnterFullscreen?.();
 $('pip').hidden=!document.pictureInPictureEnabled;$('pip').onclick=()=>(document.pictureInPictureElement?document.exitPictureInPicture():V.requestPictureInPicture()).catch(()=>{});
@@ -209,7 +211,15 @@ $('save').onclick=()=>{const i=my.saved.indexOf(cur.id);i<0?my.saved.push(cur.id
 $('dice').onclick=()=>{const a=all.filter(c=>alive(c)&&!local(c)&&c!=cur);play(a[Math.random()*a.length|0])};
 $('ver').onclick=()=>sheet('Quality',cur.s.map((s,i)=>[isYT(s)?'YouTube':s[1]?s[1]+'p':'Automatic',s[2]?'In country only':'Stream '+(i+1),i==tune.i,i]),i=>tune(i));
 $('zzz').onclick=()=>sheet('Sleep timer',[0,15,30,60,90].map(m=>[m?`Stop in ${m} minutes`:'Off','',sleep==m,m]),m=>{sleep=m;clearTimeout(sleepT);if(m)sleepT=setTimeout(()=>{sleep=0;$('zzz').lastChild.textContent='Sleep';$('zzz').setAttribute('aria-pressed',false);off()},m*6e4);$('zzz').lastChild.textContent=m?m+' min':'Sleep';$('zzz').setAttribute('aria-pressed',!!m)});
-{let y=null,moved=false;const s=$('stage');s.onpointerdown=e=>{if(!e.target.closest('button,a')){y=e.clientY;moved=false}};s.onpointerup=e=>{if(y===null)return;const d=e.clientY-y;y=null;if(view!='live')return;if(Math.abs(d)>44)zap(d<0?1:-1);else s.classList.contains('show')&&e.pointerType!='mouse'?s.classList.remove('show'):poke()};s.onpointermove=e=>{if(e.pointerType=='mouse')poke()}}
+// Swipe the picture down for the mini player, up for full screen, sideways to change channel
+{let a=null;const s=$('stage'),ease=(t,o)=>{s.style.transition=t?'transform .2s':'';s.style.transform=t===''?'':o||''};
+ s.onpointerdown=e=>{if(!e.target.closest('button,a')){a=[e.clientX,e.clientY,e.timeStamp];s.style.transition='';if(e.pointerType!='mouse')try{s.setPointerCapture(e.pointerId)}catch{}}};
+ s.onpointermove=e=>{if(e.pointerType=='mouse')return poke();if(!a||view!='live'||document.fullscreenElement)return;const y=e.clientY-a[1];if(y>12&&y>Math.abs(e.clientX-a[0]))s.style.transform=`translateY(${y}px) scale(${Math.max(.5,1-y/1100)})`};
+ s.onpointercancel=()=>{a=null;ease(1)};
+ s.onpointerup=e=>{if(!a)return;const x=e.clientX-a[0],y=e.clientY-a[1],fast=e.timeStamp-a[2]<260;a=null;if(view!='live')return;const far=(d,n)=>Math.abs(d)>n||fast&&Math.abs(d)>30,full=document.fullscreenElement;
+  if(Math.abs(y)>Math.abs(x)&&far(y,80)){ease('');if(y>0)full?$('fs').click():shrink();else if(!full)$('fs').click();return}
+  ease(1);if(far(x,60)&&Math.abs(x)>Math.abs(y))return zap(x<0?1:-1);
+  s.classList.contains('show')&&e.pointerType!='mouse'?s.classList.remove('show'):poke()}}
 {let d=null;const c=$('earth');c.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,a:globe.lon,b:globe.lat,m:0};c.setPointerCapture(e.pointerId);cancelAnimationFrame(globe.f)};
  c.onpointermove=e=>{if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;d.m=Math.max(d.m,Math.hypot(x,y));if(d.m>6){paused=true;clearTimeout(tourT);globe.lon=d.a-x/globe.R*57;globe.lat=Math.max(-65,Math.min(65,d.b+y/globe.R*57));globe.draw()}};
  c.onpointercancel=()=>d=null;c.onpointerup=e=>{if(!d)return;const tap=d.m<=6;d=null;const h=$('hh');if(h&&paused){h.innerHTML=ic('play');h.setAttribute('aria-label','Resume tour')}if(!tap)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=34;for(const [z,p] of Object.entries(world.zones)){const q=globe.at(...p);if(q){const k=Math.hypot(q[0]-x,q[1]-y);if(k<bd){bd=k;best=z}}}if(best){const o=all.find(c=>c.z==best);if(o)location.hash='country-'+o.c.toLowerCase()}}}
@@ -224,7 +234,7 @@ function route(){
  const h=location.hash.slice(1)||'home',m=h.match(/^(genre|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','browse','set','mine'].includes(v))v='home';
  view=v;B.dataset.view=v;for(const s of['home','live','browse','set','mine'])$(s).hidden=s!=v;
  const tabs={home:'#home',live:'#live',browse:'#browse',set:'#browse',mine:'#mine'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- scrollTo(0,0);if(v!='live'&&yt)off(); // YouTube's player can't shrink to the mini player
+ scrollTo(0,0);if(v!='live')from=h;
  if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='home'){prompt1();home();fit();hero(stop,0)}
  if(v=='live'){if(!cur){const c=by.get(my.recent[0])||starters()[0];if(!list.length)list=Object.assign([...listOf(shelfList)],{key:shelfList});play(c,false)}guide();document.querySelector('#strip [aria-selected=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(wide())document.querySelector('.line.on')?.scrollIntoView({block:'center'});scrollTo(0,0)}}
 addEventListener('hashchange',route);addEventListener('resize',()=>{fit();wire()});
@@ -235,7 +245,7 @@ const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(awa
  head=d[0];all=[...d.slice(1),...my.own];
  all.forEach(c=>by.set(c.id,c));tick();
  // Channel numbers: 1 to 99 are your presets, then each genre starts at the next free hundred
- let from=100;GENRES.forEach(g=>{let n=from;all.filter(c=>c.g[0]==g).sort((a,b)=>local(a)-local(b)||a.n.localeCompare(b.n)).forEach(c=>c.no=++n);from+=100*(Math.floor((n-from)/100)+1)});
+ let base=100;GENRES.forEach(g=>{let n=base;all.filter(c=>c.g[0]==g).sort((a,b)=>local(a)-local(b)||a.n.localeCompare(b.n)).forEach(c=>c.no=++n);base+=100*(Math.floor((n-base)/100)+1)});
  // Neighbouring cards never share a colour
  START.forEach((i,n)=>{const c=by.get(i);if(c)c.pi=n});GENRES.forEach(g=>{const m={},o=[...new Set(spread(all.filter(c=>c.g[0]==g)).map(c=>c.c))];all.filter(c=>c.g[0]==g&&c.pi===undefined).sort((a,b)=>local(a)-local(b)).forEach(c=>{m[c.c]=(m[c.c]??-1)+1;c.pi=m[c.c]+Math.max(0,o.indexOf(c.c))})});
  const z=Intl.DateTimeFormat().resolvedOptions().timeZone.replace('Calcutta','Kolkata');homeland=all.find(c=>c.z==z&&!c.own)?.c||'';

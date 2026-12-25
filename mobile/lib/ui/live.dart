@@ -14,18 +14,21 @@ import 'tube.dart';
 
 /// The picture, its on-screen controls, and the station card while it tunes.
 class Stage extends StatefulWidget {
-  const Stage({super.key, this.full = false});
+  const Stage({super.key, this.full = false, this.onPull, this.onDrop});
   final bool full;
+
+  /// Told how far down the picture has been pulled, and then whether it was let go far enough to shrink.
+  final ValueChanged<double>? onPull;
+  final ValueChanged<bool>? onDrop;
   @override
   State<Stage> createState() => _StageState();
 }
 
 class _StageState extends State<Stage> {
-  static final _tube = GlobalKey();
   bool _show = true, _name = true;
   Timer? _hide, _fade;
   Channel? _was;
-  double _dy = 0;
+  double _dx = 0, _dy = 0;
 
   void _poke() {
     _hide?.cancel();
@@ -33,9 +36,18 @@ class _StageState extends State<Stage> {
     _hide = Timer(const Duration(milliseconds: 3200), () => mounted ? setState(() => _show = false) : null);
   }
 
-  /// Up for the next channel, down for the one before.
-  void _swiped(Watch w) {
-    if (_dy.abs() > 44) w.hop(_dy < 0 ? 1 : -1);
+  /// Down shrinks the picture, or leaves full screen. Up fills the screen.
+  void _upOrDown(Watch w, DragEndDetails d) {
+    final v = d.primaryVelocity ?? 0, down = _dy > 90 || (_dy > 24 && v > 500), up = _dy < -60 || (_dy < -24 && v < -500);
+    widget.onDrop?.call(down);
+    if (widget.full && down) w.setFull(false);
+    if (!widget.full && up) w.setFull(true);
+  }
+
+  /// Left for the next channel, right for the one before.
+  void _sideways(Watch w, DragEndDetails d) {
+    final v = d.primaryVelocity ?? 0;
+    if (_dx.abs() > 60 || (_dx.abs() > 24 && v.abs() > 500)) w.hop(_dx < 0 ? 1 : -1);
   }
 
   @override
@@ -66,11 +78,21 @@ class _StageState extends State<Stage> {
     final v = w.video, controls = !w.tube && !w.small, pad = widget.full ? MediaQuery.viewPaddingOf(context) : EdgeInsets.zero;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => _show ? setState(() => _show = false) : _poke(),
+      // On YouTube's player taps are its own: only swipes up and down are read here
+      onTap: w.tube ? null : () => _show ? setState(() => _show = false) : _poke(),
       onDoubleTap: controls ? () => w.setFull(!w.full) : null,
-      onVerticalDragStart: controls ? (_) => _dy = 0 : null,
-      onVerticalDragUpdate: controls ? (d) => _dy += d.delta.dy : null,
-      onVerticalDragEnd: controls ? (_) => _swiped(w) : null,
+      onVerticalDragStart: w.small ? null : (_) => _dy = 0,
+      onVerticalDragUpdate: w.small
+          ? null
+          : (d) {
+              _dy += d.delta.dy;
+              widget.onPull?.call(math.max(0, _dy));
+            },
+      onVerticalDragEnd: w.small ? null : (d) => _upOrDown(w, d),
+      onVerticalDragCancel: w.small ? null : () => widget.onDrop?.call(false),
+      onHorizontalDragStart: controls ? (_) => _dx = 0 : null,
+      onHorizontalDragUpdate: controls ? (d) => _dx += d.delta.dx : null,
+      onHorizontalDragEnd: controls ? (d) => _sideways(w, d) : null,
       child: ColoredBox(
         color: Colors.black,
         child: LayoutBuilder(
@@ -78,7 +100,7 @@ class _StageState extends State<Stage> {
             fit: StackFit.expand,
             children: [
               if (v != null && v.value.isInitialized) Center(child: AspectRatio(aspectRatio: v.value.aspectRatio, child: VideoPlayer(v))),
-              if (w.tube) TubeView(key: _tube, watch: w, feed: w.feed!),
+              if (w.tube) TubeView(key: TubeView.one, watch: w, feed: w.feed!),
               IgnorePointer(
                 ignoring: w.phase != Phase.lost,
                 child: AnimatedOpacity(
@@ -250,13 +272,29 @@ class LiveView extends StatefulWidget {
   State<LiveView> createState() => _LiveViewState();
 }
 
-class _LiveViewState extends State<LiveView> {
+class _LiveViewState extends State<LiveView> with SingleTickerProviderStateMixin {
+  /// How far down the picture is pulled, 0 to 1 of the way to the bottom.
+  late final _pull = AnimationController(vsync: this, duration: const Duration(milliseconds: 220));
   final _scroll = ScrollController(), _tabs = ScrollController();
   final _tabKeys = <String, GlobalKey>{};
   String _shelf = '';
 
+  void _shrink() {
+    final app = Hop.of(context).app;
+    if (!app.back()) app.go(const Spot('home'));
+  }
+
+  void _drop(bool far) {
+    if (!far) {
+      _pull.animateBack(0, curve: Curves.easeOutCubic);
+      return;
+    }
+    _pull.animateTo(1, curve: Curves.easeOutCubic).then((_) => mounted ? _shrink() : null);
+  }
+
   @override
   void dispose() {
+    _pull.dispose();
     _scroll.dispose();
     _tabs.dispose();
     super.dispose();
@@ -277,10 +315,10 @@ class _LiveViewState extends State<LiveView> {
       _showTab(shelf);
     }
     final c = w.cur, glow = c == null ? Hue.panel : tintOf(c).ground;
-    return Column(
+    final tall = math.min(size.width * 9 / 16, size.height * .5);
+    final guide = Column(
       children: [
-        ColoredBox(color: Colors.black, child: SizedBox(height: top, width: double.infinity)),
-        SizedBox(width: double.infinity, height: math.min(size.width * 9 / 16, size.height * .5), child: const Stage()),
+        SizedBox(height: top + tall),
         Expanded(
           child: CustomScrollView(
             controller: _scroll,
@@ -341,6 +379,26 @@ class _LiveViewState extends State<LiveView> {
         ),
       ],
     );
+    return LayoutBuilder(
+      builder: (context, box) => AnimatedBuilder(
+        animation: _pull,
+        child: Stage(onPull: (d) => _pull.value = d / (box.maxHeight * .72), onDrop: _drop),
+        builder: (context, stage) {
+          // Shrinks towards where the mini player will be
+          final p = _pull.value, small = w.tube ? 1.0 : 117 / size.width, k = 1 - (1 - small) * p, h = tall * k;
+          final rest = w.tube ? MiniPlayer.tubeHeight + MiniPlayer.tubeBar + 8 : 74.0;
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: Opacity(opacity: (1 - p * 1.4).clamp(0, 1), child: guide),
+              ),
+              Positioned(top: 0, left: 0, right: 0, height: top, child: Opacity(opacity: 1 - p, child: const ColoredBox(color: Colors.black))),
+              Positioned(top: top + (box.maxHeight - rest - top) * p, left: 8 * p, width: size.width * k - (w.tube ? 16 * p : 0), height: h, child: stage!),
+            ],
+          );
+        },
+      ),
+    );
   }
 }
 
@@ -384,7 +442,24 @@ class _Now extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: type(28, w: 800, wide: 108, line: 1.05)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: type(28, w: 800, wide: 108, line: 1.05)),
+              ),
+              Transform.translate(
+                offset: const Offset(12, -9),
+                child: Tap(
+                  Ic.down,
+                  label: 'Shrink to mini player',
+                  onTap: () {
+                    if (!app.back()) app.go(const Spot('home'));
+                  },
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 6),
           Text(about, style: type(15, color: const Color(0xFFC9D3F5), line: 1.4)),
           const SizedBox(height: 10),
@@ -456,52 +531,102 @@ class _Act extends StatelessWidget {
   );
 }
 
-/// What's on, kept at the bottom of every other page.
-class MiniPlayer extends StatelessWidget {
+/// What's on, kept at the bottom of every other page. Swipe up to open it, down to stop.
+class MiniPlayer extends StatefulWidget {
   const MiniPlayer({super.key});
+
+  /// YouTube doesn't allow its player to be smaller than 200 by 200, or covered,
+  /// so its channels get a larger one with the controls above the picture.
+  static const tubeHeight = 200.0, tubeBar = 52.0;
+
+  @override
+  State<MiniPlayer> createState() => _MiniPlayerState();
+}
+
+class _MiniPlayerState extends State<MiniPlayer> {
+  double _dy = 0;
+
+  void _let(DragEndDetails d) {
+    final hop = Hop.of(context), v = d.primaryVelocity ?? 0;
+    if (_dy < -30 || v < -500) {
+      hop.app.go(const Spot('live'));
+    } else if (_dy > 40 || v > 700) {
+      hop.watch.stop();
+    }
+    if (mounted) setState(() => _dy = 0);
+  }
 
   @override
   Widget build(BuildContext context) {
     final hop = Hop.of(context), w = hop.watch, c = w.cur!, v = w.video;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-      child: Material(
-        color: Hue.lift,
-        elevation: 10,
-        borderRadius: BorderRadius.circular(12),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => hop.app.go(const Spot('live')),
-          child: SizedBox(
-            height: 66,
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 117,
-                  height: 66,
-                  child: w.phase == Phase.on && v != null
-                      ? ColoredBox(
-                          color: Colors.black,
-                          child: Center(child: AspectRatio(aspectRatio: v.value.aspectRatio, child: VideoPlayer(v))),
-                        )
-                      : CustomPaint(painter: IdentPainter(Ident.of(c))),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    void open() => hop.app.go(const Spot('live'));
+    final name = Expanded(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: type(17, w: 750, line: 1.15)),
+          Text(w.phase == Phase.lost ? 'Not playing' : hop.app.sub(c), maxLines: 1, overflow: TextOverflow.ellipsis, style: type(14, color: Hue.soft, line: 1.35)),
+        ],
+      ),
+    );
+    final stop = Tap(Ic.close, label: 'Stop', onTap: w.stop);
+    return GestureDetector(
+      onVerticalDragUpdate: (d) => setState(() => _dy += d.delta.dy),
+      onVerticalDragEnd: _let,
+      onVerticalDragCancel: () => setState(() => _dy = 0),
+      child: Transform.translate(
+        offset: Offset(0, _dy.clamp(-24, 60)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+          child: Material(
+            color: Hue.lift,
+            elevation: 10,
+            borderRadius: BorderRadius.circular(12),
+            clipBehavior: Clip.antiAlias,
+            child: w.tube
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: type(17, w: 750, line: 1.15)),
-                      Text(w.phase == Phase.lost ? 'Not playing' : hop.app.sub(c), maxLines: 1, overflow: TextOverflow.ellipsis, style: type(14, color: Hue.soft, line: 1.35)),
+                      SizedBox(
+                        height: MiniPlayer.tubeBar,
+                        child: InkWell(
+                          onTap: open,
+                          child: Row(children: [const SizedBox(width: 14), name, Tap(Ic.up, label: 'Open player', onTap: open), stop, const SizedBox(width: 4)]),
+                        ),
+                      ),
+                      SizedBox(
+                        height: MiniPlayer.tubeHeight,
+                        width: double.infinity,
+                        child: TubeView(key: TubeView.one, watch: w, feed: w.feed!),
+                      ),
                     ],
+                  )
+                : InkWell(
+                    onTap: open,
+                    child: SizedBox(
+                      height: 66,
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 117,
+                            height: 66,
+                            child: w.phase == Phase.on && v != null
+                                ? ColoredBox(
+                                    color: Colors.black,
+                                    child: Center(child: AspectRatio(aspectRatio: v.value.aspectRatio, child: VideoPlayer(v))),
+                                  )
+                                : CustomPaint(painter: IdentPainter(Ident.of(c))),
+                          ),
+                          const SizedBox(width: 12),
+                          name,
+                          if (w.phase == Phase.on) Tap(w.paused ? Ic.play : Ic.pause, label: w.paused ? 'Play' : 'Pause', onTap: w.playPause),
+                          stop,
+                          const SizedBox(width: 4),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-                if (w.phase == Phase.on) Tap(w.paused ? Ic.play : Ic.pause, label: w.paused ? 'Play' : 'Pause', onTap: w.playPause),
-                Tap(Ic.close, label: 'Stop', onTap: w.stop),
-                const SizedBox(width: 4),
-              ],
-            ),
           ),
         ),
       ),
