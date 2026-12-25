@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>channelhop player</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>html,body,#yt{margin:0;width:100%;height:100%;background:#000;overflow:hidden}iframe{width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<div id="yt"></div>
+<script src="tube.js"></script>
+<script>
+// The Android app plays YouTube channels through this page, in YouTube's own player.
+// It opens tube.html?id=CHANNEL&who=NAME&first=one|list and hears back through "hop".
+{
+const q=new URLSearchParams(location.search),id=q.get('id')||'',say=m=>window.hop?.postMessage?.(m);
+let t=null;
+window.pauseTube=()=>t?.pause();
+if(/^UC[\w-]{22}$/.test(id))Tube.api().then(()=>{t=Tube.open(document.getElementById('yt'),{id,who:(q.get('who')||'').replace(/[^a-z0-9]/g,''),first:q.get('first')=='one'?'one':'list'},{full:false,live:()=>say('live'),fail:()=>say('lost')})}).catch(()=>say('lost'));
+else say('lost');
+}
+</script>
+</body>
+</html>

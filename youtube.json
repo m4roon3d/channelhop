@@ -34,5 +34,7 @@
 {"id": "TV5News.in", "n": "TV5 News", "yt": "UCAR3h_9fLV82N2FH4cE4RKw", "who": "tv5news", "first": "list", "l": ["tel"], "w": "http://www.tv5news.in/"},
 {"id": "SakshiTV.in", "n": "Sakshi TV", "yt": "UCQ_FATLW83q-4xJ2fsi8qAw", "who": "sakshitv", "first": "list", "l": ["tel"], "w": "https://www.sakshi.com/"},
 {"id": "ABNAndhraJyoti.in", "n": "ABN Andhra Jyoti", "yt": "UC_2irx_BQR7RsBKmUV9fePQ", "who": "abn", "first": "list", "l": ["tel"], "w": "https://www.andhrajyothy.com/"},
-{"id": "RepublicKannada.in", "n": "Republic Kannada", "yt": "UCJHrhOU9TPxBfyZ4regtDNQ", "who": "republickannada", "first": "list", "l": ["kan"], "w": "https://kannada.republicworld.com/"}
+{"id": "RepublicKannada.in", "n": "Republic Kannada", "yt": "UCJHrhOU9TPxBfyZ4regtDNQ", "who": "republickannada", "first": "list", "l": ["kan"], "w": "https://kannada.republicworld.com/"},
+{"id": "NewsFirstKannada.in", "n": "NewsFirst Kannada", "yt": "UCFRlIV1mX-traJb5fd7S3nw", "who": "newsfirst", "first": "one", "l": ["kan"], "w": "https://newsfirstlive.com/"},
+{"id": "ZeeKannadaNews.in", "n": "Zee Kannada News", "yt": "UCUSY2EZK7_2_1-wsZVbdzsQ", "who": "zeekannadanews", "first": "one", "l": ["kan"], "w": "https://zeenews.india.com/kannada/"}
 ]

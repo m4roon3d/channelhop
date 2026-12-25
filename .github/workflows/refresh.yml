@@ -17,7 +17,7 @@ jobs:
         run: python tools/build_catalogue.py "" fresh.json && mv fresh.json channels.json || echo "kept old catalogue"
       - name: Test every stream
         run: python tools/check_streams.py channels.json || echo "kept old test results"
-      - run: mkdir site && cp index.html check.html youtube.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/
+      - run: mkdir site && cp index.html check.html tube.html youtube.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: go
