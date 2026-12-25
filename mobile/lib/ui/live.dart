@@ -86,6 +86,7 @@ class _StageState extends State<Stage> {
           ? null
           : (d) {
               _dy += d.delta.dy;
+              if (_show && _dy > 12) setState(() => _show = false);
               widget.onPull?.call(math.max(0, _dy));
             },
       onVerticalDragEnd: w.small ? null : (d) => _upOrDown(w, d),
@@ -385,7 +386,7 @@ class _LiveViewState extends State<LiveView> with SingleTickerProviderStateMixin
         child: Stage(onPull: (d) => _pull.value = d / (box.maxHeight * .72), onDrop: _drop),
         builder: (context, stage) {
           // Shrinks towards where the mini player will be
-          final p = _pull.value, small = w.tube ? 1.0 : 117 / size.width, k = 1 - (1 - small) * p, h = tall * k;
+          final p = _pull.value, small = w.tube ? 1.0 : 117 / size.width, k = 1 - (1 - small) * p;
           final rest = w.tube ? MiniPlayer.tubeHeight + MiniPlayer.tubeBar + 8 : 74.0;
           return Stack(
             children: [
@@ -393,7 +394,13 @@ class _LiveViewState extends State<LiveView> with SingleTickerProviderStateMixin
                 child: Opacity(opacity: (1 - p * 1.4).clamp(0, 1), child: guide),
               ),
               Positioned(top: 0, left: 0, right: 0, height: top, child: Opacity(opacity: 1 - p, child: const ColoredBox(color: Colors.black))),
-              Positioned(top: top + (box.maxHeight - rest - top) * p, left: 8 * p, width: size.width * k - (w.tube ? 16 * p : 0), height: h, child: stage!),
+              Positioned(
+                top: top + (box.maxHeight - rest - top) * p,
+                left: w.tube ? 0 : 8 * p,
+                width: size.width,
+                height: tall,
+                child: Transform.scale(scale: k, alignment: Alignment.topLeft, child: stage),
+              ),
             ],
           );
         },
