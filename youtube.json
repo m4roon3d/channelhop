@@ -33,5 +33,9 @@
 {"id": "V6News.in", "n": "V6 News", "yt": "UCDCMjD1XIAsCZsYHNMGVcog", "who": "v6news", "first": "list", "l": ["tel"], "w": "https://www.v6velugu.com/"},
 {"id": "TV5News.in", "n": "TV5 News", "yt": "UCAR3h_9fLV82N2FH4cE4RKw", "who": "tv5news", "first": "list", "l": ["tel"], "w": "http://www.tv5news.in/"},
 {"id": "SakshiTV.in", "n": "Sakshi TV", "yt": "UCQ_FATLW83q-4xJ2fsi8qAw", "who": "sakshitv", "first": "list", "l": ["tel"], "w": "https://www.sakshi.com/"},
-{"id": "ABNAndhraJyoti.in", "n": "ABN Andhra Jyoti", "yt": "UC_2irx_BQR7RsBKmUV9fePQ", "who": "abn", "first": "list", "l": ["tel"], "w": "https://www.andhrajyothy.com/"}
+{"id": "ABNAndhraJyoti.in", "n": "ABN Andhra Jyoti", "yt": "UC_2irx_BQR7RsBKmUV9fePQ", "who": "abn", "first": "list", "l": ["tel"], "w": "https://www.andhrajyothy.com/"},
+{"id": "PublicTV.in", "n": "Public TV", "yt": "UCl-OodciBGZ0k8K8rBZGe4w", "who": "publictv", "first": "list", "l": ["kan"], "w": "http://publictv.in/"},
+{"id": "RepublicKannada.in", "n": "Republic Kannada", "yt": "UCJHrhOU9TPxBfyZ4regtDNQ", "who": "republickannada", "first": "list", "l": ["kan"], "w": "https://kannada.republicworld.com/"},
+{"id": "BtvNews.in", "n": "Btv News", "yt": "UC55LzMuR6ZeSpJMNCAfzb8w", "who": "btvnews", "first": "list", "l": ["kan"], "w": "http://btvnewslive.com/"},
+{"id": "PrajaaTV.in", "n": "Prajaa TV", "yt": "UCzbp060f3-VA3VvrUYjIYBQ", "who": "prajaatv", "first": "list", "l": ["kan"], "w": "https://prajatvkannada.com/"}
 ]
