@@ -449,14 +449,22 @@ class _Now extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          Stack(
             children: [
-              Expanded(
-                child: Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: type(28, w: 800, wide: 108, line: 1.05)),
+              Padding(
+                padding: const EdgeInsets.only(right: 46),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: type(28, w: 800, wide: 108, line: 1.05)),
+                    const SizedBox(height: 6),
+                    Text(about, style: type(15, color: const Color(0xFFC9D3F5), line: 1.4)),
+                  ],
+                ),
               ),
-              Transform.translate(
-                offset: const Offset(12, -9),
+              Positioned(
+                right: 0,
+                top: 0,
                 child: Tap(
                   Ic.down,
                   label: 'Shrink to mini player',
@@ -467,8 +475,6 @@ class _Now extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          Text(about, style: type(15, color: const Color(0xFFC9D3F5), line: 1.4)),
           const SizedBox(height: 10),
           Row(
             children: [

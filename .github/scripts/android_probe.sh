@@ -16,6 +16,7 @@ adb logcat -c
 adb shell dumpsys media.player | grep -E "decoder" | grep -iE "avc|h264" | head -4 > $O/report.txt
 adb logcat -v time > $O/logcat_all.txt 2>&1 &
 adb install -r channelhop-android.apk
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n $PKG/.MainActivity
 sleep 20
