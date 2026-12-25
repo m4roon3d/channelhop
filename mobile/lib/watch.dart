@@ -96,6 +96,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
     unawaited(_drop());
     at = i;
     message = link = '';
+    _seen = Duration.zero;
     if (i >= feeds.length) return _lost(c, me);
     phase = Phase.tuning;
     _tell();

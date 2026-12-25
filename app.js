@@ -234,8 +234,8 @@ const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(awa
  let d;try{[d,world]=await Promise.all([get('channels'),get('world')])}catch{$('when').textContent='The channel list did not load. Check the connection and reload the page.';return}
  head=d[0];all=[...d.slice(1),...my.own];
  all.forEach(c=>by.set(c.id,c));tick();
- // Channel numbers: 1 to 99 are your presets, then each genre has its own hundreds
- GENRES.forEach((g,i)=>{let n=100*(i+1);all.filter(c=>c.g[0]==g).sort((a,b)=>local(a)-local(b)||a.n.localeCompare(b.n)).forEach(c=>c.no=++n)});
+ // Channel numbers: 1 to 99 are your presets, then each genre starts at the next free hundred
+ let from=100;GENRES.forEach(g=>{let n=from;all.filter(c=>c.g[0]==g).sort((a,b)=>local(a)-local(b)||a.n.localeCompare(b.n)).forEach(c=>c.no=++n);from+=100*(Math.floor((n-from)/100)+1)});
  // Neighbouring cards never share a colour
  START.forEach((i,n)=>{const c=by.get(i);if(c)c.pi=n});GENRES.forEach(g=>{const m={},o=[...new Set(spread(all.filter(c=>c.g[0]==g)).map(c=>c.c))];all.filter(c=>c.g[0]==g&&c.pi===undefined).sort((a,b)=>local(a)-local(b)).forEach(c=>{m[c.c]=(m[c.c]??-1)+1;c.pi=m[c.c]+Math.max(0,o.indexOf(c.c))})});
  const z=Intl.DateTimeFormat().resolvedOptions().timeZone.replace('Calcutta','Kolkata');homeland=all.find(c=>c.z==z&&!c.own)?.c||'';

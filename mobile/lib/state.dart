@@ -108,12 +108,15 @@ class AppState extends ChangeNotifier {
     for (final (i, id) in starting.indexed) {
       _by[id]?.tint = i;
     }
-    for (final (i, g) in genreNames.indexed) {
+    // 1 to 99 are your presets, then each genre starts at the next free hundred
+    var from = 100;
+    for (final g in genreNames) {
       final l = groups[g] ?? [];
       l.sort(order);
       for (final (n, x) in l.indexed) {
-        x.no = 100 * (i + 1) + n + 1;
+        x.no = from + n + 1;
       }
+      from += 100 * (l.length ~/ 100 + 1);
       final places = <String>[...{for (final x in spread(l)) x.country}], seen = <String, int>{};
       for (final x in l) {
         if (x.tint != null) continue;
