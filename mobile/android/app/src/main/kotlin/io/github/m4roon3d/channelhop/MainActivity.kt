@@ -60,7 +60,8 @@ class MainActivity : AudioServiceActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         // Live streams change size as the connection does. Flutter's newer video path ignores a frame's size
-        // (flutter/flutter#144407), leaving a small picture in the corner of the old one. This one respects it.
+        // (flutter/flutter#144407), leaving a small picture in the corner of the old one. This one respects it,
+        // and needs the OpenGL renderer, which the manifest asks for.
         FlutterRenderer.debugForceSurfaceProducerGlTextures = true
         super.configureFlutterEngine(flutterEngine)
         playingChannel()
