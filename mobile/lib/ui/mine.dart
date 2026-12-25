@@ -255,7 +255,7 @@ class _Choice extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 54),
+        constraints: const BoxConstraints(minHeight: 60),
         child: Row(
           children: [
             Container(

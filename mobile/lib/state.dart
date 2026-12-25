@@ -247,7 +247,7 @@ class AppState extends ChangeNotifier {
   List<Channel> get dial => [for (final i in saved) ?_by[i]];
   List<Channel> get lately => [for (final i in recent) ?_by[i]];
   List<Channel> get starters => [for (final i in starting) if (_by[i] case final c? when alive(c)) c];
-  List<Channel> fromCountry(String code) => openFirst(all.where((c) => c.country == code && alive(c)));
+  List<Channel> fromCountry(String code) => openFirst(all.where((c) => c.country == code && alive(c)).sortedBy((c) => c.no));
 
   /// The lists down the side of the guide.
   List<(String, String)> get guideLists => [
@@ -305,7 +305,7 @@ class AppState extends ChangeNotifier {
     'lang' => c.langs.contains(v),
     _ => inPart(c, v),
   };
-  List<Channel> matching(Map<String, String> f) => [for (final c in all) if (alive(c) && f.entries.every((e) => _passes(c, e.key, e.value))) c];
+  List<Channel> matching(Map<String, String> f) => all.where((c) => alive(c) && f.entries.every((e) => _passes(c, e.key, e.value))).sortedBy((c) => c.no);
   String label(String kind, String v) => switch (kind) {
     'genre' => v,
     'country' => countryName(v),

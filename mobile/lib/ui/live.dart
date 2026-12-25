@@ -101,7 +101,7 @@ class _StageState extends State<Stage> {
                                 '${hop.app.number(c)}  ${c.name}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: type((box.maxWidth * .06).clamp(24, 46), w: 820, wide: 118, line: 1).copyWith(shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 6, offset: Offset(0, 1))]),
+                                style: type((box.maxWidth * .06).clamp(24, 38), w: 820, wide: 118, line: 1).copyWith(shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 6, offset: Offset(0, 1))]),
                               )
                             : null,
                       ),
@@ -140,7 +140,7 @@ class _StageState extends State<Stage> {
             ),
             child: Row(
               children: [
-                Tap(w.paused ? Ic.play : Ic.pause, label: w.paused ? 'Play' : 'Pause', onTap: () => then(w.playPause)),
+                Tap(w.paused || w.phase == Phase.lost ? Ic.play : Ic.pause, label: w.paused || w.phase == Phase.lost ? 'Play' : 'Pause', onTap: () => then(w.playPause)),
                 Tap(w.muted ? Ic.mute : Ic.sound, label: w.muted ? 'Unmute' : 'Mute', onTap: () => then(w.toggleMute)),
                 const Spacer(),
                 Tap(Ic.window, label: 'Small window', onTap: w.phase == Phase.on ? () => w.device.openWindow() : null),
@@ -263,8 +263,9 @@ class _LiveViewState extends State<LiveView> {
   }
 
   void _showTab(String key) => WidgetsBinding.instance.addPostFrameCallback((_) {
-    final c = _tabKeys[key]?.currentContext;
-    if (c != null && c.mounted) Scrollable.ensureVisible(c, alignment: .5, duration: const Duration(milliseconds: 200));
+    // The strip alone moves, not the page it sits in
+    final tab = _tabKeys[key]?.currentContext?.findRenderObject();
+    if (tab != null && _tabs.hasClients) _tabs.position.ensureVisible(tab, alignment: .5, duration: const Duration(milliseconds: 200));
   });
 
   @override
@@ -396,7 +397,7 @@ class _Now extends StatelessWidget {
               _Act(Ic.dial, at < 0 ? 'Save' : 'Preset ${at + 1}', on: at >= 0, onTap: () => app.toggleSaved(c)),
               _Act(
                 Ic.dice,
-                'Surprise me',
+                'Surprise',
                 onTap: () {
                   final n = app.surprise(c);
                   if (n != null) w.play(n, hop: 1);

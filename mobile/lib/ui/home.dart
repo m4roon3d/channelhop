@@ -219,7 +219,7 @@ class _HeroState extends State<GlobeHero> with TickerProviderStateMixin {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(skyline(s.la, s.lo, app.now()), maxLines: 1, overflow: TextOverflow.ellipsis, style: type(18, w: 550, color: const Color(0xFFDFE5FF), line: 1.25)),
+                        child: Text(skyline(s.la, s.lo, app.now()), maxLines: 2, overflow: TextOverflow.ellipsis, style: type(18, w: 550, color: const Color(0xFFDFE5FF), line: 1.25)),
                       ),
                       Tap(Ic.prev, label: 'Previous city', size: 44, onTap: () => _go(_stop - 1 + stops.length)),
                       Tap(
@@ -324,7 +324,7 @@ class ScanPrompt extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Tune in from where you are', style: type(23, w: 750, wide: 108, line: 1.05)),
+        Text('Tune in from where you are', style: type(20, w: 750, wide: 108, line: 1.05)),
         const SizedBox(height: 8),
         Text(
           'Some stations only open to viewers in their own country, and some are off air. A scan checks every channel from this phone and keeps the ones that play.',

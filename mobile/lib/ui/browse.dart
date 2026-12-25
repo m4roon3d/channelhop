@@ -145,7 +145,12 @@ class _GenreTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(genre, maxLines: 2, style: type(20, w: 800, wide: 104, color: art.tint.letters, line: 1)),
+                  genre.contains(' ')
+                      ? Text(genre, maxLines: 2, style: type(20, w: 800, wide: 104, color: art.tint.letters, line: 1))
+                      : FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(genre, style: type(20, w: 800, wide: 104, color: art.tint.letters, line: 1)),
+                        ),
                   const Spacer(),
                   Text('$count', style: type(15, w: 650, color: art.tint.letters)),
                 ],
