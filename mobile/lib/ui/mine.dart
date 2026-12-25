@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../device.dart';
 import '../look.dart';
-import '../state.dart';
 import 'bits.dart';
 
 /// Presets, what you watched lately, and the app's settings.

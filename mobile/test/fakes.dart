@@ -6,7 +6,6 @@ import 'package:channelhop/pictures.dart';
 import 'package:channelhop/state.dart';
 import 'package:channelhop/watch.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as zones;
 import 'package:video_player/video_player.dart';
@@ -30,6 +29,7 @@ class FakeVideo extends VideoPlayerController {
   @override
   Future<void> setVolume(double volume) async => value = value.copyWith(volume: volume);
   @override
+  // ignore: must_call_super
   Future<void> dispose() async {
     closed = true;
   }

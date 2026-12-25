@@ -377,7 +377,8 @@ Future<T?> choose<T>(BuildContext context, String title, List<(String, String, b
             padding: const EdgeInsets.only(bottom: 14),
             itemCount: options.length,
             itemBuilder: (context, i) {
-              final (name, note, on, value) = options[i], c = on ? Hue.glow : Hue.ink;
+              final (name, note, on, value) = options[i];
+              final c = on ? Hue.glow : Hue.ink;
               return InkWell(
                 onTap: () => Navigator.pop(context, value),
                 child: Container(
