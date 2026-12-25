@@ -20,6 +20,7 @@ import android.util.Rational
 import android.view.WindowManager
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.renderer.FlutterRenderer
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileOutputStream
@@ -58,6 +59,9 @@ class MainActivity : AudioServiceActivity() {
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        // Live streams change size as the connection does. Flutter's newer video path ignores a frame's size
+        // (flutter/flutter#144407), leaving a small picture in the corner of the old one. This one respects it.
+        FlutterRenderer.debugForceSurfaceProducerGlTextures = true
         super.configureFlutterEngine(flutterEngine)
         playingChannel()
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "channelhop/device").also { ch ->
