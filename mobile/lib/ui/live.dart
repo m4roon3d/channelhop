@@ -451,7 +451,8 @@ class _Now extends StatelessWidget {
         children: [
           Stack(
             children: [
-              Padding(
+              Container(
+                width: double.infinity,
                 padding: const EdgeInsets.only(right: 46),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
