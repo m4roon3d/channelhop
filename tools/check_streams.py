@@ -12,6 +12,8 @@ UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/140 Safari/537.3
 
 
 def test(s):
+    if s[0].startswith("yt:"):  # played by YouTube, see check.html
+        return None
     try:
         req = urllib.request.Request(s[0], headers={"User-Agent": UA, "Origin": "https://example.org"})
         with urllib.request.urlopen(req, timeout=15) as r:
@@ -29,6 +31,9 @@ with concurrent.futures.ThreadPoolExecutor(32) as pool:
 for s, m in zip(streams, marks):
     s[3:] = [] if m is None else [m]
 alive = sum(1 for m in marks if m)
+for c in data[1:]:
+    if c["c"] == "IN":
+        print("IN", c["n"], ",".join(c["l"]), ["yt" if s[0].startswith("yt:") else (s[3] if len(s) > 3 else "?") for s in c["s"]])
 print(f"{len(streams)} streams, {alive} answered, {marks.count(1)} play in a browser")
 if alive < len(streams) * 0.2:
     sys.exit("Too few answered. The network is probably at fault, so the old file stays.")

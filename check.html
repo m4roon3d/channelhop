@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>channelhop YouTube check</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:20px;background:#0c1840;color:#f5f7ff}#out{white-space:pre-wrap}.p{display:inline-block;width:240px;height:200px;margin:4px}a{color:#ffb199}</style></head><body>
+<h1>YouTube check</h1><p>Opens each channel's live stream in YouTube's player and reports what it shows. It checks youtube.json, or the channel ids after # in the address.</p><p id="state">Starting</p><div id="out"></div><div id="box"></div>
+<script>
+{
+const $=i=>document.getElementById(i),line=t=>$('out').append(t+'\n');
+window.onYouTubeIframeAPIReady=async()=>{
+ let ids=location.hash.slice(1).split(',').filter(Boolean);if(!ids.length)ids=(await(await fetch('youtube.json')).json()).map(c=>c.yt);
+ let i=0,done=0;
+ const one=id=>new Promise(ok=>{const d=document.createElement('div'),w=document.createElement('div');w.className='p';w.append(d);$('box').append(w);let p,t,err='',st='';
+  const end=()=>{clearTimeout(t);let v={};try{v=p.getVideoData()||{}}catch{}line([id,v.author||'-',v.isLive?'LIVE':'not live',err?'error '+err:st||'no reply',(v.title||'').slice(0,60)].join(' | '));try{p.destroy()}catch{}w.remove();done++;$('state').textContent=`Checked ${done} of ${ids.length}`;ok()};
+  t=setTimeout(end,12000);
+  p=new YT.Player(d,{width:240,height:200,videoId:'live_stream',playerVars:{channel:id,autoplay:1,mute:1,playsinline:1,origin:location.origin},events:{onError:e=>{err=e.data;setTimeout(end,400)},onStateChange:e=>{st={'-1':'unstarted',0:'ended',1:'playing',2:'paused',3:'buffering',5:'cued'}[e.data];if(e.data==1)setTimeout(end,700)}}})});
+ const run=async()=>{while(i<ids.length)await one(ids[i++])};await Promise.all([run(),run(),run(),run(),run(),run()]);$('state').textContent=`Finished ${done} of ${ids.length}`};
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s);
+}
+</script></body></html>

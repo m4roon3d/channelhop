@@ -16,7 +16,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clock={};
 function tick(){const n=new Date;for(const z of new Set(all.map(c=>c.z)))try{clock[z]=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(n)}catch{clock[z]=''}}
 const hr=c=>+(clock[c.z]||'12').slice(0,2),land=c=>c.own?'Your playlist':head.countries[c.c]?.[0]||c.c||'',tongue=l=>head.langs[l]||l,langs=c=>c.l.map(tongue);
-const alive=c=>!c.s.length||c.s.some(s=>s[3]!==0),local=c=>c.s.length&&c.s.every(s=>s[2]);
+const alive=c=>!c.s.length||c.s.some(s=>s[3]!==0),local=c=>c.s.length>0&&c.s.every(s=>s[2]);
 const sub=c=>local(c)?`${land(c)} only`:[land(c),langs(c)[0]].filter(Boolean).join(', ');
 const count=(fn,a=all)=>{const m={};a.filter(alive).forEach(c=>fn(c).forEach(x=>m[x]=(m[x]||0)+1));return m};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-'),many1=(n,w='channel')=>`${n} ${w}${n==1?'':'s'}`;
@@ -42,7 +42,7 @@ function pump(){while(busy<2&&queue.length&&wantPics()){const c=by.get(queue.shi
 function grab(v){if(!v.videoWidth)return'';const k=document.createElement('canvas');k.width=384;k.height=216;const x=k.getContext('2d',{willReadFrequently:true}),s=Math.max(384/v.videoWidth,216/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;try{x.drawImage(v,(384-w)/2,(216-h)/2,w,h);const d=x.getImageData(0,0,384,216).data;let t=0;for(let i=0;i<d.length;i+=1604)t+=d[i]+d[i+1]+d[i+2];if(t/(d.length/1604)<36)return'';return k.toDataURL('image/jpeg',.72)}catch{return''}}
 async function frame(c){await lib();if(blocked||!window.Hls?.isSupported())return'';
  return new Promise(ok=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;const h=new Hls({startLevel:0,maxBufferLength:2,maxMaxBufferLength:3,manifestLoadingMaxRetry:0,levelLoadingMaxRetry:0,fragLoadingMaxRetry:0,capLevelToPlayerSize:false});
-  const end=u=>{clearTimeout(t);h.destroy();ok(u||'')},t=setTimeout(end,9000);h.on(Hls.Events.ERROR,(_,d)=>d.fatal&&end());h.on(Hls.Events.MANIFEST_PARSED,()=>{h.autoLevelCapping=0});v.onloadeddata=()=>setTimeout(()=>end(grab(v)),120);const s=c.s.filter(s=>!s[2]&&s[3]!==0).sort((a,b)=>(b[3]===1)-(a[3]===1)||(a[1]||9e3)-(b[1]||9e3))[0];h.loadSource(s[0]);h.attachMedia(v)})}
+  const end=u=>{clearTimeout(t);h.destroy();ok(u||'')},t=setTimeout(end,9000);h.on(Hls.Events.ERROR,(_,d)=>d.fatal&&end());h.on(Hls.Events.MANIFEST_PARSED,()=>{h.autoLevelCapping=0});v.onloadeddata=()=>setTimeout(()=>end(grab(v)),120);const s=c.s.filter(s=>!s[2]&&s[3]!==0&&!isYT(s)).sort((a,b)=>(b[3]===1)-(a[3]===1)||(a[1]||9e3)-(b[1]||9e3))[0];if(!s)return end();h.loadSource(s[0]);h.attachMedia(v)})}
 function hang(c,u){pics.set(c.id,[u,Date.now()]);const a=[...pics].sort((x,y)=>y[1][1]-x[1][1]).slice(0,40);store('channelhop:pics',Object.fromEntries(a));
  document.querySelectorAll('[data-p]').forEach(e=>{if(e.dataset.p!=c.id)return;let i=e.querySelector('img');if(!i){i=new Image;i.alt='';const m=document.createElement('em');m.textContent=c.n;e.append(i,m)}i.src=u})}
 
@@ -115,14 +115,17 @@ let editing=false;
 function mine(){const d=dials();$('edit').hidden=!d.length;$('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
  $('dial').innerHTML=(d.length?`<div class="pre${editing?' ed':''}" data-list="dial">${d.map((c,i)=>`<div><span class="n">${i+1}</span>${card(c)}<div class="mv"><button data-mv="-1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} earlier">${ic('prev')}</button><button data-mv="0" data-i="${esc(c.id)}" aria-label="Remove ${esc(c.n)}">${ic('x')}</button><button data-mv="1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} later">${ic('next')}</button></div></div>`).join('')}</div>`:`<div class="zero"><h2>No presets yet</h2><p>Save a channel while you watch it and it takes the next number here. On a keyboard, typing that number tunes to it.</p><button class="btn hot" id="s12">Fill with 12 to start</button></div>`)+rail('Watched lately',my.recent.map(i=>by.get(i)).filter(Boolean),{key:'recent'});
  if($('s12'))$('s12').onclick=()=>{my.saved=starters().map(c=>c.id);keep();mine()};$('pics').checked=my.pics;
- $('about').textContent=`iptv-org, an open community list, had ${(head.seen||0).toLocaleString()} links. channelhop keeps ${(head.kept||0).toLocaleString()} channels whose stream comes from the broadcaster’s own servers. ${head.checked?'Last tested '+head.checked+'.':'They haven’t been tested yet, so some will be off air.'}`}
+ const nt=all.filter(c=>c.s.some(isYT)).length;$('about').textContent=`iptv-org, an open community list, had ${(head.seen||0).toLocaleString()} links. channelhop keeps the channels whose stream comes from the broadcaster’s own servers, ${(head.kept||0).toLocaleString()} in all. ${nt?nt+' of them can play through the broadcaster’s official YouTube live stream. ':''} ${head.checked?'Last tested '+head.checked+'.':'They haven’t been tested yet, so some will be off air.'}`}
 
 // ---- player ----
 document.addEventListener('securitypolicyviolation',e=>{if(/connect|media/.test(e.effectiveDirective||e.violatedDirective))blocked=true});
 const lib=()=>window.Hls?Promise.resolve():lib.p??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=HLS;s.onload=ok;s.onerror=()=>{lib.p=null;no()};document.head.append(s)});
 const V=$('v');
-function slate(msg){const s=$('slate');s.className='slate'+(msg?' say':' tune');s.innerHTML=ident(cur,esc)+(msg?`<p>${esc(msg)}${/^https?:/.test(cur.w||'')?`<br><a href="${esc(cur.w)}" target="_blank" rel="noopener">Watch on ${esc(new URL(cur.w).hostname.replace(/^www\./,''))}</a>`:''}</p>`:'')}
-function halt(){clearTimeout(wait);hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
+function slate(msg,to){const s=$('slate'),w=to||cur.w;s.className='slate'+(msg?' say':' tune');s.innerHTML=ident(cur,esc)+(msg?`<p>${esc(msg)}${/^https?:/.test(w||'')?`<br><a href="${esc(w)}" target="_blank" rel="noopener">Watch on ${esc(new URL(w).hostname.replace(/^www\./,''))}</a>`:''}</p>`:'')}
+let yt=null;
+const ytLib=()=>window.YT?.Player?Promise.resolve():ytLib.p??=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytLib.p=null;no()};document.head.append(s)});
+const isYT=s=>s?.[0].startsWith('yt:'),ytLive=s=>`https://www.youtube.com/channel/${s[0].slice(3)}/live`;
+function halt(){clearTimeout(wait);if(yt){try{yt.destroy()}catch{}yt=null}$('yt').innerHTML='';$('player').classList.remove('tube');hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
 function play(c,go=true){
  if(!c)return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
  my.recent=[c.id,...my.recent.filter(i=>i!=c.id)].slice(0,14);keep();
@@ -136,8 +139,13 @@ function play(c,go=true){
 const lit=()=>document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l.dataset.id==cur?.id));
 async function tune(i){
  halt();const me=++turn,c=cur,s=c.s[i];tune.i=i;
- if(!s){slate(blocked?'Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.':local(c)?`This one usually plays only inside ${land(c)}.`:'Off air right now, or it only plays on its own site.');return}
+ const tube=c.s.find(isYT);if(!s){slate(blocked?'Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.':local(c)?`This one usually plays only inside ${land(c)}.`:'Off air right now, or it only plays on its own site.',tube&&ytLive(tube));return}
  slate();const fail=()=>{if(me==turn){clearTimeout(wait);tune(i+1)}},ok=()=>{if(me==turn){clearTimeout(wait);$('slate').classList.add('off')}};
+ if(isYT(s)){
+  if(location.protocol=='file:'){slate('This one plays in YouTube’s player, which only works in the hosted app.',ytLive(s));return}
+  wait=setTimeout(fail,15000);try{await ytLib()}catch{blocked=blocked||!window.YT;return fail()}if(me!=turn)return;
+  $('player').classList.add('tube');const d=document.createElement('div');$('yt').append(d);
+  yt=new YT.Player(d,{width:'100%',height:'100%',videoId:'live_stream',playerVars:{channel:s[0].slice(3),autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{onReady:ok,onError:fail}});return}
  wait=setTimeout(fail,14000);V.onplaying=ok;const go=()=>V.play().catch(()=>{if(me!=turn||!V.paused)return;V.muted=true;V.play().catch(()=>{});icons()});
  try{await lib()}catch{}if(me!=turn)return;
  if(/\.(mp4|webm)(\?|$)/.test(s[0])||!(window.Hls&&Hls.isSupported())){V.onerror=fail;V.src=s[0];go();return}
@@ -163,13 +171,13 @@ $('find').onclick=()=>{location.hash='browse';if(view!='browse')route();$('q').f
 $('q').oninput=browse;$('more').onclick=()=>{shown+=60;setPage()};$('edit').onclick=()=>{editing=!editing;mine()};
 $('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target==$('sheet'))$('sheet').close()};
 $('pics').onchange=e=>{my.pics=e.target.checked;keep()};
-$('big').onclick=()=>location.hash='live';$('shut').onclick=off;$('zu').onclick=()=>zap(-1);$('zd').onclick=()=>zap(1);
+$('big').onclick=()=>location.hash='live';$('shut').onclick=off;for(const i of['zu','au'])$(i).onclick=()=>zap(-1);for(const i of['zd','ad'])$(i).onclick=()=>zap(1);
 $('pp').onclick=()=>V.paused?V.play().catch(()=>{}):V.pause();$('mu').onclick=()=>V.muted=!V.muted;
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?$('stage').requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{}):V.webkitEnterFullscreen?.();
 $('pip').hidden=!document.pictureInPictureEnabled;$('pip').onclick=()=>(document.pictureInPictureElement?document.exitPictureInPicture():V.requestPictureInPicture()).catch(()=>{});
 $('save').onclick=()=>{const i=my.saved.indexOf(cur.id);i<0?my.saved.push(cur.id):my.saved.splice(i,1);keep();mark();guide();lit()};
 $('dice').onclick=()=>{const a=all.filter(c=>alive(c)&&!local(c)&&c!=cur);play(a[Math.random()*a.length|0])};
-$('ver').onclick=()=>sheet('Quality',cur.s.map((s,i)=>[s[1]?s[1]+'p':'Automatic',s[2]?'In country only':'Stream '+(i+1),i==tune.i,i]),i=>tune(i));
+$('ver').onclick=()=>sheet('Quality',cur.s.map((s,i)=>[isYT(s)?'YouTube':s[1]?s[1]+'p':'Automatic',s[2]?'In country only':'Stream '+(i+1),i==tune.i,i]),i=>tune(i));
 $('zzz').onclick=()=>sheet('Sleep timer',[0,15,30,60,90].map(m=>[m?`Stop in ${m} minutes`:'Off','',sleep==m,m]),m=>{sleep=m;clearTimeout(sleepT);if(m)sleepT=setTimeout(()=>{sleep=0;$('zzz').lastChild.textContent='Sleep';$('zzz').setAttribute('aria-pressed',false);off()},m*6e4);$('zzz').lastChild.textContent=m?m+' min':'Sleep';$('zzz').setAttribute('aria-pressed',!!m)});
 {let y=null,moved=false;const s=$('stage');s.onpointerdown=e=>{if(!e.target.closest('button,a')){y=e.clientY;moved=false}};s.onpointerup=e=>{if(y===null)return;const d=e.clientY-y;y=null;if(view!='live')return;if(Math.abs(d)>44)zap(d<0?1:-1);else s.classList.contains('show')&&e.pointerType!='mouse'?s.classList.remove('show'):poke()};s.onpointermove=e=>{if(e.pointerType=='mouse')poke()}}
 {let d=null;const c=$('earth');c.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,a:globe.lon,b:globe.lat,m:0};c.setPointerCapture(e.pointerId);cancelAnimationFrame(globe.f)};
@@ -181,12 +189,12 @@ let digits='',dt=0;
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('sheet').open||e.ctrlKey||e.metaKey||e.altKey){return}
  if(e.key=='/'){e.preventDefault();$('find').click()}
  if(/^\d$/.test(e.key)){digits+=e.key;$('osd').textContent=digits;$('osd').classList.add('on');clearTimeout(dt);dt=setTimeout(()=>{const n=+digits;digits='';play(n<=my.saved.length?by.get(my.saved[n-1]):all.find(c=>c.no==n))},900)}
- if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
+ if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')yt?(yt.isMuted()?yt.unMute():yt.mute()):V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
 function route(){
  const h=location.hash.slice(1)||'home',m=h.match(/^(genre|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','browse','set','mine'].includes(v))v='home';
  view=v;B.dataset.view=v;for(const s of['home','live','browse','set','mine'])$(s).hidden=s!=v;
  const tabs={home:'#home',live:'#live',browse:'#browse',set:'#browse',mine:'#mine'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- scrollTo(0,0);
+ scrollTo(0,0);if(v!='live'&&yt)off(); // YouTube's player can't shrink to the mini player
  if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='home'){home();fit();hero(stop,0)}
  if(v=='live'){if(!cur){const c=by.get(my.recent[0])||starters()[0];if(!list.length)list=Object.assign([...listOf(shelfList)],{key:shelfList});play(c,false)}guide();document.querySelector('#strip [aria-selected=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(wide())document.querySelector('.line.on')?.scrollIntoView({block:'center'});scrollTo(0,0)}}
 addEventListener('hashchange',route);addEventListener('resize',()=>{fit();wire()});

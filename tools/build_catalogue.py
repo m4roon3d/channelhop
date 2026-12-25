@@ -17,16 +17,23 @@ RAW = "https://raw.githubusercontent.com/iptv-org/"
 
 CDN = set("""akamaized.net akamaihd.net mncdn.com ercdn.net daioncdn.net cdnvideo.ru kwikmotion.com
 edgenextcdn.net cdn77.org fastly.net azureedge.net b-cdn.net msvdn.net 5centscdn.com streamlock.net
-mdstrm.com rudo.video wmncdn.net gcdn.co llnwd.net vgcdn.net infomaniak.com""".split())
+mdstrm.com vidgyor.com rudo.video wmncdn.net gcdn.co llnwd.net vgcdn.net infomaniak.com""".split())
 STOP = set("""tv www live the news media online web stream play radio television gov info blogspot facebook
 youtube google wixsite wordpress sites twitter instagram channel""".split())
 HAND = {  # text found in the host -> channel id prefix
     "dwamdstream": "DW", "hls.nhkworld.jp": "NHKWorld", "medya.trt.com.tr": "TRT",
     "ctnd-com.akamaized.net": "Arirang", "getaj.net": "AlJazeera", "thehlive.com": "AlJazeera",
     "vrtcdn.be": "", "abc-news-dmd-streams-1.akamaized.net": "ABCNews.au",
-    "playhls.media.nic.in": "SansadTV", "rbmn-live.akamaized.net": "RedBullTV",
+    "playhls.media.nic.in": "",  # National Informatics Centre, Government of India
+    # Indian broadcasters whose own servers carry another name
+    "livestream.rajtv.tv": "Raj", "aasthaott": "Aastha", "mmtvlive3": "ManoramaNews",
+    "mmtv-vglivessai": "MazhavilManorama", "live-dangal": "Dangal", "bharatvarshnews9": "", "vg-republictvlive": "Republic",
+    "pl-indiatvnews": "IndiaTV", "aajtaklive.vgcdn.net": "GoodNewsToday", "feeds.intoday.in": "", "guaranteenews.in": "GuaranteeNews",
+    "powertvkannada.com": "PowerTV", "rbmn-live.akamaized.net": "RedBullTV",
 }
 LANG_FIX = {"NHKWorldJapan.jp": ("eng",)}  # the open list has these wrong
+# Feeds a broadcaster makes for one licensed partner, not for the public
+PARTNER = re.compile(r"ptnr|partner|syndicat|yupp|samsung|xiaomi|mitv|tatasky|tataplay|airtel|jiotv|rakuten|roku|firetv|plutotv|waves|prasar", re.I)
 GENRE = {
     "news": "News", "weather": "News", "business": "Business", "music": "Music", "religious": "Faith",
     "entertainment": "Entertainment", "comedy": "Entertainment", "interactive": "Entertainment",
@@ -136,6 +143,8 @@ def main():
                 continue
             if re.search(r"[?&][^=]*(token|hdnts|exp|hmac|sig|auth|key)[^=]*=", url, re.I):
                 continue
+            if PARTNER.search(url):
+                continue
             how = source(url, ch)
             if not how:
                 continue
@@ -146,6 +155,15 @@ def main():
             g = groups.setdefault((cid, langs), dict(ch=ch, feed=feed, s=[]))
             if url not in [x[0] for x in g["s"]]:
                 g["s"].append(item)
+
+    # Official YouTube live streams, listed by hand in youtube.json
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "youtube.json")
+    for y in json.load(open(here, encoding="utf8")) if os.path.exists(here) else []:
+        ch = channels.get(y["id"]) or dict(id=y["id"], name=y["n"], country="IN", categories="news", website=y.get("w", ""))
+        old = [k for k in groups if k[0] == y["id"]]
+        key = old[0] if old else (y["id"], tuple(y["l"]))
+        g = groups.setdefault(key, dict(ch=ch, feed=main_feed.get(y["id"]) or {"timezones": "Asia/Kolkata"}, s=[]))
+        g["s"].append(["yt:" + y["yt"], 0, 0, "youtube"])
 
     many = collections.Counter(cid for cid, _ in groups)
     out = []
@@ -161,7 +179,9 @@ def main():
             label = lang_name.get(langs[0], langs[0]).split(" (")[0]
             if label.lower() not in name.lower():
                 name += " " + label
-        streams = sorted(g["s"], key=lambda s: (s[2], -min(s[1], 1080)))[:5]
+        streams = sorted(g["s"], key=lambda s: (s[2], s[0].startswith("yt:"), -min(s[1], 1080)))
+        streams = [s for s in streams if s[3] != "youtube"][:5] + [s for s in streams if s[3] == "youtube"]
+        streams.sort(key=lambda s: s[2])
         out.append(dict(
             id=cid if many[cid] == 1 else f"{cid}~{'-'.join(langs)}",
             n=name, c="GB" if ch["country"] == "UK" else ch["country"], l=list(langs), g=genres, z=tz,

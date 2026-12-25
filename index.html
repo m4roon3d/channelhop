@@ -49,7 +49,7 @@
 <section id="player" aria-label="Player" hidden>
   <div class="glow" aria-hidden="true"><canvas id="amb" width="16" height="9"></canvas></div>
   <div class="stage" id="stage">
-    <video id="v" playsinline></video>
+    <video id="v" playsinline></video><div id="yt"></div>
     <div class="slate" id="slate"></div>
     <div class="osd" id="osd" aria-live="polite"></div>
     <div class="ctl" id="ctl">
@@ -65,6 +65,7 @@
   <div class="now">
     <div class="who"><h1 id="pn" tabindex="-1"></h1><p id="pm"></p></div>
     <div class="acts">
+      <button id="au" class="tb"><svg><use href="#i-up"/></svg><span>Previous</span></button><button id="ad" class="tb"><svg><use href="#i-down"/></svg><span>Next</span></button>
       <button id="save"><svg><use href="#i-dial"/></svg><span>Save</span></button>
       <button id="dice"><svg><use href="#i-dice"/></svg><span>Surprise me</span></button>
       <button id="zzz"><svg><use href="#i-moon"/></svg><span>Sleep</span></button>
@@ -109,7 +110,7 @@
       <label class="sr" for="m3u">Playlist text</label><textarea id="m3u" placeholder="My channel&#10;https://example.com/live.m3u8"></textarea><button class="btn hot" id="add">Add to my dial</button> <span id="said" aria-live="polite"></span></div>
     <div><h2>Live pictures</h2><p>Cards show a real frame from the channel instead of its station card. Each takes up to about 1 MB, with 24 at most per visit and none on mobile data.</p>
       <label class="tog"><input type="checkbox" id="pics"><span></span>Show live pictures</label>
-      <h2 style="margin-top:28px">Where channels come from</h2><p id="about"></p></div>
+      <h2 style="margin-top:28px">Where channels come from</h2><p id="about"></p><p>YouTube channels play in YouTube’s own player, under <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube’s terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</p></div>
   </div>
 </section>
 </main>
