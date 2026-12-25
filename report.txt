@@ -1,0 +1,114 @@
+  Decoder "c2.android.avc.decoder" supports
+      "OMX.google.h264.decoder" ]
+== watching
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=122795, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=France 24 English, France, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    isForeground=true foregroundId=1124 types=00000002 foregroundNoti=Notification(channel=io.github.m4roon3d.channelhop.playing shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0x00000000 category=transport actions=3 vis=PUBLIC)
+    topResumedActivity=ActivityRecord{5db746d u0 io.github.m4roon3d.channelhop/.MainActivity t8}
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@5753c0e -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+  AudioPlaybackConfiguration piid:119 deviceId:2 type:android.media.AudioTrack u/pid:10192/3512 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0xA00 tags= bundle=null sessionId:121 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=48000}
+== left the app
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=141783, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=France 24 English, France, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    isForeground=true foregroundId=1124 types=00000002 foregroundNoti=Notification(channel=io.github.m4roon3d.channelhop.playing shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0x00000000 category=transport actions=3 vis=PUBLIC)
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw128dp w228dp h128dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(440, 1495 - 1038, 1831) mAppBounds=Rect(440, 1495 - 1038, 1831) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.188 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw128dp w228dp h128dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(440, 1495 - 1038, 1831) mAppBounds=Rect(440, 1495 - 1038, 1831) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.7 fontWeightAdjustment=0}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw128dp w228dp h128dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(440, 1495 - 1038, 1831) mAppBounds=Rect(440, 1495 - 1038, 1831) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.7 fontWeightAdjustment=0}
+      topResumedActivity=ActivityRecord{ca3b62f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@5753c0e -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+  AudioPlaybackConfiguration piid:119 deviceId:0 type:android.media.AudioTrack u/pid:10192/3512 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0xA00 tags= bundle=null sessionId:121 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=48000}
+== back again
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=141783, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=France 24 English, France, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    isForeground=true foregroundId=1124 types=00000002 foregroundNoti=Notification(channel=io.github.m4roon3d.channelhop.playing shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0x00000000 category=transport actions=3 vis=PUBLIC)
+    topResumedActivity=ActivityRecord{5db746d u0 io.github.m4roon3d.channelhop/.MainActivity t8}
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@5753c0e -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+  AudioPlaybackConfiguration piid:119 deviceId:0 type:android.media.AudioTrack u/pid:10192/3512 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0xA00 tags= bundle=null sessionId:121 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=48000}
+== screen off
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=159665, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=DW English, Germany, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    isForeground=true foregroundId=1124 types=00000002 foregroundNoti=Notification(channel=io.github.m4roon3d.channelhop.playing shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0x00000000 category=transport actions=3 vis=PUBLIC)
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@15556e9 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:48:44:847 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@15556e9 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+  AudioPlaybackConfiguration piid:127 deviceId:2 type:android.media.AudioTrack u/pid:10192/3512 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0xA00 tags= bundle=null sessionId:129 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=48000}
+== paused from outside
+      active=true
+      state=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=182024, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=DW English, Germany, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    topResumedActivity=ActivityRecord{5db746d u0 io.github.m4roon3d.channelhop/.MainActivity t8}
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@15556e9 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:48:44:847 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@15556e9 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+== next from outside
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=189230, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=France 24 English, France, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    isForeground=true foregroundId=1124 types=00000002 foregroundNoti=Notification(channel=io.github.m4roon3d.channelhop.playing shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0x00000000 category=transport actions=3 vis=PUBLIC)
+    topResumedActivity=ActivityRecord{5db746d u0 io.github.m4roon3d.channelhop/.MainActivity t8}
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@a735121 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:48:44:847 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@15556e9 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:49:14:210 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@a735121 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+== swiped left
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=215428, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=France 24 English, France, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    isForeground=true foregroundId=1124 types=00000002 foregroundNoti=Notification(channel=io.github.m4roon3d.channelhop.playing shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0x00000000 category=transport actions=3 vis=PUBLIC)
+    topResumedActivity=ActivityRecord{5db746d u0 io.github.m4roon3d.channelhop/.MainActivity t8}
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@ebb6728 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:48:44:847 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@15556e9 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:49:14:210 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@a735121 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+== swiped down
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=215428, actions=3669759, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}
+      metadata: size=9, description=France 24 English, France, English, channelhop
+      active=false
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33145, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      metadata: null
+  * ServiceRecord{c5bf2c6 u0 io.github.m4roon3d.channelhop/com.ryanheise.audioservice.AudioService}
+    isForeground=true foregroundId=1124 types=00000002 foregroundNoti=Notification(channel=io.github.m4roon3d.channelhop.playing shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0x00000000 category=transport actions=3 vis=PUBLIC)
+    topResumedActivity=ActivityRecord{5db746d u0 io.github.m4roon3d.channelhop/.MainActivity t8}
+  source:android.os.BinderProxy@15883c0 -- pack: io.github.m4roon3d.channelhop -- client: android.media.AudioManager@bf73209y4@ebb6728 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10192 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null -- sdk:36
+12-25 11:48:07:802 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@5753c0e callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:48:44:847 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@15556e9 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+12-25 11:49:14:210 requestAudioFocus() from uid/pid 10192/3512 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@bf73209y4@a735121 callingPack=io.github.m4roon3d.channelhop req=1 flags=0x0 sdk=36
+        TOTAL   170168    98860    40680     9949   290164   119638    83158    33057
+            Graphics:        0                              0
+           TOTAL PSS:   170168            TOTAL RSS:   290164       TOTAL SWAP PSS:     9949
