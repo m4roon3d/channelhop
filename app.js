@@ -16,11 +16,15 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clock={};
 function tick(){const n=new Date;for(const z of new Set(all.map(c=>c.z)))try{clock[z]=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(n)}catch{clock[z]=''}}
 const hr=c=>+(clock[c.z]||'12').slice(0,2),land=c=>c.own?'Your playlist':head.countries[c.c]?.[0]||c.c||'',tongue=l=>head.langs[l]||l,langs=c=>c.l.map(tongue);
-// Tests run from a server abroad, so a home channel that didn't answer there still gets shown
-// YouTube channels that failed check.html on this device are hidden here
-const off1=new Set(load('channelhop:blocked',[]));
-const alive=c=>!c.s.length||!(off1.has(c.id)&&c.s.every(isYT))&&(c.c==homeland||c.s.some(s=>s[3]!==0)),local=c=>c.s.length>0&&c.s.every(s=>s[2]);
-const sub=c=>local(c)?`${land(c)} only`:[land(c),langs(c)[0]].filter(Boolean).join(', ');
+// What this device has learned: a full scan, YouTube channels that won't play here, and recent failures
+let scan=load('channelhop:scan',null);if(scan&&Date.now()-scan.at>Scan.DAYS*864e5)scan=null;
+let gone=new Set(scan?.no);const off1=new Set(load('channelhop:blocked',[])),miss=load('channelhop:miss',{});
+const good=(c,s)=>isYT(s)?!off1.has(c.id):s[3]===1||s[3]===undefined&&!s[2]||c.c==homeland&&(s[3]===3||s[3]===undefined);
+const alive=c=>{if(!c.s.length||c.own)return true;if(Date.now()-(miss[c.id]||0)<864e5)return false;
+ if(scan?.ok[c.id])return true;if(gone.has(c.id))return c.s.some(s=>isYT(s)&&good(c,s));return c.s.some(s=>good(c,s))};
+// On air, but only for viewers in its own country
+const locked=c=>!alive(c)&&c.c!=homeland&&c.s.some(s=>s[2]||s[3]===3),local=c=>c.s.length>0&&c.s.every(s=>s[2]);
+const sub=c=>local(c)&&c.c!=homeland&&!scan?.ok[c.id]?`${land(c)} only`:[land(c),langs(c)[0]].filter(Boolean).join(', ');
 const count=(fn,a=all)=>{const m={};a.filter(alive).forEach(c=>fn(c).forEach(x=>m[x]=(m[x]||0)+1));return m};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-'),many1=(n,w='channel')=>`${n} ${w}${n==1?'':'s'}`;
 const spread=a=>{const m={};[...a].filter(alive).sort((x,y)=>local(x)-local(y)).forEach(c=>(m[c.c]??=[]).push(c));const o=[],v=Object.values(m).sort((x,y)=>local(x[0])-local(y[0]));for(let i=0;o.length<a.length&&i<400;i++)v.forEach(x=>x[i]&&o.push(x[i]));return o};
@@ -104,11 +108,12 @@ function setPage(){
  let t=label(main,v),lang='',st=`background:${p[0]};color:${p[3]}`;if(main=='lang'&&world.native[v]){t=world.native[v][0];lang=world.native[v][1]}
  if(main=='time'){const x=TIMES.find(x=>x[0]==v);st=`background:linear-gradient(${x[4]},${x[4]} 72%,${x[5]} 72%);color:${x[7]}`;s=''}
  const where=Object.keys(count(c=>[c.c],r)).length,say=main=='lang'&&norm(t)!=norm(tongue(v))?tongue(v)+', ':'';
- $('banner').style.cssText=st;$('banner').innerHTML=`${s}<button class="ic back" id="back" aria-label="Back">${ic('prev')}</button><h1 lang="${esc(lang)}">${esc(t)}</h1><p ${main=='time'?`style="color:${TIMES.find(x=>x[0]==v)[8]}"`:''}>${esc(say)}${many1(r.length)}${main=='country'?`, ${clock[r[0]?.z]||''} there now`:` in ${where} ${where==1?'country':'countries'}`}</p>`;
+ $('banner').style.cssText=st;$('banner').innerHTML=`${s}<button class="ic back" id="back" aria-label="Back">${ic('prev')}</button><h1 lang="${esc(lang)}">${esc(t)}</h1><p ${main=='time'?`style="color:${TIMES.find(x=>x[0]==v)[8]}"`:''}>${esc(say)}${many1(r.length)}${!r.length?'':main=='country'?`, ${clock[r[0]?.z]||''} there now`:` in ${where} ${where==1?'country':'countries'}`}</p>`;
  $('back').onclick=()=>history.length>1?history.back():location.hash='browse';
  $('chips').innerHTML=['genre','country','lang'].filter(k=>k!=main).map(k=>`<button data-k="${k}" aria-pressed="${!!f[k]}">${f[k]?esc(label(k,f[k])):{genre:'Any genre',country:'Any country',lang:'Any language'}[k]}</button>`).join('');
- $('grid').innerHTML=r.length?list.slice(0,shown).map(card).join(''):'<p class="none">No channels match both. Remove a filter to see more.</p>';$('grid').dataset.list='list';$('more').hidden=r.length<=shown;
- const c0=r[0]?.c,near=c0&&r.length<9&&main!='country'?all.filter(c=>c.c==c0&&alive(c)&&!r.includes(c)).sort((a,b)=>local(a)-local(b)):[];$('also').innerHTML=rail('More from '+land(r[0]||{}),near.slice(0,16),{href:'country-'+(c0||'').toLowerCase(),key:'recent'});watch($('set'))}
+ $('grid').innerHTML=r.length?list.slice(0,shown).map(card).join(''):`<p class="none">${ks.length>1?'No channels match both. Remove a filter to see more.':'None of these play from where you are right now.'}</p>`;$('grid').dataset.list='list';$('more').hidden=r.length<=shown;
+ const c0=r[0]?.c,near=c0&&r.length<9&&main!='country'?all.filter(c=>c.c==c0&&alive(c)&&!r.includes(c)).sort((a,b)=>local(a)-local(b)):[];const shut=main=='country'?all.filter(c=>c.c.toLowerCase()==v&&locked(c)):[];$('shut-in').hidden=!shut.length;$('shut-in').innerHTML=shut.length?`${many1(shut.length,'more channel')} from ${esc(t)} only ${shut.length==1?'opens':'open'} to viewers there: ${shut.map(c=>/^https?:/.test(c.w||'')?`<a href="${esc(c.w)}" target="_blank" rel="noopener">${esc(c.n)}</a>`:esc(c.n)).join(', ')}.`:'';
+ $('also').innerHTML=rail('More from '+land(r[0]||{}),near.slice(0,16),{href:'country-'+(c0||'').toLowerCase(),key:'recent'});watch($('set'))}
 function sheet(title,items,pick){$('sht').textContent=title;$('shb').innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${!!x[2]}">${esc(x[0])}<span>${esc(x[1]??'')}</span></button>`).join('');$('shb').onclick=e=>{const b=e.target.closest('[data-i]');if(b){$('sheet').close();pick(items[b.dataset.i][3])}};$('sheet').showModal()}
 $('chips').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;const o=Object.keys(f).filter(x=>x!=k),r=all.filter(c=>alive(c)&&o.every(x=>TESTS[x](f[x])(c))),fn={genre:c=>c.g.map(slug),country:c=>c.c?[c.c.toLowerCase()]:[],lang:c=>c.l}[k],any={genre:'Any genre',country:'Any country',lang:'Any language'}[k];
  sheet(any.replace('Any ','Choose a '),[[any,r.length,!f[k],''],...Object.entries(count(fn,r)).map(([v,n])=>[label(k,v)||v,n,f[k]==v,v]).sort((a,b)=>a[0].localeCompare(b[0]))],v=>{v?f[k]=v:delete f[k];shown=60;setPage()})};
@@ -118,7 +123,7 @@ let editing=false;
 function mine(){const d=dials();$('edit').hidden=!d.length;$('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
  $('dial').innerHTML=(d.length?`<div class="pre${editing?' ed':''}" data-list="dial">${d.map((c,i)=>`<div><span class="n">${i+1}</span>${card(c)}<div class="mv"><button data-mv="-1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} earlier">${ic('prev')}</button><button data-mv="0" data-i="${esc(c.id)}" aria-label="Remove ${esc(c.n)}">${ic('x')}</button><button data-mv="1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} later">${ic('next')}</button></div></div>`).join('')}</div>`:`<div class="zero"><h2>No presets yet</h2><p>Save a channel while you watch it and it takes the next number here. On a keyboard, typing that number tunes to it.</p><button class="btn hot" id="s12">Fill with 12 to start</button></div>`)+rail('Watched lately',my.recent.map(i=>by.get(i)).filter(Boolean),{key:'recent'});
  if($('s12'))$('s12').onclick=()=>{my.saved=starters().map(c=>c.id);keep();mine()};$('pics').checked=my.pics;
- const nt=all.filter(c=>c.s.some(isYT)).length;$('about').textContent=`iptv-org, an open community list, had ${(head.seen||0).toLocaleString()} links. channelhop keeps the channels whose stream comes from the broadcaster’s own servers, ${(head.kept||0).toLocaleString()} in all. ${nt?nt+' of them can play through the broadcaster’s official YouTube live stream. ':''} ${head.checked?'Last tested '+head.checked+'.':'They haven’t been tested yet, so some will be off air.'}`}
+ const nt=all.filter(c=>c.s.some(isYT)).length;$('sat').textContent=scan?`Last scanned ${new Date(scan.at).toLocaleDateString(undefined,{day:'numeric',month:'long'})}. ${Object.keys(scan.ok).length} answered from here.`:'Not scanned on this device yet.';$('about').textContent=`iptv-org, an open community list, had ${(head.seen||0).toLocaleString()} links. channelhop keeps the channels whose stream comes from the broadcaster’s own servers, ${(head.kept||0).toLocaleString()} in all. ${nt?nt+' of them can play through the broadcaster’s official YouTube live stream. ':''} ${head.checked?'Last tested '+head.checked+'.':'They haven’t been tested yet, so some will be off air.'}`}
 
 // ---- player ----
 document.addEventListener('securitypolicyviolation',e=>{if(/connect|media/.test(e.effectiveDirective||e.violatedDirective))blocked=true});
@@ -128,32 +133,40 @@ function slate(msg,to){const s=$('slate'),w=to||cur.w;s.className='slate'+(msg?'
 let yt=null;
 const ytId=s=>s[0].slice(3).split('|'),ytLive=s=>`https://www.youtube.com/channel/${ytId(s)[0]}/live`;
 function halt(){clearTimeout(wait);yt?.stop();yt=null;$('player').classList.remove('tube');hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
-function play(c,go=true){
+let hop=0,hops=0,why='';
+function play(c,go=true,dir=0){hop=dir;why='';
  if(!c)return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
  my.recent=[c.id,...my.recent.filter(i=>i!=c.id)].slice(0,14);keep();
- $('pn').textContent=c.n;$('pm').textContent=c.own?'From your playlist':`${land(c)}, ${clock[c.z]} there now. ${langs(c).slice(0,3).join(', ')}.${local(c)?' Usually plays only inside the country.':''}`;
+ $('pn').textContent=c.n;$('pm').textContent=c.own?'From your playlist':`${land(c)}, ${clock[c.z]} there now. ${langs(c).slice(0,3).join(', ')}.${local(c)&&c.c!=homeland&&!scan?.ok[c.id]?' Usually plays only inside the country.':''}`;
  $('osd').textContent=`${num(c)}  ${c.n}`;$('osd').classList.add('on');clearTimeout(play.o);play.o=setTimeout(()=>$('osd').classList.remove('on'),2600);
  const w=/^https?:/.test(c.w||'');$('site').hidden=!w;if(w)$('site').href=c.w;$('ver').hidden=c.s.length<2;
- c.s=[...c.s].sort((a,b)=>(b[3]===1)-(a[3]===1));glow(palOf(c));mark();lit();
+ const fit=s=>(scan?.ok[c.id]==s[0])*4+(s[3]===1)*2+(isYT(s)?1:0);c.s=[...c.s].sort((a,b)=>fit(b)-fit(a));glow(palOf(c));mark();lit();
  if('mediaSession'in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:c.n,artist:land(c)});try{navigator.mediaSession.setActionHandler('nexttrack',()=>zap(1));navigator.mediaSession.setActionHandler('previoustrack',()=>zap(-1))}catch{}}
  $('near').innerHTML=c.own?'':rail('More from '+land(c),all.filter(x=>x.c==c.c&&x!=c&&alive(x)).sort((a,b)=>local(a)-local(b)).slice(0,14),{href:'country-'+c.c.toLowerCase(),key:'recent'});
  if(go&&view!='live')location.hash='live';tune(0);poke()}
 const lit=()=>document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l.dataset.id==cur?.id));
+function lost(c,me,tube){
+ if(blocked)return slate('Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.');
+ const here=head.countries[homeland]?.[0]||'your country',msg=tube?'This broadcaster keeps its live stream on YouTube.':why=='refused'||local(c)&&c.c!=homeland?`This station doesn’t open to viewers in ${here}.`:'This station isn’t answering right now.';
+ const auto=hop&&hops<6;slate(msg+(auto?' Hopping to the next one.':''),tube&&ytLive(tube));
+ // Leave it out of the lists for a day, unless it's really our own connection that is down
+ if(location.protocol!='file:'&&!c.own)fetch('youtube.json',{method:'HEAD',cache:'no-store'}).then(r=>{if(!r.ok)return;miss[c.id]=Date.now();for(const k in miss)if(Date.now()-miss[k]>864e5)delete miss[k];store('channelhop:miss',miss)}).catch(()=>{});
+ if(auto){hops++;setTimeout(()=>me==turn&&view=='live'&&zap(hop,true),1600)}}
 async function tune(i){
  halt();const me=++turn,c=cur,s=c.s[i];tune.i=i;
- const tube=c.s.find(isYT);if(!s){slate(blocked?'Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.':local(c)?`This one usually plays only inside ${land(c)}.`:tube?'This broadcaster keeps its live stream on YouTube.':'Off air right now, or it only plays on its own site.',tube&&ytLive(tube));return}
- slate();const fail=()=>{if(me==turn){clearTimeout(wait);tune(i+1)}},ok=()=>{if(me==turn){clearTimeout(wait);$('slate').classList.add('off')}};
+ const tube=c.s.find(isYT);if(!s){lost(c,me,tube);return}
+ slate();const fail=()=>{if(me==turn){clearTimeout(wait);tune(i+1)}},ok=()=>{if(me==turn){clearTimeout(wait);$('slate').classList.add('off');hops=0;if(miss[c.id]){delete miss[c.id];store('channelhop:miss',miss)}}};
  if(isYT(s)){
   if(location.protocol=='file:'){slate('This one plays in YouTube’s player, which only works in the hosted app.',ytLive(s));return}
   try{await Tube.api()}catch{blocked=blocked||!window.YT;return fail()}if(me!=turn)return;
   clearTimeout(wait);$('player').classList.add('tube');const[id,who,first]=ytId(s);
   yt=Tube.open($('yt'),{id,who,first},{live:ok,fail:()=>{yt=null;fail()}});return}
- wait=setTimeout(fail,14000);V.onplaying=ok;const go=()=>V.play().catch(()=>{if(me!=turn||!V.paused)return;V.muted=true;V.play().catch(()=>{});icons()});
+ wait=setTimeout(fail,18000);V.onplaying=ok;const go=()=>V.play().catch(()=>{if(me!=turn||!V.paused)return;V.muted=true;V.play().catch(()=>{});icons()});
  try{await lib()}catch{}if(me!=turn)return;
  if(/\.(mp4|webm)(\?|$)/.test(s[0])||!(window.Hls&&Hls.isSupported())){V.onerror=fail;V.src=s[0];go();return}
- hls=new Hls({manifestLoadingMaxRetry:0,levelLoadingMaxRetry:1});let fixed=0;
- hls.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal||me!=turn)return;if(d.type=='mediaError'&&!fixed++)hls.recoverMediaError();else fail()});hls.on(Hls.Events.MANIFEST_PARSED,go);hls.loadSource(s[0]);hls.attachMedia(V)}
-function zap(d){let a=(list.length>1&&list.includes(cur)?list:listOf(shelfList)).filter(alive);if(!a.includes(cur))a=all.filter(alive);play(a[(a.indexOf(cur)+d+a.length)%a.length]);document.querySelector('#live .line.on')?.scrollIntoView({block:'nearest'})}
+ hls=new Hls({manifestLoadingMaxRetry:0,levelLoadingMaxRetry:1,startLevel:-1,abrEwmaDefaultEstimate:1.2e6});let fixed=0;
+ hls.on(Hls.Events.ERROR,(_,d)=>{if([401,403,451].includes(d.response?.code))why='refused';if(!d.fatal||me!=turn)return;if(d.type=='mediaError'&&!fixed++)hls.recoverMediaError();else fail()});hls.on(Hls.Events.MANIFEST_PARSED,go);hls.loadSource(s[0]);hls.attachMedia(V)}
+function zap(d,auto){if(!auto)hops=0;const on=c=>c==cur||alive(c);let a=(list.length>1&&list.includes(cur)?list:listOf(shelfList)).filter(on);if(!a.includes(cur)||a.length<2)a=all.filter(on);play(a[(a.indexOf(cur)+d+a.length)%a.length],true,d);document.querySelector('#live .line.on')?.scrollIntoView({block:'nearest'})}
 function off(){turn++;halt();cur=null;$('player').hidden=true;B.classList.remove('playing');lit();if(view=='live')guide()}
 const mark=()=>{const on=my.saved.includes(cur.id);$('save').setAttribute('aria-pressed',on);$('save').lastChild.textContent=on?'Preset '+(my.saved.indexOf(cur.id)+1):'Save'};
 const icons=()=>{$('pp').innerHTML=ic(V.paused?'play':'pause');$('pp').setAttribute('aria-label',V.paused?'Play':'Pause');$('mu').innerHTML=ic(V.muted?'mute':'vol');$('mu').setAttribute('aria-label',V.muted?'Unmute':'Mute')};
@@ -162,6 +175,21 @@ const poke=()=>{const s=$('stage');s.classList.add('show');clearTimeout(poke.t);
 // Light from the picture spills around it, like a set in a dark room
 const amb=$('amb').getContext('2d');function glow(p){const g=amb.createLinearGradient(0,0,16,9);g.addColorStop(0,p[0]);g.addColorStop(1,p[2]);amb.globalAlpha=1;amb.fillStyle=g;amb.fillRect(0,0,16,9)}
 setInterval(()=>{if(cur&&view=='live'&&!V.paused&&V.videoWidth&&!document.hidden){amb.globalAlpha=.35;try{amb.drawImage(V,0,0,16,9)}catch{}}},400);
+
+// ---- channel scan ----
+let scanning=null;
+const canScan=()=>!blocked&&location.protocol!='file:';
+function prompt1(){const p=$('tune');p.hidden=!(canScan()&&!scan&&!scanning&&Date.now()-(my.later||0)>3*864e5)}
+async function startScan(){
+ if(scanning)return;off();scanning=new AbortController;const d=$('scan'),found=[];$('sn').textContent='0';$('sb').style.width='0';$('sw').innerHTML='';$('ss').textContent='Listening for stations';$('sx').textContent='Stop';d.showModal();let lock;try{lock=await navigator.wakeLock?.request('screen')}catch{}
+ const r=await Scan.run(all.filter(c=>!c.own),{signal:scanning.signal,step:(n,t,c,k)=>{$('sb').style.width=100*n/t+'%';$('sn').textContent=k;$('ss').textContent=`${t-n} left to check`;if(c&&n%2==0){found.unshift(c);found.length=Math.min(found.length,6);$('sw').innerHTML=found.map(x=>`<span class="pic">${ident(x,esc)}</span>`).join('')}}});
+ lock?.release?.().catch(()=>{});scanning=null;if(!r){d.close();return}
+ const k=Object.keys(r.ok).length;if(k<20){$('ss').textContent='Almost nothing answered, so the connection is probably the problem. Nothing was changed.';$('sx').textContent='Close';return}
+ scan=r;gone=new Set(r.no);store('channelhop:scan',r);for(const i in miss)delete miss[i];store('channelhop:miss',miss);
+ const yt=all.filter(c=>!r.ok[c.id]&&alive(c)&&c.s.some(isYT)).length;$('sn').textContent=k+yt;$('ss').textContent=`channels play where you are. ${r.no.length-all.filter(c=>gone.has(c.id)&&alive(c)).length} that don’t are now hidden.`;$('sx').textContent='Start watching'}
+$('sx').onclick=()=>{if(scanning)scanning.abort();else{$('scan').close();location.hash=='#home'||!location.hash?route():location.hash='home'}};
+$('scan').oncancel=e=>{if(scanning){e.preventDefault();scanning.abort()}};
+for(const i of['tgo','tgo2'])$(i).onclick=startScan;$('tno').onclick=()=>{my.later=Date.now();keep();prompt1()};
 
 // ---- events ----
 document.addEventListener('click',e=>{
@@ -197,7 +225,7 @@ function route(){
  view=v;B.dataset.view=v;for(const s of['home','live','browse','set','mine'])$(s).hidden=s!=v;
  const tabs={home:'#home',live:'#live',browse:'#browse',set:'#browse',mine:'#mine'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  scrollTo(0,0);if(v!='live'&&yt)off(); // YouTube's player can't shrink to the mini player
- if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='home'){home();fit();hero(stop,0)}
+ if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='home'){prompt1();home();fit();hero(stop,0)}
  if(v=='live'){if(!cur){const c=by.get(my.recent[0])||starters()[0];if(!list.length)list=Object.assign([...listOf(shelfList)],{key:shelfList});play(c,false)}guide();document.querySelector('#strip [aria-selected=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(wide())document.querySelector('.line.on')?.scrollIntoView({block:'center'});scrollTo(0,0)}}
 addEventListener('hashchange',route);addEventListener('resize',()=>{fit();wire()});
 
@@ -209,9 +237,9 @@ const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(awa
  // Channel numbers: 1 to 99 are your presets, then each genre has its own hundreds
  GENRES.forEach((g,i)=>{let n=100*(i+1);all.filter(c=>c.g[0]==g).sort((a,b)=>local(a)-local(b)||a.n.localeCompare(b.n)).forEach(c=>c.no=++n)});
  // Neighbouring cards never share a colour
- START.forEach((i,n)=>{const c=by.get(i);if(c)c.pi=n});GENRES.forEach(g=>{const m={},o=[...new Set(spread(all.filter(c=>c.g[0]==g)).map(c=>c.c))];all.filter(c=>c.g[0]==g&&c.pi===undefined).sort((a,b)=>local(a)-local(b)).forEach(c=>{m[c.c]=(m[c.c]??-1)+1;c.pi=m[c.c]+o.indexOf(c.c)})});
+ START.forEach((i,n)=>{const c=by.get(i);if(c)c.pi=n});GENRES.forEach(g=>{const m={},o=[...new Set(spread(all.filter(c=>c.g[0]==g)).map(c=>c.c))];all.filter(c=>c.g[0]==g&&c.pi===undefined).sort((a,b)=>local(a)-local(b)).forEach(c=>{m[c.c]=(m[c.c]??-1)+1;c.pi=m[c.c]+Math.max(0,o.indexOf(c.c))})});
  const z=Intl.DateTimeFormat().resolvedOptions().timeZone.replace('Calcutta','Kolkata');homeland=all.find(c=>c.z==z&&!c.own)?.c||'';
- const at=()=>{const s=TOUR.filter(t=>by.get(t[0])).map(t=>[...t,Globe.dusk(t[2],t[3])?.to??24]);tour=s.sort((a,b)=>(a[4]>23.2?a[4]-24:a[4])-(b[4]>23.2?b[4]-24:b[4]))};at();
+ const at=()=>{const s=TOUR.filter(t=>by.get(t[0])).map(t=>[...t,Globe.dusk(t[2],t[3])?.to??24]);tour=s.filter(t=>alive(by.get(t[0]))).sort((a,b)=>(a[4]>23.2?a[4]-24:a[4])-(b[4]>23.2?b[4]-24:b[4]))};at();
  try{const n=count(c=>[c.z]);globe=new Globe($('earth'),{land:world.land,lights:[...Object.entries(world.zones).map(([z,p])=>[...p,n[z]||1]),...TOUR.map(t=>[t[2],t[3],6])]});if(!globe.g)globe=null}catch(e){console.warn(e);globe=null}
  if(globe){globe.sun=Globe.sun().v;globe.onframe=wire;const t=tour[0];globe.lat=aim(t)[0]+10;globe.lon=aim(t)[1]-50}
  route();if(view=='home'&&globe&&!still)hero(0,2200);if(document.fonts)document.fonts.ready.then(wire);

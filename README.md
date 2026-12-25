@@ -10,8 +10,9 @@ Live TV from around the world, browsed by genre, country, language or the time o
 - `youtube.json`: official YouTube live streams that are in the catalogue.
 - `tube.js`: plays those in YouTube's own player and finds the stream that is live now.
 - `check.html`: plays every YouTube stream in turn and reports which work. Run it on a phone or home computer, as YouTube refuses servers.
+- `scan.js`: the channel scan. It checks every channel from the viewer's own device, since a station may open in one country and not another.
 - `tools/build_catalogue.py` makes the catalogue from the open iptv-org database. It keeps a stream only when the broadcaster serves it.
-- `tools/check_streams.py` tests each stream and records whether a browser can play it.
+- `tools/check_streams.py` follows each stream down to a piece of video and records whether a browser can play it.
 - `tools/single_file.py` packs everything into one `channelhop.html`.
 - `.github/workflows/refresh.yml` rebuilds, tests and publishes to GitHub Pages every night.
 

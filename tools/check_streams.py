@@ -4,10 +4,10 @@ playlist, one quality inside it, then the start of a real piece of video.
 
 4th value of each stream:
   1  plays in a browser
-  0  no answer, or nothing new is being broadcast
+  0  no answer
   2  on air, but the station's settings stop other web pages playing it
   3  refused us: usually only open to viewers in some countries
-  4  uses a video format or copy protection that browsers can't open
+  4  can't be watched: frozen, copy protected, or in a format browsers can't open
 Streams marked local-only are left unmarked, as one server can't judge them."""
 import collections, concurrent.futures, datetime, json, re, sys, time, urllib.error, urllib.request
 from urllib.parse import urljoin
@@ -121,7 +121,7 @@ def moving(r):
         now = last_piece(get(r[2], 2_000_000)[0].decode("utf8", "replace"))
     except Bad:
         return r
-    return r if now != r[3] else (0, "frozen", "", "")
+    return r if now != r[3] else (4, "frozen", "", "")
 
 
 data = json.load(open(F, encoding="utf8"))

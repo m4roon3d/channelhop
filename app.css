@@ -58,6 +58,17 @@ body:not([data-view=home]) #find{display:none}
 .card:active .pic{transform:scale(.97)}
 @media(hover:hover){.card:hover .pic{transform:scale(1.035)}}
 
+/* Channel scan */
+.tune{margin:22px var(--g) 0;background:var(--panel);border-radius:12px;padding:18px 18px 16px;display:grid;gap:14px}
+.tune p{color:var(--soft);margin-top:8px;max-width:62ch}.tune div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+#scan{background:var(--deep);max-width:560px;max-height:92dvh}
+.sc{padding:26px var(--g) 24px;display:grid;gap:12px}
+.sc .big1{font-size:clamp(84px,27vw,132px);font-weight:830;font-stretch:118%;line-height:.86;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#ss{color:#dfe5ff;font-size:18px;font-weight:550;min-height:2.8em}
+.track{height:10px;border-radius:5px;background:var(--panel);overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fb4ff,var(--glow));transition:width .3s}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:8px;min-height:138px;align-content:start}.wall .pic{border-radius:7px}
+.none a{color:var(--glow)}
+
 /* Rails */
 .rail{margin-top:34px}
 .rail>div:first-child{display:flex;align-items:end;justify-content:space-between;padding-inline:var(--g);margin-bottom:12px;gap:12px}
@@ -155,6 +166,7 @@ body[data-view=live] .glow{z-index:0}body[data-view=live] .now{position:relative
 .chips [aria-pressed=true]{background:var(--ink);color:var(--ground)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:18px 12px;padding-inline:var(--g)}
 #more{display:block;margin:26px auto 0}
+.grid .none{grid-column:1/-1;padding-inline:0}#sx{justify-self:start;min-width:150px;text-align:center}
 .none{padding:26px var(--g);color:var(--soft);font-size:17px;max-width:44ch}
 
 /* My dial */
@@ -214,6 +226,7 @@ body:not([data-view=live]) .shut{display:grid}
  .tongues{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px}
  .gen{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:16px}.gen a{height:132px}.gen b{font-size:24px}
  .grid,.pre{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px 16px}
+ .tune{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:30px;padding:22px 26px}
  #browse,#mine{padding-top:30px}.ask{max-width:640px}
  .banner{min-height:300px}
  body[data-view=live] #app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100vh;height:100dvh}

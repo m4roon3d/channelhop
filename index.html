@@ -90,6 +90,7 @@
       <div class="hc" id="hc"></div>
     </div>
   </div>
+  <div class="tune" id="tune" hidden><div><h2>Tune in from where you are</h2><p>Some stations only open to viewers in their own country, and some are off air. A scan checks every channel from this device and keeps the ones that play.</p></div><div><button class="btn hot" id="tgo">Scan channels</button><button class="btn" id="tno">Not now</button></div></div>
   <div id="rails"></div>
 </section>
 
@@ -100,7 +101,7 @@
   <div id="shelf"></div>
 </section>
 
-<section id="set" hidden><div class="banner" id="banner"></div><div class="chips" id="chips"></div><div class="grid" id="grid"></div><button class="btn" id="more">Show more</button><div id="also"></div></section>
+<section id="set" hidden><div class="banner" id="banner"></div><div class="chips" id="chips"></div><div class="grid" id="grid"></div><button class="btn" id="more">Show more</button><p class="none" id="shut-in" hidden></p><div id="also"></div></section>
 
 <section id="mine" hidden>
   <div class="bar"><h1>My dial</h1><button class="btn" id="edit" aria-pressed="false">Edit</button></div>
@@ -108,16 +109,18 @@
   <div class="foot">
     <div><h2>Add your own channels</h2><p>Paste an M3U playlist, or a name and a link on two lines. It stays in this browser.</p>
       <label class="sr" for="m3u">Playlist text</label><textarea id="m3u" placeholder="My channel&#10;https://example.com/live.m3u8"></textarea><button class="btn hot" id="add">Add to my dial</button> <span id="said" aria-live="polite"></span></div>
-    <div><h2>Live pictures</h2><p>Cards show a real frame from the channel instead of its station card. Each takes up to about 1 MB, with 24 at most per visit and none on mobile data.</p>
+    <div><h2>Channel scan</h2><p>Checks every channel from this device and hides the ones that don’t play here. Takes a few minutes, and Wi-Fi is best.</p><p id="sat"></p><button class="btn hot" id="tgo2" style="margin:14px 0 28px">Scan channels</button><h2>Live pictures</h2><p>Cards show a real frame from the channel instead of its station card. Each takes up to about 1 MB, with 24 at most per visit and none on mobile data.</p>
       <label class="tog"><input type="checkbox" id="pics"><span></span>Show live pictures</label>
       <h2 style="margin-top:28px">Where channels come from</h2><p id="about"></p><p><a class="btn" style="display:inline-flex;align-items:center;color:var(--ink)" href="check.html">Check which YouTube channels play here</a></p><p>YouTube channels play in YouTube’s own player, under <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube’s terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</p></div>
   </div>
 </section>
 </main>
 </div>
+<dialog id="scan"><div class="sc"><p class="big1" id="sn">0</p><p id="ss" aria-live="polite">Listening for stations</p><div class="track"><i id="sb"></i></div><div class="wall" id="sw"></div><button class="btn hot" id="sx">Stop</button></div></dialog>
 <dialog id="sheet"><div class="shh"><h2 id="sht"></h2><button class="ic" id="shx" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div id="shb"></div></dialog>
 <script src="idents.js"></script>
 <script src="globe.js"></script>
+<script src="scan.js"></script>
 <script src="tube.js"></script>
 <script src="app.js"></script>
 </body>

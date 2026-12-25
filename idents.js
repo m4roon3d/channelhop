@@ -35,7 +35,7 @@ function lines(name){const w=name.replace(/[-–]/g,'-\u200b').split(/\s+/);if(w
  const cut=(i,l)=>{if(i==w.length){const m=Math.max(...l.map(s=>s.length)),sc=Math.min(78/m,37/l.length);if(!best||sc>best.s)best={s:sc,l:[...l]};return}
   cut(i+1,[...l.slice(0,-1),l.at(-1)+' '+w[i]]);if(l.length<3)cut(i+1,[...l,w[i]])};if(w.length>7)return[w.slice(0,3).join(' '),w.slice(3,5).join(' '),w.slice(5).join(' ')];cut(1,[w[0]]);return best.l}
 const cardCache=new Map;
-const palOf=c=>{const g=c.g[0] in PICK?c.g[0]:'General';return PAL[PICK[g][(c.pi??seed(c.id))%PICK[g].length]]};
+const palOf=c=>{const g=c.g[0] in PICK?c.g[0]:'General';return PAL[PICK[g][Math.abs(c.pi??seed(c.id))%PICK[g].length]]};
 function ident(c,esc){
  let o=cardCache.get(c.id);if(o)return o;
  const h=seed(c.id),r=rng(h||1),g=c.g[0] in MOTIF?c.g[0]:'General',p=palOf(c),l=lines(c.n),m=Math.max(...l.map(s=>s.length));
