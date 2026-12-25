@@ -182,7 +182,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
     phase = Phase.lost;
     final tube = c.feeds.where((f) => f.tube).firstOrNull, here = app.home.isEmpty ? 'your country' : app.countryName(app.home);
     message = tube != null
-        ? 'This broadcaster keeps its live stream on YouTube, and nothing is live there right now.'
+        ? 'This broadcaster keeps its live stream on YouTube, and it isn’t playing here right now.'
         : _refused || c.local && c.country != app.home
         ? 'This station doesn’t open to viewers in $here.'
         : 'This station isn’t answering right now.';

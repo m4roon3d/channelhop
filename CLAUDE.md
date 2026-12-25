@@ -9,6 +9,13 @@ World live TV web app. Plain HTML, CSS and JavaScript, no build step. See README
 - The globe shows land only, no national borders.
 - Keep the `duskline:` storage fallbacks in `app.js`; earlier presets load through them.
 
+## Android app
+In `mobile/` (Flutter). It follows the same rules as the site: broadcaster-run streams only, drawn cards, no VPN or relay, land-only globe.
+- `idents.dart`, `globe.dart` and `state.dart` mirror `idents.js`, `globe.js` and `app.js`. Change both sides together.
+- Keep the OpenGL setting in the manifest and `debugForceSurfaceProducerGlTextures` in `MainActivity.kt` as a pair.
+- GitHub Actions checks, tests and builds it. Pushing to a branch called `android` also runs it on an emulator and leaves the pictures and logs on the `ci-build` and `ci-device` branches.
+- Pushing changes under `mobile/` to main publishes a new APK as a release.
+
 ## Ship
 target: github-pages
 merge: direct-to-main
