@@ -36,6 +36,10 @@ HAND = {  # text found in the host -> channel id prefix
     # Odisha Television (which runs Tarang and OTV), Punjab Plus and Diya TV
     "live-bhojpuri.akamaized.net": "BhojpuriCinema", "online.wayanadvision.in": "WayanadVision",
     "livetv.tarangplus.in": "OdishaTV", "punjabplustv.akamaized.net": "PunjabPlus", "stream.diyatvinc.com": "DiyaTV",
+    # Food, travel and documentary channels from their owners: PBS's Create and World, Peer TV (South Tyrol),
+    # Fun Roads, Maldives TV (Public Service Media) and Antena's Chefi channels on its own Antena Play
+    "create.lls.pbs.org": "Create.us", "world.lls.pbs.org": "WorldChannel", "iptv.peer.biz": "PeerTV",
+    "www.funroads-hls1.com": "FunRoads", "lana.psm.mv": "MaldivesTV", "live77cdn2.antenaplay.ro": "Chefi",
 }
 LANG_FIX = {"NHKWorldJapan.jp": ("eng",)}  # the open list has these wrong
 # Feeds a broadcaster makes for one licensed partner, not for the public
