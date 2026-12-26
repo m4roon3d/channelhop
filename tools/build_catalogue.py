@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Builds channels.json for channelhop from the open iptv-org database.
 
-A stream is kept only when it is served by the broadcaster itself:
+Each stream is marked by where it comes from:
   own  - the stream host is on the broadcaster's own website domain
   cdn  - the host is a CDN whose customer name is the broadcaster's name
   hand - the host is on the short HAND list below, checked by a person
-Re-streams, bare IP addresses, expiring tokens, blocklisted, adult and closed
-channels are dropped.  Usage: build_catalogue.py [cache_dir] [out.json]
+  fast - a feed the broadcaster made for a free TV service (Samsung TV Plus, Pluto and the like)
+  copy - someone else's copy: an operator's or reseller's feed
+fast and copy are "borrowed", and kept only while BORROWED is True. Copies of paid
+channels and copies on pirate hosts are never kept. Bare IP addresses, expiring
+tokens, blocklisted, adult and closed channels are dropped.
+Usage: build_catalogue.py [cache_dir] [out.json]
 """
 import collections, concurrent.futures, csv, io, json, os, re, sys, urllib.request
 from urllib.parse import urlparse
@@ -14,6 +18,10 @@ from urllib.parse import urlparse
 CACHE = sys.argv[1] if len(sys.argv) > 1 else None
 OUT = sys.argv[2] if len(sys.argv) > 2 else "channels.json"
 RAW = "https://raw.githubusercontent.com/iptv-org/"
+
+# Borrowed streams on or off. Set to False to keep only streams the broadcaster serves itself,
+# for example before channelhop is released publicly.
+BORROWED = os.environ.get("CHANNELHOP_BORROWED", "1") != "0"
 
 CDN = set("""akamaized.net akamaihd.net mncdn.com ercdn.net daioncdn.net cdnvideo.ru kwikmotion.com
 edgenextcdn.net cdn77.org fastly.net azureedge.net b-cdn.net msvdn.net 5centscdn.com streamlock.net
@@ -41,6 +49,23 @@ HAND = {  # text found in the host -> channel id prefix
     "create.lls.pbs.org": "Create.us", "world.lls.pbs.org": "WorldChannel", "iptv.peer.biz": "PeerTV",
     "www.funroads-hls1.com": "FunRoads", "lana.psm.mv": "MaldivesTV", "live77cdn2.antenaplay.ro": "Chefi",
 }
+# Free, ad-paid services a broadcaster makes feeds for
+FAST = re.compile(r"samsung|xiaomi|pluto|roku|rakuten|firetv|rlaxx|vidaa|xumo|plex|wurl|klowdtv|getpublica|frequency\.stream|lgchannels|-lg-|tcl|stirr|tubi|amagi\.tv", re.I)
+# Hosts that only pass on other people's streams without leave, never kept
+PIRATE = re.compile(r"workers\.dev|github|vercel\.app|netlify|duckdns|ngrok|\.ts\.net|freem3u|ranapkz|xykt|bingbang|kotmiuaczek|yaskar|paid4k|tvnow247|hopslan|"
+                    r"listas-m3u8|keralive|samiulislamabhi|shariarsuvo|jalworld|dethich|thestream\.cyou|\.(xyz|pw|lol|top|click)$", re.I)
+# Paid TV networks: their channels are only kept from their own servers or their free-service feeds
+PAY = re.compile(r"Disney|Star India|JioStar|Viacom18|Sony Pictures|Zee Entertainment|Warner|Discovery|Skydance|Paramount|Comcast|NBCUniversal|"
+                 r"Sky Group|Sky UK|Sky Italia|beIN|DAZN|Canal\+|HBO|A\+E|AETN|AMC Networks|AMC Global|Fox Corporation|Turner|Sun TV Network|Eenadu|Times Network|"
+                 r"Culver Max|IndiaCast|Showtime|Starz|MGM|Lionsgate|SPI International|Viasat|TF1|Mediaset|ProSieben|Seven\.One|RTL Group|Movistar|Televisa|Globo", re.I)
+# The same, by channel name, for the many records that don't name their owner
+PAY_NAME = re.compile(r"^(Asianet|Star (Plus|Gold|Bharat|Utsav|Maa|Vijay|Jalsha|Pravah|Suvarna|Movies|Sports|World|Cinema|Family|Channel|Life)|Colors|Sony|&|"
+                      r"Zee (TV|Cinema|Anmol|Action|Classic|Marathi|Tamil|Telugu|Kannada|Keralam|Bangla|Zest|Cafe|Talkies|Ganga|Yuva|Sarthak|Punjabi|Biskope|One)|"
+                      r"Disney|Nick|Cartoon Network|Boomerang|Pogo|Discovery|Animal Planet|TLC|Nat ?Geo|National Geographic|History|HBO|Cinemax|AXN|Comedy Central|"
+                      r"MTV|Paramount|Sky (Sports|Cinema|Atlantic|One|Witness|Max|Comedy|Crime|Documentaries|Nature|History|Arts|Kids|Showcase)|beIN|ESPN|"
+                      r"Fox (Sports|Life|Movies|Crime)|DAZN|Eurosport|Canal\+|Movies Now|Romedy|MN\+|Sun (TV|Music|Life)|KTV$|Surya TV|Gemini|Udaya|Viasat|"
+                      r"Film ?Box|Warner|TNT|AMC|Hallmark|Lifetime|A&E|Food Network|HGTV|Travel Channel|Investigation Discovery|Crime \+ Investigation|"
+                      r"Sports18|Ten \d|SuperSport|Star Sports|Willow|Premier Sports|BT Sport|TNT Sports|Showtime|Starz|Epix|MGM)", re.I)
 LANG_FIX = {"NHKWorldJapan.jp": ("eng",)}  # the open list has these wrong
 # Feeds a broadcaster makes for one licensed partner, not for the public
 PARTNER = re.compile(r"ptnr|partner|syndicat|yupp|samsung|xiaomi|abpmitv|tatasky|tataplay|airtel|jiotv|rakuten|roku|firetv|plutotv|waves|prasar", re.I)
@@ -84,11 +109,26 @@ def root(host):
 
 def source(url, ch):
     host = urlparse(url).hostname or ""
+    if re.fullmatch(r"[\d.]+", host):
+        return None
+    if not PARTNER.search(url.split("?")[0]):
+        how = own(host, ch)
+        if how:
+            return how
+    if not BORROWED or PIRATE.search(host) or PIRATE.search(url.split("?")[0]):
+        return None
+    if FAST.search(url.split("?")[0]):
+        return "fast"
+    return None if PAY.search(ch.get("owners", "")) or PAY_NAME.search(ch["name"]) else "copy"
+
+
+def own(host, ch):
+    """How the broadcaster itself serves this host, if it does."""
     site = urlparse(ch["website"]).hostname or ""
     for part, prefix in HAND.items():
         if part in host and ch["id"].startswith(prefix):
             return "hand"
-    if not site or re.fullmatch(r"[\d.]+", host):
+    if not site:
         return None
     brand = root(site).split(".")[0]
     if brand in STOP:
@@ -153,8 +193,6 @@ def main():
                 continue
             if re.search(r"[?&][^=]*(token|hdnts|exp|hmac|sig|auth|key)[^=]*=", url, re.I):
                 continue
-            if PARTNER.search(url.split("?")[0]):
-                continue
             how = source(url, ch)
             if not how:
                 continue
@@ -190,7 +228,8 @@ def main():
             label = lang_name.get(langs[0], langs[0]).split(" (")[0]
             if label.lower() not in name.lower():
                 name += " " + label
-        streams = sorted(g["s"], key=lambda s: (s[2], s[0].startswith("yt:"), -min(s[1], 1080)))
+        # The broadcaster's own streams first, then borrowed ones
+        streams = sorted(g["s"], key=lambda s: (s[2], s[3] in ("fast", "copy"), s[0].startswith("yt:"), -min(s[1], 1080)))
         streams = [s for s in streams if s[3] != "youtube"][:5] + [s for s in streams if s[3] == "youtube"]
         streams.sort(key=lambda s: s[2])
         out.append(dict(
@@ -201,7 +240,7 @@ def main():
     used_l = {l for r in out for l in r["l"]}
     used_c = {r["c"] for r in out}
     cc = {("GB" if k == "UK" else k): v["name"] for k, v in countries.items()}
-    head = dict(meta=1, seen=seen, kept=len(out), checked=None,
+    head = dict(meta=1, seen=seen, kept=len(out), checked=None, borrowed=sum(r["v"] in ("fast", "copy") for r in out),
                 langs={l: lang_name.get(l, l).split(" (")[0] for l in sorted(used_l)},
                 countries={c: [cc.get(c, c), region.get("UK" if c == "GB" else c, "Other")] for c in sorted(used_c)})
     with open(OUT, "w", encoding="utf8") as fh:

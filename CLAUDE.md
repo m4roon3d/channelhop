@@ -3,14 +3,14 @@
 World live TV web app. Plain HTML, CSS and JavaScript, no build step. See README.md for what each file does.
 
 - The name is always lowercase: channelhop.
-- Keep a stream only when the broadcaster serves it. The rules are in `tools/build_catalogue.py`.
+- Streams the broadcaster serves itself come first. Borrowed streams (free-TV-service feeds and other people's copies) are also kept while `BORROWED = True` in `tools/build_catalogue.py`; set it to False, or the env var `CHANNELHOP_BORROWED=0`, to go back to broadcaster-only, for example before a public release. Copies of paid channels and pirate hosts are never kept. The rules are in that file.
 - Station cards are drawn in `idents.js`. Don't add broadcaster logos.
 - Don't route streams through a VPN, proxy or relay. A station's country limits are its own to set.
 - The globe shows land only, no national borders.
 - Keep the `duskline:` storage fallbacks in `app.js`; earlier presets load through them.
 
 ## Android app
-In `mobile/` (Flutter). It follows the same rules as the site: broadcaster-run streams only, drawn cards, no VPN or relay, land-only globe.
+In `mobile/` (Flutter). It follows the same rules as the site: the same channel list, drawn cards, no VPN or relay, land-only globe.
 - `idents.dart`, `globe.dart` and `state.dart` mirror `idents.js`, `globe.js` and `app.js`. Change both sides together.
 - Keep the OpenGL setting in the manifest and `debugForceSurfaceProducerGlTextures` in `MainActivity.kt` as a pair.
 - GitHub Actions checks, tests and builds it. Pushing to a branch called `android` also runs it on an emulator and leaves the pictures and logs on the `ci-build` and `ci-device` branches.
