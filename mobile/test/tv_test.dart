@@ -186,16 +186,23 @@ void main() {
   test('a channel goes to the TV, hops on there, and comes back to the phone', () async {
     final app = await makeApp(), opened = <String>[];
     Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 50));
+    // Waits until [done] holds, for slow test machines, then lets the rest settle
+    Future<void> until(bool Function() done) async {
+      for (var i = 0; i < 100 && !done(); i++) {
+        await settle();
+      }
+      await settle();
+    }
     final screen = Tv.cast('Living room TV', '192.168.1.40');
     late FakeTv fake;
     final first = app.all.firstWhere((c) => c.feeds.length > 1 && c.feeds.every((f) => !f.tube));
     final w = makeWatch(app, opened: opened, connect: (t) async => fake = FakeTv(t, plays: (u) => u != first.feeds.first.url));
     w.play(first);
-    await settle();
+    await until(() => opened.isNotEmpty);
     expect(opened, isNotEmpty);
     opened.clear();
     expect(await w.castTo(screen), isTrue);
-    await settle();
+    await until(() => fake.sent.length >= 2 && w.phase == Phase.on);
     // The first feed fails on the TV, so the next one is sent
     expect(fake.sent.length, 2);
     expect(w.phase, Phase.on);
@@ -216,25 +223,25 @@ void main() {
       ],
     });
     w.play(tube);
-    await settle();
+    await until(() => w.phase == Phase.lost);
     expect(w.phase, Phase.lost);
     expect(w.message, contains('YouTube app'));
     expect(w.link, contains('youtube.com/channel/'));
 
     // The TV is switched off from its own remote
     w.play(first);
-    await settle();
+    await until(() => w.phase == Phase.on);
     fake.say(TvState.gone);
-    await settle();
+    await until(() => !w.casting);
     expect(w.casting, isFalse);
     expect(w.message, contains('Living room TV stopped playing'));
 
     await w.castTo(screen);
-    await settle();
+    await until(() => w.phase == Phase.on);
     expect(w.phase, Phase.on);
     opened.clear();
     await w.endCast();
-    await settle();
+    await until(() => opened.isNotEmpty);
     expect(fake.stopped, isTrue);
     expect(w.casting, isFalse);
     expect(opened, isNotEmpty, reason: 'it plays on the phone again');
