@@ -34,6 +34,9 @@ class Device {
   /// Time zone name, and the country the phone's network is in.
   Future<(String, String)> place() async => (await _ask<String>('zone') ?? '', (await _ask<String>('country') ?? '').toUpperCase());
   Future<bool> metered() async => await _ask<bool>('metered') ?? false;
+
+  /// A TV, or a Fire TV stick: no touch screen, only a remote.
+  Future<bool> isTv() async => await _ask<bool>('tv') ?? false;
   Future<void> awake(bool on) => _ask<void>('awake', on);
   Future<void> allowNotifications() => _ask<void>('notifications');
 

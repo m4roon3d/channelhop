@@ -78,7 +78,7 @@ jobs:
           T=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           { "$T/apksigner" verify --print-certs "$APK" | head -4; echo "Signed with: $SIGNING key"; ls -la "$APK"; "$T/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdk|native-code"; } | tee /tmp/ci/apk.txt
           RES=$("$T/aapt2" dump resources "$APK")
-          for n in ic_stat_channelhop audio_service_play_arrow audio_service_pause audio_service_skip_next audio_service_skip_previous audio_service_stop; do
+          for n in banner ic_stat_channelhop audio_service_play_arrow audio_service_pause audio_service_skip_next audio_service_skip_previous audio_service_stop; do
             echo "$RES" | grep "drawable/$n\b" > /dev/null || { echo "::error::drawable/$n missing from the APK"; exit 1; }
           done
           cp "$APK" "$GITHUB_WORKSPACE/channelhop-android.apk"

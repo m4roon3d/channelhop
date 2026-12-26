@@ -9,6 +9,9 @@ What it does that the website can't:
 - YouTube channels play through `tube.html` on the site, in YouTube's own player, and pause when you leave
 - casts to a TV on the same Wi-Fi: a Chromecast or TV with Google Cast built in, through Google's own player there, or a smart TV that takes streams over DLNA (`lib/tv.dart`)
 - shows what's on now and next from the site's `guide.json`
+- pull any page down for the newest channel list and listings
+- My dial > Only show narrows every list to the languages and countries you pick
+- runs on Android TV and Fire TV from the same APK. It shows in the TV's launcher with `res/drawable-xhdpi/banner.png`. Every card and button takes focus from the remote. In Live the picture fills the screen: up and down change channel, the centre button opens the channel's page and guide, and back leaves (`TvRemote` in `lib/ui/shell.dart`)
 
 `lib/state.dart` holds what plays here and your presets, `lib/watch.dart` is the player, `lib/idents.dart` and `lib/globe.dart` are ports of the files of the same name, and `lib/ui` is the screens.
 

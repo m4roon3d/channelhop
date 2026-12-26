@@ -39,6 +39,8 @@ class ChannelhopApp extends StatelessWidget {
         fontFamily: 'Archivo',
         fontFamilyFallback: const ['ArchivoExt'],
         scaffoldBackgroundColor: Hue.ground,
+        // What a remote has picked shows clearly from across the room
+        focusColor: const Color(0x66FFFFFF),
         colorScheme: const ColorScheme.dark(primary: Hue.glow, onPrimary: Hue.ground, surface: Hue.ground, onSurface: Hue.ink),
         splashFactory: InkSparkle.splashFactory,
       ),
@@ -67,6 +69,9 @@ class _ShellState extends State<Shell> {
   final _find = FocusNode();
   Timer? _minute;
   bool _bare = false;
+
+  /// On a TV, Live is the picture alone until the remote's centre button opens the channel's page and guide.
+  bool _panel = false;
 
   /// Hides the phone's own bars while the picture fills the screen.
   void _bars(bool bare) {
@@ -130,13 +135,19 @@ class _ShellState extends State<Shell> {
     final hop = Hop.of(context), app = hop.app, w = hop.watch, page = app.page, size = MediaQuery.sizeOf(context);
     if (w.small) return const Material(color: Colors.black, child: Stage());
     // Turning a phone on its side fills the screen with the picture
-    final sideways = page.view == 'live' && w.cur != null && size.width > size.height && size.shortestSide < 600;
-    _bars(w.full || sideways);
-    if (w.full || sideways) {
+    final sideways = !app.tv && page.view == 'live' && w.cur != null && size.width > size.height && size.shortestSide < 600;
+    if (page.view != 'live') _panel = false;
+    final picture = app.tv && page.view == 'live' && w.cur != null && !_panel;
+    _bars(w.full || sideways || picture);
+    if (w.full || sideways || picture) {
+      const stage = Material(color: Colors.black, child: Stage(full: true));
       return PopScope(
         canPop: false,
-        onPopInvokedWithResult: (_, _) => w.setFull(false),
-        child: const Material(color: Colors.black, child: Stage(full: true)),
+        onPopInvokedWithResult: (_, _) {
+          if (w.full) return w.setFull(false);
+          if (picture && !app.back()) app.go(const Spot('home'));
+        },
+        child: app.tv ? TvRemote(watch: w, onPanel: () => setState(() => _panel = true), child: stage) : stage,
       );
     }
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -147,9 +158,11 @@ class _ShellState extends State<Shell> {
         systemNavigationBarIconBrightness: Brightness.light,
       ),
       child: PopScope(
-        canPop: app.pages.length < 2,
+        canPop: app.pages.length < 2 && !_panel,
         onPopInvokedWithResult: (popped, _) {
-          if (!popped) app.back();
+          if (popped) return;
+          if (_panel && page.view == 'live') return setState(() => _panel = false);
+          app.back();
         },
         child: Scaffold(
           backgroundColor: Hue.ground,
@@ -369,4 +382,67 @@ class _ScanPageState extends State<ScanPage> {
       ),
     );
   }
+}
+
+/// The remote control while the picture fills a TV: up and down change channel, the centre button opens
+/// the channel's page and guide, and play and pause do what they say.
+class TvRemote extends StatefulWidget {
+  const TvRemote({super.key, required this.watch, required this.onPanel, required this.child});
+  final Watch watch;
+  final VoidCallback onPanel;
+  final Widget child;
+  @override
+  State<TvRemote> createState() => _TvRemoteState();
+}
+
+class _TvRemoteState extends State<TvRemote> {
+  final _node = FocusNode(debugLabel: 'remote');
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _node.requestFocus() : null);
+  }
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  KeyEventResult _key(FocusNode _, KeyEvent e) {
+    if (e is KeyUpEvent) return KeyEventResult.ignored;
+    final k = e.logicalKey, w = widget.watch;
+    // Up goes up the list, as in the guide; the channel buttons go by number
+    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.channelDown) {
+      w.hop(-1);
+    } else if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.channelUp) {
+      w.hop(1);
+    } else if (e is KeyRepeatEvent) {
+      return KeyEventResult.handled;
+    } else if (_open.contains(k)) {
+      widget.onPanel();
+    } else if (_play.contains(k)) {
+      w.playPause();
+    } else {
+      return KeyEventResult.ignored;
+    }
+    return KeyEventResult.handled;
+  }
+
+  static final _open = {
+    LogicalKeyboardKey.select,
+    LogicalKeyboardKey.enter,
+    LogicalKeyboardKey.numpadEnter,
+    LogicalKeyboardKey.gameButtonA,
+    LogicalKeyboardKey.arrowLeft,
+    LogicalKeyboardKey.arrowRight,
+    LogicalKeyboardKey.contextMenu,
+    LogicalKeyboardKey.info,
+    LogicalKeyboardKey.guide,
+  };
+  static final _play = {LogicalKeyboardKey.mediaPlayPause, LogicalKeyboardKey.mediaPlay, LogicalKeyboardKey.mediaPause};
+
+  @override
+  Widget build(BuildContext context) => Focus(focusNode: _node, onKeyEvent: _key, child: ExcludeFocus(child: widget.child));
 }

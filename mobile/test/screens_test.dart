@@ -156,6 +156,73 @@ void main() {
     await close(tester, w);
   });
 
+  testWidgets('on a TV', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1920, 1080)
+      ..devicePixelRatio = 2
+      ..padding = FakeViewPadding.zero;
+    addTearDown(tester.view.reset);
+    final app = await tester.runAsync(() => makeApp()) as AppState, w = makeWatch(app);
+    app.tv = true;
+    await tester.runAsync(() => Earth.load(app, width: 2048));
+    await tester.pumpWidget(ChannelhopApp(app: app, watch: w, pictures: w.pictures));
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await shot(tester, 'tv-1-home');
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await rest(tester);
+    }
+    await shot(tester, 'tv-2-home-focus');
+    for (var i = 0; i < 4; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await rest(tester);
+    }
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await rest(tester);
+    await shot(tester, 'tv-2b-home-rail');
+    // The centre button opens what is ringed, and back returns
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
+    await rest(tester);
+    expect(app.page.view, isNot('home'));
+    await tester.binding.handlePopRoute();
+    await rest(tester);
+    expect(app.page.view, 'home');
+    final row = app.starters.where((c) => !c.feeds.any((f) => f.tube)).toList();
+    app.line('start', app.starters);
+    w.play(row[0]);
+    app.go(const Spot('live'));
+    await rest(tester);
+    await shot(tester, 'tv-3-live');
+    final first = w.cur;
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await rest(tester);
+    expect(w.cur, isNot(first), reason: 'down changes channel');
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
+    await rest(tester);
+    await shot(tester, 'tv-4-live-select');
+    for (var i = 0; i < 2; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await rest(tester);
+    }
+    await shot(tester, 'tv-4b-live-panel-focus');
+    // Back closes the page and leaves the picture
+    await tester.binding.handlePopRoute();
+    await rest(tester);
+    await shot(tester, 'tv-4c-back-to-picture');
+    await tester.binding.handlePopRoute();
+    await rest(tester);
+    expect(app.page.view, 'home');
+    app.go(const Spot('browse'));
+    await rest(tester);
+    await shot(tester, 'tv-5-browse');
+    app.go(const Spot('mine'));
+    await rest(tester);
+    await shot(tester, 'tv-6-mine');
+    await close(tester, w);
+  });
+
   testWidgets('pull to refresh', (tester) async {
     tester.view
       ..physicalSize = const Size(390, 844) * 2

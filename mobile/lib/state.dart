@@ -108,6 +108,9 @@ class AppState extends ChangeNotifier {
   /// The country this phone is in, as the list spells it. Empty when unknown.
   String home = '';
 
+  /// Running on a TV, driven by a remote's arrow keys.
+  bool tv = false;
+
   void _keep(String k, Object v) => prefs.setString(k, jsonEncode(v));
 
   // ---- the list ----

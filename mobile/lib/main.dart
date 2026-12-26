@@ -38,6 +38,7 @@ Future<void> main() async {
   final device = Device(), link = await device.start();
   final (zone, country) = await device.place();
   app.setHome(zone, country);
+  app.tv = await device.isTv();
   final pictures = Pictures(Directory('${cache.path}/pictures'), device)..on = app.pictures;
   app.addListener(() => pictures.on = app.pictures);
   await pictures.open();

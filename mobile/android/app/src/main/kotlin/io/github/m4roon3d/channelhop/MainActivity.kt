@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PictureInPictureParams
+import android.app.UiModeManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -75,6 +76,10 @@ class MainActivity : AudioServiceActivity() {
                         launch = ""
                     }
                     "zone" -> result.success(TimeZone.getDefault().id)
+                    "tv" -> result.success(
+                        packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
+                            getSystemService(UiModeManager::class.java)?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
+                    )
                     "country" -> result.success(getSystemService(TelephonyManager::class.java)?.networkCountryIso ?: "")
                     "metered" -> result.success(getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered ?: true)
                     "awake" -> {

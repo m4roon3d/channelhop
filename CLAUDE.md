@@ -15,6 +15,7 @@ In `mobile/` (Flutter). It follows the same rules as the site: the same channel 
 - Keep the OpenGL setting in the manifest and `debugForceSurfaceProducerGlTextures` in `MainActivity.kt` as a pair.
 - GitHub Actions checks, tests and builds it. Pushing to a branch called `android` also runs it on an emulator and leaves the pictures and logs on the `ci-build` and `ci-device` branches.
 - Pushing changes under `mobile/` to main publishes a new APK as a release.
+- One APK serves phones and Android TV or Fire TV. On a TV (`app.tv`) Live is the full picture, driven by `TvRemote` in `ui/shell.dart`. Keep everything tappable focusable with a visible ring (`Press`, InkWell), since a remote can reach nothing else.
 
 ## Ship
 target: github-pages

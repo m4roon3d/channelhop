@@ -125,7 +125,7 @@ class ChannelCard extends StatelessWidget {
   }
 }
 
-/// Gives a little under the finger.
+/// Gives a little under the finger. With a remote it takes focus, grows a little and is ringed.
 class Press extends StatefulWidget {
   const Press({super.key, required this.onTap, required this.child});
   final VoidCallback onTap;
@@ -135,16 +135,34 @@ class Press extends StatefulWidget {
 }
 
 class _PressState extends State<Press> {
-  bool _down = false;
+  bool _down = false, _lit = false;
   void _set(bool v) => setState(() => _down = v);
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onTap: widget.onTap,
-    onTapDown: (_) => _set(true),
-    onTapUp: (_) => _set(false),
-    onTapCancel: () => _set(false),
-    child: AnimatedScale(scale: _down ? .97 : 1, duration: const Duration(milliseconds: 140), child: widget.child),
+  Widget build(BuildContext context) => FocusableActionDetector(
+    actions: {
+      ActivateIntent: CallbackAction<ActivateIntent>(
+        onInvoke: (_) {
+          widget.onTap();
+          return null;
+        },
+      ),
+    },
+    onShowFocusHighlight: (v) => setState(() => _lit = v),
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.onTap,
+      onTapDown: (_) => _set(true),
+      onTapUp: (_) => _set(false),
+      onTapCancel: () => _set(false),
+      child: AnimatedScale(
+        scale: _down ? .97 : (_lit ? 1.06 : 1),
+        duration: const Duration(milliseconds: 140),
+        child: Container(
+          foregroundDecoration: _lit ? BoxDecoration(border: Border.all(color: Hue.glow, width: 3), borderRadius: BorderRadius.circular(11)) : null,
+          child: widget.child,
+        ),
+      ),
+    ),
   );
 }
 
