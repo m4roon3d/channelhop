@@ -27,6 +27,10 @@ class Hop extends InheritedNotifier<Listenable> {
   }
 }
 
+/// A clock time on this phone, the way it shows times.
+String hm(BuildContext context, DateTime t) =>
+    MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(t.toLocal()), alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context));
+
 void openLink(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication).ignore();
 
 /// A station card, or a live picture from the channel when there is one.
@@ -152,11 +156,11 @@ class ChannelLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = Hop.of(context).app, sub = app.sub(c), n = app.number(c), hot = on ? Hue.glow : Hue.soft;
+    final app = Hop.of(context).app, sub = app.sub(c), n = app.number(c), hot = on ? Hue.glow : Hue.soft, show = app.onNow(c)?.$1;
     return Semantics(
       button: true,
       selected: on,
-      label: '${c.name}, $sub',
+      label: '${c.name}, ${show == null ? '' : 'now ${show.title}, '}$sub',
       excludeSemantics: true,
       onTap: onTap,
       child: Material(
@@ -181,7 +185,12 @@ class ChannelLine extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: type(16, w: 680, line: 1.2)),
-                      Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: type(14, color: Hue.soft, line: 1.35)),
+                      Text.rich(
+                        TextSpan(children: [if (show != null) TextSpan(text: '${show.title} · ', style: const TextStyle(color: Hue.ink)), TextSpan(text: sub)]),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: type(14, color: Hue.soft, line: 1.35),
+                      ),
                     ],
                   ),
                 ),

@@ -17,7 +17,7 @@ RAW = "https://raw.githubusercontent.com/iptv-org/"
 
 CDN = set("""akamaized.net akamaihd.net mncdn.com ercdn.net daioncdn.net cdnvideo.ru kwikmotion.com
 edgenextcdn.net cdn77.org fastly.net azureedge.net b-cdn.net msvdn.net 5centscdn.com streamlock.net
-mdstrm.com vidgyor.com rudo.video wmncdn.net gcdn.co llnwd.net vgcdn.net infomaniak.com""".split())
+mdstrm.com vidgyor.com rudo.video wmncdn.net gcdn.co llnwd.net vgcdn.net infomaniak.com qazcdn.com bstrm.net""".split())
 STOP = set("""tv www live the news media online web stream play radio television gov info blogspot facebook
 youtube google wixsite wordpress sites twitter instagram channel""".split())
 HAND = {  # text found in the host -> channel id prefix
@@ -32,6 +32,12 @@ HAND = {  # text found in the host -> channel id prefix
     "powertvkannada.com": "PowerTV", "rbmn-live.akamaized.net": "RedBullTV",
     "gtcnews.akamaized.net": "GTCNews", "gtcpunjabi.akamaized.net": "GTCPunjabi", "punjabishorts.akamaized.net": "PunjabiShorts",
     "vg-pitaaratvlive": "Pitaara.in",
+    # Film and show channels served by their own networks: Enterr10 (Dangal's owner), Wayanad Vision,
+    # Odisha Television (which runs Tarang and OTV), Punjab Plus and Diya TV
+    "live-bhojpuri.akamaized.net": "BhojpuriCinema", "online.wayanadvision.in": "WayanadVision",
+    "livetv.tarangplus.in": "OdishaTV", "punjabplustv.akamaized.net": "PunjabPlus", "stream.diyatvinc.com": "DiyaTV",
+    # Free national channels of the kind Megogo carries: Latvian public TV, Echo24 and BIZ in Uzbekistan
+    "ltvlive3167.bstrm.net": "LTV", "echo24new.pl": "Echo24", "fl.biztv.media": "BIZ",
 }
 LANG_FIX = {"NHKWorldJapan.jp": ("eng",)}  # the open list has these wrong
 # Feeds a broadcaster makes for one licensed partner, not for the public

@@ -8,6 +8,7 @@ Live TV from around the world, browsed by genre, country, language or the time o
 - `world.json`: land outlines (Natural Earth, public domain, no national borders), city positions and native language names, made by `tools/build_world.mjs`.
 - `channels.json` is the catalogue: a header record, then one channel per line.
 - `youtube.json`: official YouTube live streams that are in the catalogue.
+- `guide.json`: what's on now and next, made each night by `tools/build_guide.py` from the open TV guides listed by the iptv-org EPG project. A guide is matched by channel id only, so a channel shows no listing rather than a wrong one.
 - `tube.js`: plays those in YouTube's own player and finds the stream that is live now.
 - `check.html`: plays every YouTube stream in turn and reports which work. Run it on a phone or home computer, as YouTube refuses servers.
 - `mobile/`: the Android app. See its README.
@@ -15,6 +16,7 @@ Live TV from around the world, browsed by genre, country, language or the time o
 - `scan.js`: the channel scan. It checks every channel from the viewer's own device, since a station may open in one country and not another.
 - `tools/build_catalogue.py` makes the catalogue from the open iptv-org database. It keeps a stream only when the broadcaster serves it.
 - `tools/check_streams.py` follows each stream down to a piece of video and records whether a browser can play it.
+- Casting: in Chrome the player sends the station's own stream to a Chromecast or Google TV, where Google's own player plays it; Safari offers AirPlay. YouTube channels can't be sent from here, so the player points to the YouTube app instead.
 - `tools/single_file.py` packs everything into one `channelhop.html`.
 - `.github/workflows/refresh.yml` rebuilds, tests and publishes to GitHub Pages every night.
 

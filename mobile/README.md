@@ -7,6 +7,8 @@ What it does that the website can't:
 - plays stations whose streams refuse to open inside websites
 - keeps playing in a small window, or with the screen off, with lock-screen controls
 - YouTube channels play through `tube.html` on the site, in YouTube's own player, and pause when you leave
+- casts to a TV on the same Wi-Fi: a Chromecast or TV with Google Cast built in, through Google's own player there, or a smart TV that takes streams over DLNA (`lib/tv.dart`)
+- shows what's on now and next from the site's `guide.json`
 
 `lib/state.dart` holds what plays here and your presets, `lib/watch.dart` is the player, `lib/idents.dart` and `lib/globe.dart` are ports of the files of the same name, and `lib/ui` is the screens.
 

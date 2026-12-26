@@ -99,6 +99,9 @@ body:not([data-view=home]) #find{display:none}
 .slate.off{opacity:0;pointer-events:none}
 .slate.say .id b{display:none}.slate p{position:absolute;left:18px;bottom:62px;max-width:min(calc(100% - 92px),400px);background:var(--ground);color:var(--ink);border-radius:12px;padding:14px 18px;font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .slate p a{color:var(--glow);display:inline-block;padding:6px 0 0}
+.slate p button{color:var(--glow);font:inherit;padding:6px 0 0;background:none;border:0;cursor:pointer}
+.ontv #pp,.ontv #mu,.ontv #pip,.ontv #fs{display:none}
+body[data-view=live] .ontv .slate.say p{display:block}
 .slate::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:34%;background:currentColor;color:#fff}
 .slate.tune::after{animation:tune 1.1s ease-in-out infinite alternate}.slate:not(.tune)::after{display:none}
 @keyframes tune{to{left:66%}}
@@ -133,6 +136,9 @@ body[data-view=live] .glow{z-index:0}body[data-view=live] .now{position:relative
 .line .pic{border-radius:6px}
 .line .t b{display:block;font-weight:680;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .line .t span{display:block;color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line .t span i{font-style:normal;color:var(--ink)}
+#pg{margin-top:6px;font-size:15px;line-height:1.4;color:var(--soft)}#pg b{font-weight:650;color:var(--ink)}
+body:not([data-view=live]) #pg,.tube #pg{display:none}
 .line time{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
 .line.on{background:var(--panel)}.line.on .no,.line.on time{color:var(--glow)}
 .rows .line{grid-template-columns:104px minmax(0,1fr);padding:6px 0}.rows .no,.rows time{display:none}

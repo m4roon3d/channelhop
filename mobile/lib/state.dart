@@ -77,6 +77,15 @@ class AppState extends ChangeNotifier {
   final DateTime Function() now;
   Catalogue cat;
 
+  /// Now and next, for the channels that publish a schedule.
+  Guide? guide;
+  void setGuide(Guide g) {
+    guide = g;
+    notifyListeners();
+  }
+
+  (Show, Show?)? onNow(Channel c) => guide?.at(c.id, now());
+
   List<Channel> all = [];
   Map<String, Channel> _by = {};
   late List<String> saved, recent;

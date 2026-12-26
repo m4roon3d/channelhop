@@ -68,6 +68,22 @@ Future<void> main() async {
   );
   if (watch.cur != null) watch.remote!.show(watch);
   unawaited(_refresh(app, saved, watch));
+  unawaited(_listings(app, File('${files.path}/guide.json')));
+}
+
+/// What's on now and next. Fetched at most every three hours; the copy here is used meanwhile.
+Future<void> _listings(AppState app, File saved) async {
+  try {
+    if (saved.existsSync()) app.setGuide(Guide.parse(await saved.readAsString()));
+  } catch (_) {}
+  try {
+    if (saved.existsSync() && DateTime.now().difference(saved.lastModifiedSync()).inHours < 3) return;
+    final text = (await fetch(Uri.parse('${siteBase}guide.json'), max: 12000000, limit: const Duration(seconds: 40))).text;
+    app.setGuide(Guide.parse(text));
+    await saved.writeAsString(text);
+  } catch (e) {
+    debugPrint('No new listings: $e');
+  }
 }
 
 /// The newest list this phone has, or the one it was installed with.

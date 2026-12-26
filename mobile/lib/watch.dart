@@ -14,6 +14,7 @@ import 'idents.dart';
 import 'net.dart';
 import 'pictures.dart';
 import 'state.dart';
+import 'tv.dart';
 
 enum Phase { idle, tuning, on, lost }
 
@@ -30,9 +31,27 @@ VideoPlayerController openVideo(Feed f) => VideoPlayerController.networkUrl(
   videoPlayerOptions: VideoPlayerOptions(allowBackgroundPlayback: true),
 );
 
+/// Whether a stream's pieces are fragmented MP4 rather than MPEG-TS. Google's player on the TV needs telling.
+Future<bool> isFmp4(String url) async {
+  try {
+    final p = await Playlist.open(url, (u, {max = 600000, cut = false}) => fetch(u, max: max, cut: cut));
+    return p.map != null || p.pieces.any((x) => RegExp(r'\.(m4s|mp4|cmf[va])$').hasMatch(x.path));
+  } catch (_) {
+    return false;
+  }
+}
+
 /// What is on, and everything the remote control does to it.
 class Watch extends ChangeNotifier with WidgetsBindingObserver {
-  Watch(this.app, this.device, this.pictures, {this.open = openVideo, this.patience = const Duration(seconds: 15)}) {
+  Watch(
+    this.app,
+    this.device,
+    this.pictures, {
+    this.open = openVideo,
+    this.patience = const Duration(seconds: 15),
+    this.connect = TvLink.open,
+    this.fmp4 = isFmp4,
+  }) {
     device.onWindow = _window;
     WidgetsBinding.instance.addObserver(this);
   }
@@ -42,7 +61,14 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   final Pictures pictures;
   final Opener open;
   final Duration patience;
+  final Future<TvLink> Function(Tv) connect;
+  final Future<bool> Function(String url) fmp4;
   Remote? remote;
+
+  /// The TV the channel has been sent to, if it has.
+  TvLink? tv;
+  StreamSubscription<TvState>? _tvHeard;
+  bool get casting => tv != null;
 
   Channel? cur;
   Phase phase = Phase.idle;
@@ -65,6 +91,71 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   Timer? _wait, _sleep, _next;
 
   bool get playing => phase == Phase.on && !paused;
+
+  // ---- the TV across the room ----
+
+  /// Sends what's on, and every channel after it, to [t]. False if the TV can't be reached.
+  Future<bool> castTo(Tv t) async {
+    final TvLink link;
+    try {
+      link = await connect(t);
+    } catch (_) {
+      return false;
+    }
+    await _hangUp();
+    tv = link;
+    _tvHeard = link.states.listen(_tvSays);
+    if (full) setFull(false);
+    if (cur != null) {
+      _hops = 0;
+      unawaited(_tune(0));
+    } else {
+      _tell();
+    }
+    return true;
+  }
+
+  /// Takes the picture back from the TV and plays it here again.
+  Future<void> endCast() async {
+    await _hangUp();
+    final c = cur;
+    if (c != null) {
+      play(c);
+    } else {
+      _tell();
+    }
+  }
+
+  Future<void> _hangUp() async {
+    final link = tv;
+    tv = null;
+    final heard = _tvHeard;
+    _tvHeard = null;
+    await heard?.cancel();
+    if (link != null) unawaited(link.stop().catchError((_) {}));
+  }
+
+  void _tvSays(TvState s) {
+    if (!casting) return;
+    switch (s) {
+      case TvState.playing:
+        if (phase == Phase.tuning) _on();
+      case TvState.failed:
+        if (phase == Phase.tuning || phase == Phase.on) unawaited(_failed(at));
+      case TvState.gone:
+        // Switched off, or taken over from the TV's own remote
+        final name = tv?.tv.name ?? 'The TV';
+        unawaited(_hangUp());
+        _turn++;
+        _wait?.cancel();
+        phase = Phase.lost;
+        message = '$name stopped playing. Press play to watch here.';
+        link = '';
+        _tell();
+      case TvState.starting:
+        break;
+    }
+  }
 
   // ---- tuning ----
 
@@ -104,6 +195,20 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
       if (me == _turn) unawaited(_failed(i));
     }
 
+    if (casting) {
+      // YouTube's player can't be sent to the TV from here, so its feeds are passed over
+      if (feeds[i].tube) return _tune(i + 1);
+      final f = feeds[i], link = tv!;
+      _wait = Timer(patience * 2, fail);
+      final fm = await fmp4(f.url);
+      if (me != _turn) return;
+      try {
+        await link.play(f.url, title: c.name, sub: app.sub(c), fmp4: fm);
+      } catch (_) {
+        fail();
+      }
+      return;
+    }
     if (feeds[i].tube) {
       // The page in the player reports back through tubeOn and tubeLost, unless it never loads
       _wait = Timer(const Duration(seconds: 40), fail);
@@ -166,9 +271,10 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> _failed(int i) async {
+    if (i >= feeds.length) return;
     final me = _turn, f = feeds[i];
     // Ask the station itself whether the door is shut, or nobody is home
-    if (!f.tube) {
+    if (!f.tube && !casting) {
       try {
         await fetch(Uri.parse(f.url), max: 200, cut: true, limit: const Duration(seconds: 3));
       } on Refused catch (e) {
@@ -181,7 +287,11 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   void _lost(Channel c, int me) {
     phase = Phase.lost;
     final tube = c.feeds.where((f) => f.tube).firstOrNull, here = app.home.isEmpty ? 'your country' : app.countryName(app.home);
-    message = tube != null
+    message = casting && tube != null && c.feeds.every((f) => f.tube)
+        ? 'This channel plays only in YouTube’s own player, which can’t be sent to a TV from here. Open it in the YouTube app and cast it from there.'
+        : casting
+        ? '${tv!.tv.name} couldn’t play this channel.'
+        : tube != null
         ? 'This broadcaster keeps its live stream on YouTube, and it isn’t playing here right now.'
         : _refused || c.local && c.country != app.home
         ? 'This station doesn’t open to viewers in $here.'
@@ -214,6 +324,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void playPause() {
+    if (casting && phase != Phase.lost) return;
     final v = video;
     if (v != null) {
       v.value.isPlaying ? v.pause() : v.play();
@@ -232,6 +343,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void toggleMute() {
+    if (casting) return;
     muted = !muted;
     video?.setVolume(muted ? 0 : 1);
     notifyListeners();
@@ -243,6 +355,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
     _sleep?.cancel();
     sleep = 0;
     unawaited(_drop());
+    unawaited(_hangUp());
     cur = null;
     feeds = [];
     phase = Phase.idle;
@@ -296,7 +409,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   );
 
   void _tell() {
-    device.awake(phase == Phase.tuning || playing);
+    device.awake(!casting && (phase == Phase.tuning || playing));
     arm();
     remote?.show(this);
     notifyListeners();
@@ -304,6 +417,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    unawaited(_hangUp());
     WidgetsBinding.instance.removeObserver(this);
     _wait?.cancel();
     _sleep?.cancel();

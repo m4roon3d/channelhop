@@ -41,6 +41,9 @@ class Device {
   Future<void> armWindow(bool on, {int w = 16, int h = 9}) => _ask<void>('arm', {'on': on, 'w': w, 'h': h});
   Future<bool> openWindow() async => await _ask<bool>('shrink') ?? false;
 
+  /// Lets the app hear answers sent to everyone on the Wi-Fi, while it looks for TVs.
+  Future<void> hearAll(bool on) => _ask<void>('multicast', on);
+
   /// Reads the first picture out of a saved piece of video and writes it as a JPEG.
   Future<bool> firstPicture(String from, String to) async => await _ask<bool>('picture', {'from': from, 'to': to}) ?? false;
 }

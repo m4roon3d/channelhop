@@ -1,7 +1,7 @@
 name: Refresh channels and publish
 on:
   push: { branches: [main] }
-  schedule: [{ cron: "23 2 * * *" }]
+  schedule: [{ cron: "23 2 * * *" }, { cron: "23 14 * * *" }]
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
@@ -17,7 +17,11 @@ jobs:
         run: python tools/build_catalogue.py "" fresh.json && mv fresh.json channels.json || echo "kept old catalogue"
       - name: Test every stream
         run: python tools/check_streams.py channels.json || echo "kept old test results"
-      - run: mkdir site && cp index.html check.html tube.html youtube.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/
+      - name: Now and next, from open TV guides
+        run: |
+          curl -fsSL --retry 2 -o guide.json https://m4roon3d.github.io/channelhop/guide.json || true
+          python tools/build_guide.py channels.json guide.json || echo "kept the last guide"
+      - run: mkdir site && cp index.html check.html tube.html youtube.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/ && (cp guide.json site/ || true)
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: go

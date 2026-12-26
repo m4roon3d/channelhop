@@ -10,6 +10,7 @@ import '../look.dart';
 import '../state.dart';
 import '../watch.dart';
 import 'bits.dart';
+import 'cast.dart';
 import 'tube.dart';
 
 /// The picture, its on-screen controls, and the station card while it tunes.
@@ -105,7 +106,7 @@ class _StageState extends State<Stage> {
               IgnorePointer(
                 ignoring: w.phase != Phase.lost,
                 child: AnimatedOpacity(
-                  opacity: w.phase == Phase.on ? 0 : 1,
+                  opacity: w.phase == Phase.on && !w.casting ? 0 : 1,
                   duration: const Duration(milliseconds: 350),
                   child: _Slate(c, w),
                 ),
@@ -163,11 +164,13 @@ class _StageState extends State<Stage> {
             ),
             child: Row(
               children: [
-                Tap(w.paused || w.phase == Phase.lost ? Ic.play : Ic.pause, label: w.paused || w.phase == Phase.lost ? 'Play' : 'Pause', onTap: () => then(w.playPause)),
-                Tap(w.muted ? Ic.mute : Ic.sound, label: w.muted ? 'Unmute' : 'Mute', onTap: () => then(w.toggleMute)),
+                if (!w.casting || w.phase == Phase.lost)
+                  Tap(w.paused || w.phase == Phase.lost ? Ic.play : Ic.pause, label: w.paused || w.phase == Phase.lost ? 'Play' : 'Pause', onTap: () => then(w.playPause)),
+                if (!w.casting) Tap(w.muted ? Ic.mute : Ic.sound, label: w.muted ? 'Unmute' : 'Mute', onTap: () => then(w.toggleMute)),
                 const Spacer(),
-                Tap(Ic.window, label: 'Small window', onTap: w.phase == Phase.on ? () => w.device.openWindow() : null),
-                Tap(w.full ? Ic.shrink : Ic.full, label: w.full ? 'Leave full screen' : 'Full screen', onTap: () => then(() => w.setFull(!w.full))),
+                Tap(Ic.cast, label: w.casting ? 'Playing on ${w.tv!.tv.name}' : 'Cast to a TV', color: w.casting ? Hue.glow : Hue.ink, onTap: () => castSheet(context, w)),
+                if (!w.casting) Tap(Ic.window, label: 'Small window', onTap: w.phase == Phase.on ? () => w.device.openWindow() : null),
+                if (!w.casting) Tap(w.full ? Ic.shrink : Ic.full, label: w.full ? 'Leave full screen' : 'Full screen', onTap: () => then(() => w.setFull(!w.full))),
               ],
             ),
           ),
@@ -203,8 +206,26 @@ class _Slate extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        CustomPaint(painter: IdentPainter(Ident.of(c), lettering: !lost)),
+        CustomPaint(painter: IdentPainter(Ident.of(c), lettering: !lost && !w.casting)),
         if (w.phase == Phase.tuning) const Align(alignment: Alignment.bottomLeft, child: _Tuning()),
+        if (w.casting && !lost)
+          Center(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 64),
+              padding: const EdgeInsets.fromLTRB(18, 12, 20, 12),
+              decoration: BoxDecoration(color: Hue.ground.withValues(alpha: .86), borderRadius: BorderRadius.circular(12)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const IcView(Ic.cast, color: Hue.glow),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: Text('${w.phase == Phase.on ? 'Playing on' : 'Sending to'} ${w.tv!.tv.name}', maxLines: 2, overflow: TextOverflow.ellipsis, style: type(16, w: 650)),
+                  ),
+                ],
+              ),
+            ),
+          ),
         if (lost)
           Align(
             alignment: Alignment.bottomLeft,
@@ -460,6 +481,24 @@ class _Now extends StatelessWidget {
                     Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: type(28, w: 800, wide: 108, line: 1.05)),
                     const SizedBox(height: 6),
                     Text(about, style: type(15, color: const Color(0xFFC9D3F5), line: 1.4)),
+                    if (app.onNow(c) case (final Show now, final Show? next)) ...[
+                      const SizedBox(height: 6),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: 'Now ', style: type(15, w: 650, line: 1.4)),
+                            TextSpan(text: '${now.title}, until ${hm(context, now.end)}'),
+                            if (next != null) ...[
+                              TextSpan(text: '\nNext ', style: type(15, w: 650, line: 1.4)),
+                              TextSpan(text: next.title),
+                            ],
+                          ],
+                        ),
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: type(15, color: const Color(0xFFC9D3F5), line: 1.4),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -493,6 +532,7 @@ class _Now extends StatelessWidget {
                 },
               ),
               _Act(Ic.moon, w.sleep > 0 ? '${w.sleep} min' : 'Sleep', on: w.sleep > 0, onTap: () => _sleep(context, w)),
+              _Act(Ic.cast, w.casting ? 'On TV' : 'Cast', on: w.casting, onTap: () => castSheet(context, w)),
               if (w.feeds.length > 1 && !w.tube) _Act(Ic.quality, 'Quality', onTap: () => _quality(context, w)),
               if (c.hasSite) _Act(Ic.site, 'Website', onTap: () => openLink(c.site)),
             ],
@@ -580,7 +620,7 @@ class _MiniPlayerState extends State<MiniPlayer> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: type(17, w: 750, line: 1.15)),
-          Text(w.phase == Phase.lost ? 'Not playing' : hop.app.sub(c), maxLines: 1, overflow: TextOverflow.ellipsis, style: type(14, color: Hue.soft, line: 1.35)),
+          Text(w.phase == Phase.lost ? 'Not playing' : w.casting ? 'On ${w.tv!.tv.name}' : hop.app.sub(c), maxLines: 1, overflow: TextOverflow.ellipsis, style: type(14, color: Hue.soft, line: 1.35)),
         ],
       ),
     );
@@ -634,7 +674,7 @@ class _MiniPlayerState extends State<MiniPlayer> {
                           ),
                           const SizedBox(width: 12),
                           name,
-                          if (w.phase == Phase.on) Tap(w.paused ? Ic.play : Ic.pause, label: w.paused ? 'Play' : 'Pause', onTap: w.playPause),
+                          if (w.phase == Phase.on && !w.casting) Tap(w.paused ? Ic.play : Ic.pause, label: w.paused ? 'Play' : 'Pause', onTap: w.playPause),
                           stop,
                           const SizedBox(width: 4),
                         ],

@@ -11,6 +11,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.media.MediaMetadataRetriever
 import android.net.ConnectivityManager
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -40,6 +41,7 @@ class MainActivity : AudioServiceActivity() {
     private var asked = false
     private val work = Executors.newFixedThreadPool(2)
     private val main = Handler(Looper.getMainLooper())
+    private var wide: WifiManager.MulticastLock? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         launch = linked(intent)
@@ -91,6 +93,16 @@ class MainActivity : AudioServiceActivity() {
                         result.success(null)
                     }
                     "shrink" -> result.success(shrink())
+                    "multicast" -> {
+                        // Lets the app hear TVs answering everyone on the Wi-Fi while it looks for them
+                        try {
+                            if (call.arguments == true) {
+                                wide = wide ?: applicationContext.getSystemService(WifiManager::class.java)?.createMulticastLock("channelhop-tvs")?.apply { setReferenceCounted(false) }
+                                wide?.acquire()
+                            } else wide?.release()
+                        } catch (e: Exception) {}
+                        result.success(null)
+                    }
                     "picture" -> {
                         val from = call.argument<String>("from")!!
                         val to = call.argument<String>("to")!!
@@ -150,6 +162,7 @@ class MainActivity : AudioServiceActivity() {
     }
 
     override fun onDestroy() {
+        try { wide?.release() } catch (e: Exception) {}
         work.shutdown()
         super.onDestroy()
     }

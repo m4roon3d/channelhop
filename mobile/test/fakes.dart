@@ -4,6 +4,7 @@ import 'package:channelhop/data.dart';
 import 'package:channelhop/device.dart';
 import 'package:channelhop/pictures.dart';
 import 'package:channelhop/state.dart';
+import 'package:channelhop/tv.dart';
 import 'package:channelhop/watch.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -45,7 +46,7 @@ Future<AppState> makeApp({Map<String, Object> kept = const {}, String home = 'IN
   return app;
 }
 
-Watch makeWatch(AppState app, {bool Function(Feed f)? works, List<String>? opened}) {
+Watch makeWatch(AppState app, {bool Function(Feed f)? works, List<String>? opened, Future<TvLink> Function(Tv)? connect}) {
   final device = Device();
   return Watch(
     app,
@@ -55,5 +56,7 @@ Watch makeWatch(AppState app, {bool Function(Feed f)? works, List<String>? opene
       opened?.add(f.url);
       return FakeVideo(works?.call(f) ?? true);
     },
+    connect: connect ?? (t) => throw const SocketException('No TV'),
+    fmp4: (_) async => false,
   );
 }

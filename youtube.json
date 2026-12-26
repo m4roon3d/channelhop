@@ -68,5 +68,10 @@
 {"id": "MrBeanLiveAction.uk", "n": "Mr Bean", "yt": "UCkAGrHCLFmlK3H2kd6isipg", "who": "mrbean", "first": "list", "l": ["eng"], "w": "https://www.mrbean.com/"},
 {"id": "Bebefinn.kr", "n": "Bebefinn and Baby Shark", "yt": "UC-cY4X2sLECUhishGNiyofQ", "who": "bebefinn", "first": "list", "l": ["eng"], "w": "https://www.pinkfong.com/", "c": "KR", "g": "kids", "z": "Asia/Seoul"},
 {"id": "SBSRunningMan.kr", "n": "SBS Running Man", "yt": "UCaKod3X1Tn4c7Ci0iUKcvzQ", "who": "", "first": "one", "l": ["kor"], "w": "https://programs.sbs.co.kr/enter/runningman", "c": "KR", "g": "entertainment", "z": "Asia/Seoul"},
-{"id": "KBSKkalkkalTV.kr", "n": "KBS Kkalkkal TV", "yt": "UC271vX3c3kYZsgpz7-zPBoA", "who": "kbsentertain", "first": "one", "l": ["kor"], "w": "https://www.kbs.co.kr/", "c": "KR", "g": "entertainment", "z": "Asia/Seoul"}
+{"id": "KBSKkalkkalTV.kr", "n": "KBS Kkalkkal TV", "yt": "UC271vX3c3kYZsgpz7-zPBoA", "who": "kbsentertain", "first": "one", "l": ["kor"], "w": "https://www.kbs.co.kr/", "c": "KR", "g": "entertainment", "z": "Asia/Seoul"},
+{"id": "SuspilneNovyny.ua", "n": "Suspilne Novyny", "yt": "UCPY6gj8G7dqwPxg9KwHrj5Q", "who": "", "first": "list", "l": ["ukr"], "w": "https://suspilne.media/", "c": "UA", "g": "news", "z": "Europe/Kyiv"},
+{"id": "EspresoTV.ua", "n": "Espreso TV", "yt": "UCMEiyV8N2J93GdPNltPYM6w", "who": "espreso", "first": "list", "l": ["ukr"], "w": "https://espreso.tv/"},
+{"id": "Channel5.ua", "n": "5 Kanal", "yt": "UCkyrSWEcjZKpIwMxiPfOcgg", "who": "", "first": "list", "l": ["ukr"], "w": "https://www.5.ua/"},
+{"id": "UNIAN.ua", "n": "UNIAN", "yt": "UCKCVeAihEfJr-pGH7B73Wyg", "who": "", "first": "list", "l": ["ukr"], "w": "https://www.unian.ua/", "c": "UA", "g": "news", "z": "Europe/Kyiv"},
+{"id": "TVPWorld.pl", "n": "TVP World", "yt": "UCBjUPsHj7bXt24SUWNoZ0zA", "who": "tvpworld", "first": "list", "l": ["eng"], "w": "https://tvpworld.com/", "c": "PL", "g": "news", "z": "Europe/Warsaw"}
 ]

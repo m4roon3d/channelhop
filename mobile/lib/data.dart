@@ -166,3 +166,43 @@ List<(String, String)> readPlaylist(String text) {
   }
   return out;
 }
+
+/// One programme: when it starts and ends, and its title.
+class Show {
+  const Show(this.start, this.end, this.title);
+  final DateTime start, end;
+  final String title;
+}
+
+/// What's on now and next, for the channels whose schedules are published openly.
+class Guide {
+  Guide(this.shows);
+
+  factory Guide.parse(String text) {
+    final j = jsonDecode(text) as Map<String, dynamic>, at = (j['at'] as num).toInt();
+    DateTime t(num m) => DateTime.fromMillisecondsSinceEpoch((at + m.toInt()) * 60000, isUtc: true);
+    return Guide({
+      for (final e in (j['ch'] as Map<String, dynamic>).entries)
+        e.key: [
+          for (final p in e.value as List)
+            if (p case [final num s, final num d, final String title]) Show(t(s), t(s + d), title),
+        ],
+    });
+  }
+
+  final Map<String, List<Show>> shows;
+
+  /// The programme on at [t], and the one straight after it.
+  (Show, Show?)? at(String id, DateTime t) {
+    final l = shows[id];
+    if (l == null) return null;
+    for (var i = 0; i < l.length; i++) {
+      final p = l[i];
+      if (!p.start.isAfter(t) && p.end.isAfter(t)) {
+        final n = i + 1 < l.length && l[i + 1].start.difference(p.end).inMinutes < 6 ? l[i + 1] : null;
+        return (p, n);
+      }
+    }
+    return null;
+  }
+}

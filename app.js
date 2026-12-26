@@ -35,7 +35,12 @@ const starters=()=>START.map(i=>by.get(i)).filter(c=>c&&alive(c)),dials=()=>my.s
 const pics=new Map(Object.entries(load('channelhop:pics',load('duskline:pics',{}))));
 const pic=(c,x='')=>{const p=pics.get(c.id);return`<span class="pic" data-p="${esc(c.id)}" ${x}>${ident(c,esc)}${p?`<img src="${esc(p[0])}" alt=""><em>${esc(c.n)}</em>`:''}</span>`};
 const card=c=>`<button class="card" data-id="${esc(c.id)}" aria-label="${esc(c.n)}, ${esc(sub(c))}">${pic(c)}<small>${esc(sub(c))}</small></button>`;
-const line=c=>`<button class="line${c==cur?' on':''}" data-id="${esc(c.id)}"><span class="no">${num(c)}</span>${pic(c)}<span class="t"><b>${esc(c.n)}</b><span>${esc(sub(c))}</span></span><time>${esc(c.own?'':clock[c.z]||'')}</time></button>`;
+// ---- now and next, where a schedule is published ----
+let G={},gAt=0;
+const onNow=c=>{const g=G[c.id];if(!g)return null;const t=Date.now()/6e4-gAt,i=g.findIndex(p=>p[0]<=t&&t<p[0]+p[1]);if(i<0)return null;const n=g[i+1];return[g[i],n&&n[0]-(g[i][0]+g[i][1])<6?n:null]};
+const hm=m=>new Date((gAt+m)*6e4).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function listing(c){const p=$('pg'),x=c&&onNow(c);p.hidden=!x;if(!x)return;p.innerHTML=`<b>Now</b> ${esc(x[0][2])}, until ${hm(x[0][0]+x[0][1])}`+(x[1]?`<br><b>Next</b> ${esc(x[1][2])}`:'')}
+const line=c=>{const x=onNow(c);return`<button class="line${c==cur?' on':''}" data-id="${esc(c.id)}"><span class="no">${num(c)}</span>${pic(c)}<span class="t"><b>${esc(c.n)}</b><span>${x?`<i>${esc(x[0][2])}</i> · `:''}${esc(sub(c))}</span></span><time>${esc(c.own?'':clock[c.z]||'')}</time></button>`};
 const num=c=>{const i=my.saved.indexOf(c.id);return i>=0?i+1:c.no||''};
 const rail=(t,cs,{kind='',href='',row=card,key=''}={})=>cs.length?`<section class="rail"><div><h2>${esc(t)}</h2>${href?`<a href="#${href}">See all</a>`:''}</div><div class="slide ${kind}" data-list="${key}">${cs.map(row).join('')}</div></section>`:'';
 
@@ -131,6 +136,33 @@ const lib=()=>window.Hls?Promise.resolve():lib.p??=new Promise((ok,no)=>{const s
 const V=$('v');
 function slate(msg,to){const s=$('slate'),w=to||cur.w;s.className='slate'+(msg?' say':' tune');s.innerHTML=ident(cur,esc)+(msg?`<p>${esc(msg)}${/^https?:/.test(w||'')?`<br><a href="${esc(w)}" target="_blank" rel="noopener">Watch on ${esc(new URL(w).hostname.replace(/^www\./,''))}</a>`:''}</p>`:'')}
 let yt=null;
+// ---- casting: Chrome sends the stream to a Chromecast or Google TV, played there by Google's own player. Safari offers AirPlay ----
+let tv=null;const tvName=()=>tv?.getCastDevice?.().friendlyName||'the TV';
+const castable=on=>{for(const i of['cast','tv'])$(i).hidden=!on};
+function castSetup(){
+ if(location.protocol=='file:'||!window.chrome)return;
+ window.__onGCastApiAvailable=ok=>{if(!ok)return;const C=cast.framework,x=C.CastContext.getInstance();
+  x.setOptions({receiverApplicationId:chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,autoJoinPolicy:chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED});
+  const was=()=>{const st=x.getCastState(),s=x.getCurrentSession();castable(st!='NO_DEVICES_AVAILABLE');$('player').classList.toggle('ontv',st=='CONNECTED');
+   if(st=='CONNECTED'&&s&&tv!=s){tv=s;if(cur)tune(0)}else if(st!='CONNECTED'&&tv){tv=null;if(cur)tune(0)}};
+  x.addEventListener(C.CastContextEventType.CAST_STATE_CHANGED,was);
+  // A stream the TV gives up on is passed over for the channel's next one
+  const rp=new C.RemotePlayer(),rc=new C.RemotePlayerController(rp);rc.addEventListener(C.RemotePlayerEventType.PLAYER_STATE_CHANGED,()=>{if(tv&&rp.playerState=='IDLE'&&tv.getMediaSession?.()?.idleReason=='ERROR'&&toTV.me==turn)tune(tune.i+1)});
+  was()};
+ const s=document.createElement('script');s.src='https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1';document.head.append(s)}
+if(window.WebKitPlaybackTargetAvailabilityEvent)V.addEventListener('webkitplaybacktargetavailabilitychanged',e=>castable(e.availability=='available'));
+// The TV's player has to be told when pieces are fragmented MP4 rather than MPEG-TS
+async function fmp4(u){try{let{text,url}=await Scan.get(u);if(text.includes('#EXT-X-STREAM-INF')){const l=text.split(/\r?\n/).map(x=>x.trim()).find(x=>x&&x[0]!='#');({text,url}=await Scan.get(new URL(l,url).href))}return/#EXT-X-MAP|\.(m4s|mp4|cmf[va])(\?|$)/m.test(text)}catch{return false}}
+function onTV(msg){const s=$('slate');s.className='slate say';s.innerHTML=ident(cur,esc)+`<p>${esc(msg)}<br><button id="here">Watch here instead</button></p>`;$('here').onclick=()=>cast.framework.CastContext.getInstance().endCurrentSession(true)}
+async function toTV(c,s,me){toTV.me=me;onTV(`Sending to ${tvName()}`);const m=chrome.cast.media,fm=await fmp4(s[0]);if(me!=turn||!tv)return;
+ const info=new m.MediaInfo(s[0],'application/x-mpegURL');info.contentUrl=s[0];info.streamType=m.StreamType.LIVE;info.metadata=new m.GenericMediaMetadata();info.metadata.title=c.n;info.metadata.subtitle=land(c);
+ if(fm){info.hlsSegmentFormat='fmp4';info.hlsVideoSegmentFormat='fmp4'}const r=new m.LoadRequest(info);r.autoplay=true;
+ wait=setTimeout(()=>me==turn&&tune(tune.i+1),30000);
+ const no=()=>{if(me==turn){clearTimeout(wait);tune(tune.i+1)}};tv.loadMedia(r).then(e=>{if(e)return no();if(me!=turn)return;clearTimeout(wait);hops=0;onTV(`Playing on ${tvName()}`)},no)}
+function castMenu(){
+ if(window.cast?.framework){const x=cast.framework.CastContext.getInstance();if(!tv)return x.requestSession().catch(()=>{});return sheet(`Playing on ${tvName()}`,[['Watch here instead','',false,1],['Choose another TV','',false,2]],k=>k==1?x.endCurrentSession(true):x.requestSession().catch(()=>{}))}
+ // AirPlay takes the station's own stream, so the picture leaves the in-page player first
+ if(V.webkitShowPlaybackTargetPicker){const s=cur?.s[tune.i];if(s&&!isYT(s)&&hls){hls.destroy();hls=null;V.src=s[0];V.play().catch(()=>{})}V.webkitShowPlaybackTargetPicker()}}
 const ytId=s=>s[0].slice(3).split('|'),ytLive=s=>`https://www.youtube.com/channel/${ytId(s)[0]}/live`;
 function halt(){clearTimeout(wait);yt?.stop();yt=null;$('player').classList.remove('tube');hls?.destroy();hls=null;V.onplaying=V.onerror=null;V.removeAttribute('src');V.load()}
 // Leaves the picture playing at the bottom of the page it was opened from
@@ -139,7 +171,7 @@ let hop=0,hops=0,why='';
 function play(c,go=true,dir=0){hop=dir;why='';
  if(!c)return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
  my.recent=[c.id,...my.recent.filter(i=>i!=c.id)].slice(0,14);keep();
- $('pn').textContent=c.n;$('pm').textContent=c.own?'From your playlist':`${land(c)}, ${clock[c.z]} there now. ${langs(c).slice(0,3).join(', ')}.${local(c)&&c.c!=homeland&&!scan?.ok[c.id]?' Usually plays only inside the country.':''}`;
+ $('pn').textContent=c.n;listing(c);$('pm').textContent=c.own?'From your playlist':`${land(c)}, ${clock[c.z]} there now. ${langs(c).slice(0,3).join(', ')}.${local(c)&&c.c!=homeland&&!scan?.ok[c.id]?' Usually plays only inside the country.':''}`;
  $('osd').textContent=`${num(c)}  ${c.n}`;$('osd').classList.add('on');clearTimeout(play.o);play.o=setTimeout(()=>$('osd').classList.remove('on'),2600);
  const w=/^https?:/.test(c.w||'');$('site').hidden=!w;if(w)$('site').href=c.w;$('ver').hidden=c.s.length<2;
  const fit=s=>(scan?.ok[c.id]==s[0])*4+(s[3]===1)*2+(isYT(s)?1:0);c.s=[...c.s].sort((a,b)=>fit(b)-fit(a));glow(palOf(c));mark();lit();
@@ -149,6 +181,7 @@ function play(c,go=true,dir=0){hop=dir;why='';
 const lit=()=>document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l.dataset.id==cur?.id));
 function lost(c,me,tube){
  if(blocked)return slate('Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.');
+ if(tv){const only=tube&&c.s.every(isYT);onTV(only?'This channel plays only in YouTube’s own player, which can’t be sent to a TV from here. Open it in the YouTube app and cast it from there.':`${tvName()} couldn’t play this channel.`);if(only){const p=$('slate').querySelector('p');p.insertAdjacentHTML('beforeend',` <a href="${esc(ytLive(tube))}" target="_blank" rel="noopener">Open in YouTube</a>`)}if(hop&&hops<6){hops++;setTimeout(()=>me==turn&&zap(hop,true),2600)}return}
  const here=head.countries[homeland]?.[0]||'your country',msg=tube?'This broadcaster keeps its live stream on YouTube.':why=='refused'||local(c)&&c.c!=homeland?`This station doesn’t open to viewers in ${here}.`:'This station isn’t answering right now.';
  const auto=hop&&hops<6;slate(msg+(auto?' Hopping to the next one.':''),tube&&ytLive(tube));
  // Leave it out of the lists for a day, unless it's really our own connection that is down
@@ -157,6 +190,7 @@ function lost(c,me,tube){
 async function tune(i){
  halt();const me=++turn,c=cur,s=c.s[i];tune.i=i;
  const tube=c.s.find(isYT);if(!s){lost(c,me,tube);return}
+ if(tv){if(isYT(s))return tune(i+1);return toTV(c,s,me)}
  slate();const fail=()=>{if(me==turn){clearTimeout(wait);tune(i+1)}},ok=()=>{if(me==turn){clearTimeout(wait);$('slate').classList.add('off');hops=0;if(miss[c.id]){delete miss[c.id];store('channelhop:miss',miss)}}};
  if(isYT(s)){
   if(location.protocol=='file:'){slate('This one plays in YouTube’s player, which only works in the hosted app.',ytLive(s));return}
@@ -169,7 +203,7 @@ async function tune(i){
  hls=new Hls({manifestLoadingMaxRetry:0,levelLoadingMaxRetry:1,startLevel:-1,abrEwmaDefaultEstimate:1.2e6});let fixed=0;
  hls.on(Hls.Events.ERROR,(_,d)=>{if([401,403,451].includes(d.response?.code))why='refused';if(!d.fatal||me!=turn)return;if(d.type=='mediaError'&&!fixed++)hls.recoverMediaError();else fail()});hls.on(Hls.Events.MANIFEST_PARSED,go);hls.loadSource(s[0]);hls.attachMedia(V)}
 function zap(d,auto){if(!auto)hops=0;const on=c=>c==cur||alive(c);let a=(list.length>1&&list.includes(cur)?list:listOf(shelfList)).filter(on);if(!a.includes(cur)||a.length<2)a=all.filter(on);play(a[(a.indexOf(cur)+d+a.length)%a.length],true,d);document.querySelector('#live .line.on')?.scrollIntoView({block:'nearest'})}
-function off(){turn++;halt();cur=null;$('player').hidden=true;B.classList.remove('playing');lit();if(view=='live')guide()}
+function off(){turn++;halt();if(tv)cast.framework.CastContext.getInstance().endCurrentSession(true);cur=null;$('player').hidden=true;B.classList.remove('playing');lit();if(view=='live')guide()}
 const mark=()=>{const on=my.saved.includes(cur.id);$('save').setAttribute('aria-pressed',on);$('save').lastChild.textContent=on?'Preset '+(my.saved.indexOf(cur.id)+1):'Save'};
 const icons=()=>{$('pp').innerHTML=ic(V.paused?'play':'pause');$('pp').setAttribute('aria-label',V.paused?'Play':'Pause');$('mu').innerHTML=ic(V.muted?'mute':'vol');$('mu').setAttribute('aria-label',V.muted?'Unmute':'Mute')};
 V.onplay=V.onpause=V.onvolumechange=icons;
@@ -206,6 +240,7 @@ $('pics').onchange=e=>{my.pics=e.target.checked;keep()};
 $('big').onclick=$('grow').onclick=()=>location.hash='live';$('mini').onclick=shrink;$('shut').onclick=off;for(const i of['zu','au'])$(i).onclick=()=>zap(-1);for(const i of['zd','ad'])$(i).onclick=()=>zap(1);
 $('pp').onclick=()=>V.paused?V.play().catch(()=>{}):V.pause();$('mu').onclick=()=>V.muted=!V.muted;
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?$('stage').requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{}):V.webkitEnterFullscreen?.();
+for(const i of['cast','tv'])$(i).onclick=castMenu;castSetup();
 $('pip').hidden=!document.pictureInPictureEnabled;$('pip').onclick=()=>(document.pictureInPictureElement?document.exitPictureInPicture():V.requestPictureInPicture()).catch(()=>{});
 $('save').onclick=()=>{const i=my.saved.indexOf(cur.id);i<0?my.saved.push(cur.id):my.saved.splice(i,1);keep();mark();guide();lit()};
 $('dice').onclick=()=>{const a=all.filter(c=>alive(c)&&!local(c)&&c!=cur);play(a[Math.random()*a.length|0])};
@@ -253,6 +288,8 @@ const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(awa
  try{const n=count(c=>[c.z]);globe=new Globe($('earth'),{land:world.land,lights:[...Object.entries(world.zones).map(([z,p])=>[...p,n[z]||1]),...TOUR.map(t=>[t[2],t[3],6])]});if(!globe.g)globe=null}catch(e){console.warn(e);globe=null}
  if(globe){globe.sun=Globe.sun().v;globe.onframe=wire;const t=tour[0];globe.lat=aim(t)[0]+10;globe.lon=aim(t)[1]-50}
  route();if(view=='home'&&globe&&!still)hero(0,2200);if(document.fonts)document.fonts.ready.then(wire);
- setInterval(()=>{tick();if(globe)globe.sun=Globe.sun().v;if(view=='home'&&globe){$('when').textContent=skyline(tour[stop]);globe.draw()}},6e4)
+ // Listings come separately, as the channels can play without them
+ get('guide').then(g=>{if(!g?.ch)return;G=g.ch;gAt=g.at;if(view=='live')guide();if(cur)listing(cur)}).catch(()=>{});
+ setInterval(()=>{tick();listing(cur);if(globe)globe.sun=Globe.sun().v;if(view=='home'&&globe){$('when').textContent=skyline(tour[stop]);globe.draw()}},6e4)
 })();
 }
