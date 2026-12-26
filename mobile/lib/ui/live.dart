@@ -531,7 +531,7 @@ class _Now extends StatelessWidget {
                   if (n != null) w.play(n, hop: 1);
                 },
               ),
-              _Act(Ic.moon, w.sleep > 0 ? '${w.sleep} min' : 'Sleep', on: w.sleep > 0, onTap: () => _sleep(context, w)),
+              _Act(Ic.moon, w.sleep > 0 ? w.sleepLeft : 'Sleep', on: w.sleep > 0, onTap: () => _sleep(context, w)),
               _Act(Ic.cast, w.casting ? 'On TV' : 'Cast', on: w.casting, onTap: () => castSheet(context, w)),
               if (w.feeds.length > 1 && !w.tube) _Act(Ic.quality, 'Quality', onTap: () => _quality(context, w)),
               if (c.hasSite) _Act(Ic.site, 'Website', onTap: () => openLink(c.site)),
@@ -543,7 +543,13 @@ class _Now extends StatelessWidget {
   }
 
   Future<void> _sleep(BuildContext context, Watch w) async {
-    final m = await choose(context, 'Sleep timer', [for (final m in const [0, 15, 30, 60, 90]) (m == 0 ? 'Off' : 'Stop in $m minutes', '', w.sleep == m, m)]);
+    final app = Hop.of(context).app, c = w.cur, now = app.now();
+    // The end of the programme on now, where the channel publishes a schedule
+    final show = c == null ? null : app.onNow(c)?.$1, left = show == null ? 0 : (show.end.difference(now).inSeconds / 60).ceil();
+    final m = await choose(context, 'Sleep timer', [
+      for (final m in const [0, 15, 30, 60, 90, 120]) (m == 0 ? 'Off' : 'Stop in ${m < 120 ? '$m minutes' : '2 hours'}', '', w.sleep == m, m),
+      if (show != null && left > 1 && left <= 360) ('When ${show.title} ends', hm(context, show.end), false, left),
+    ]);
     if (m != null) w.setSleep(m);
   }
 

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../device.dart';
 import '../look.dart';
 import 'bits.dart';
+import 'only.dart';
 
 /// Presets, what you watched lately, and the app's settings.
 class MineView extends StatefulWidget {
@@ -115,7 +116,8 @@ class _MineViewState extends State<MineView> {
               },
             ),
           ),
-        SliverToBoxAdapter(child: Rail('Watched lately', app.lately, list: 'list')),
+        SliverToBoxAdapter(child: Rail('Watched lately', app.lately, list: 'lately')),
+        block('Only show', [const OnlyShow()]),
         block('Channel scan', [
           Text('Checks every channel from this phone and hides the ones that don’t play here. Wi-Fi is best.', style: soft),
           const SizedBox(height: 8),
@@ -125,6 +127,12 @@ class _MineViewState extends State<MineView> {
           ),
           const SizedBox(height: 14),
           Pill('Scan channels', hot: true, onTap: widget.onScan),
+          if (app.missing > 0) ...[
+            const SizedBox(height: 22),
+            Text('${manyChannels(app.missing)} didn’t play when you tried them, so they’re left out for a day, or a week after three tries on different days.', style: soft),
+            const SizedBox(height: 12),
+            Pill('Try them again', onTap: app.forgive),
+          ],
         ]),
         block('When I leave the app', [
           for (final (l, name, note) in const [

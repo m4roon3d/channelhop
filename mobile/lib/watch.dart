@@ -86,6 +86,15 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
 
   bool muted = false, paused = false, small = false, full = false;
   int sleep = 0;
+  DateTime? _sleepAt;
+
+  /// Time left on the sleep timer, like "24 min" or "1 h 10".
+  String get sleepLeft {
+    final at = _sleepAt;
+    if (at == null) return '';
+    final m = (at.difference(DateTime.now()).inSeconds / 60).ceil().clamp(1, 999);
+    return m < 60 ? '$m min' : '${m ~/ 60} h${m % 60 == 0 ? '' : ' ${m % 60}'}';
+  }
   int _turn = 0, _hop = 0, _hops = 0;
   bool _refused = false;
   Timer? _wait, _sleep, _next;
@@ -367,6 +376,7 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   void setSleep(int minutes) {
     _sleep?.cancel();
     sleep = minutes;
+    _sleepAt = minutes > 0 ? DateTime.now().add(Duration(minutes: minutes)) : null;
     if (minutes > 0) _sleep = Timer(Duration(minutes: minutes), stop);
     notifyListeners();
   }

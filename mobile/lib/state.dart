@@ -62,9 +62,12 @@ class AppState extends ChangeNotifier {
     pictures = prefs.getBool('pictures') ?? true;
     leaving = Leaving.values[(prefs.getInt('leaving') ?? 0).clamp(0, 2)];
     later = DateTime.fromMillisecondsSinceEpoch(prefs.getInt('later') ?? 0);
+    onlyLangs = {...?prefs.getStringList('onlyLangs')};
+    onlyLands = {...?prefs.getStringList('onlyLands')};
     try {
       _own = [for (final j in jsonDecode(prefs.getString('own') ?? '[]') as List) Channel(j as Map<String, dynamic>)];
       _miss = (jsonDecode(prefs.getString('miss') ?? '{}') as Map<String, dynamic>).cast();
+      _strikes = (jsonDecode(prefs.getString('strikes') ?? '{}') as Map<String, dynamic>).cast();
       final s = prefs.getString('scan');
       if (s != null) scan = ScanResult.fromJson(jsonDecode(s) as Map<String, dynamic>);
       if (scan?.fresh == false) scan = null;
@@ -91,6 +94,12 @@ class AppState extends ChangeNotifier {
   late List<String> saved, recent;
   List<Channel> _own = [];
   Map<String, int> _miss = {};
+
+  /// How many separate times a channel has failed here in a row.
+  Map<String, int> _strikes = {};
+
+  /// Only channels in these languages and countries are listed. Empty means any.
+  Set<String> onlyLangs = {}, onlyLands = {};
   ScanResult? scan;
   late bool pictures;
   late Leaving leaving;
@@ -152,16 +161,29 @@ class AppState extends ChangeNotifier {
     return c.country == home && (f.mark == 3 || f.mark == null);
   }
 
-  bool alive(Channel c) {
+  /// A channel that failed here on three separate tries stays out of the lists for a week, otherwise for a day.
+  static const _day = Duration.millisecondsPerDay, strikesOut = 3;
+  int _away(String id) => (_strikes[id] ?? 0) >= strikesOut ? 7 * _day : _day;
+
+  /// Listed: plays here, and passes the language and country choice. Presets always are.
+  bool alive(Channel c) => plays(c) && wanted(c);
+
+  bool get narrowed => onlyLangs.isNotEmpty || onlyLands.isNotEmpty;
+  bool wanted(Channel c) {
+    if (c.own || !narrowed || saved.contains(c.id)) return true;
+    return (onlyLangs.isEmpty || c.langs.any(onlyLangs.contains)) && (onlyLands.isEmpty || onlyLands.contains(c.country));
+  }
+
+  bool plays(Channel c) {
     if (c.own) return true;
-    if (now().millisecondsSinceEpoch - (_miss[c.id] ?? 0) < Duration.millisecondsPerDay) return false;
+    if (now().millisecondsSinceEpoch - (_miss[c.id] ?? 0) < _away(c.id)) return false;
     if (scan?.ok.containsKey(c.id) ?? false) return true;
     if (scan?.no.contains(c.id) ?? false) return c.feeds.any((f) => f.tube);
     return c.feeds.any((f) => _good(c, f));
   }
 
   /// On air, but only for viewers in its own country.
-  bool locked(Channel c) => !alive(c) && c.country != home && c.feeds.any((f) => f.inCountry || f.mark == 3);
+  bool locked(Channel c) => !plays(c) && c.country != home && c.feeds.any((f) => f.inCountry || f.mark == 3);
 
   /// Best feed first: the one the scan found, then those that passed last night.
   List<Feed> ranked(Channel c) {
@@ -170,31 +192,77 @@ class AppState extends ChangeNotifier {
     return [for (final x in l) x.$2];
   }
 
-  /// Leaves a channel out of the lists for a day.
+  /// Leaves a channel out of the lists for a day, or a week once it has failed here on three separate tries.
   void missed(Channel c) {
     if (c.own) return;
-    final t = now().millisecondsSinceEpoch;
+    final t = now().millisecondsSinceEpoch, last = _miss[c.id];
+    // Failures within a few hours of each other count as one
+    if (last == null || t - last > _day ~/ 4) _strikes[c.id] = (_strikes[c.id] ?? 0) + 1;
     _miss[c.id] = t;
-    _miss.removeWhere((_, at) => t - at > Duration.millisecondsPerDay);
+    // Kept for a fortnight, so failures on separate days add up
+    _miss.removeWhere((_, at) => t - at > 14 * _day);
+    _strikes.removeWhere((id, _) => !_miss.containsKey(id));
     _keep('miss', _miss);
+    _keep('strikes', _strikes);
     notifyListeners();
   }
 
   void answered(Channel c) {
-    if (_miss.remove(c.id) == null) return;
+    final a = _miss.remove(c.id), b = _strikes.remove(c.id);
+    if (a == null && b == null) return;
     _keep('miss', _miss);
+    _keep('strikes', _strikes);
+    notifyListeners();
+  }
+
+  /// Channels left out for now because they didn't play here.
+  int get missing => all.where((c) => !c.own && now().millisecondsSinceEpoch - (_miss[c.id] ?? 0) < _away(c.id)).length;
+
+  /// Gives every channel that failed here another chance.
+  void forgive() {
+    _miss.clear();
+    _strikes.clear();
+    _keep('miss', _miss);
+    _keep('strikes', _strikes);
     notifyListeners();
   }
 
   void finishScan(ScanResult r) {
     scan = r;
     _miss.clear();
+    _strikes.clear();
     _keep('scan', r.toJson());
     _keep('miss', _miss);
+    _keep('strikes', _strikes);
     notifyListeners();
   }
 
-  int get playing => all.where((c) => !c.own && alive(c)).length;
+  int get playing => all.where((c) => !c.own && plays(c)).length;
+
+  /// Sets the languages or countries to list. An empty set means any.
+  void setOnly({Set<String>? langs, Set<String>? lands}) {
+    if (langs != null) {
+      onlyLangs = {...langs};
+      prefs.setStringList('onlyLangs', [...onlyLangs]);
+    }
+    if (lands != null) {
+      onlyLands = {...lands};
+      prefs.setStringList('onlyLands', [...onlyLands]);
+    }
+    notifyListeners();
+  }
+
+  /// How many channels play here in each language, or each country, before the choice narrows them.
+  Map<String, int> playable(Iterable<String> Function(Channel c) of) {
+    final m = <String, int>{};
+    for (final c in all) {
+      if (c.own || !plays(c)) continue;
+      for (final k in of(c)) {
+        m[k] = (m[k] ?? 0) + 1;
+      }
+    }
+    return m;
+  }
 
   // ---- names and clocks ----
 
@@ -267,6 +335,7 @@ class AppState extends ChangeNotifier {
   /// The lists down the side of the guide.
   List<(String, String)> get guideLists => [
     if (saved.isNotEmpty) ('dial', 'My dial'),
+    if (recent.length > 1) ('lately', 'Watched lately'),
     ('start', 'Start here'),
     if (home.isNotEmpty) ('home', countryName(home)),
     if (lineup.key == 'list' && lineup.channels.isNotEmpty) ('list', 'Your last list'),
@@ -275,6 +344,7 @@ class AppState extends ChangeNotifier {
 
   List<Channel> listOf(String key) => switch (key) {
     'dial' => dial,
+    'lately' => lately,
     'start' => starters,
     'home' => fromCountry(home),
     'list' => lineup.key == 'list' ? lineup.channels : const [],

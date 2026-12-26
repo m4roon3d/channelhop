@@ -133,6 +133,52 @@ void main() {
     await close(tester, w);
   });
 
+  testWidgets('only show, recents and pulling down', (tester) async {
+    final (app, w) = await boot(tester, kept: {'onlyLangs': ['tam', 'kan']});
+    for (final c in app.all.where(app.alive).take(4)) {
+      app.watched(c);
+    }
+    app.go(const Spot('mine'));
+    await rest(tester);
+    await tester.scrollUntilVisible(find.text('Only show'), 300, scrollable: find.byType(Scrollable).first);
+    await rest(tester);
+    await shot(tester, '17-only-show');
+    await tester.tap(find.text('Languages'));
+    await rest(tester);
+    await shot(tester, '18-pick-languages');
+    await tester.tap(find.text('Show 2 only'));
+    await rest(tester);
+    app.go(const Spot('home'));
+    await rest(tester);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -380));
+    await rest(tester);
+    await shot(tester, '19-home-narrowed');
+    await close(tester, w);
+  });
+
+  testWidgets('pull to refresh', (tester) async {
+    tester.view
+      ..physicalSize = const Size(390, 844) * 2
+      ..devicePixelRatio = 2
+      ..padding = const FakeViewPadding(top: 72, bottom: 36);
+    addTearDown(tester.view.reset);
+    final app = await tester.runAsync(() => makeApp()) as AppState, w = makeWatch(app);
+    var pulled = 0;
+    await tester.pumpWidget(ChannelhopApp(app: app, watch: w, pictures: w.pictures, refresh: () async {
+      pulled++;
+      return 'New channel list, tested 27 Dec: 5,312 channels play here, 40 more than before.';
+    }));
+    app.go(const Spot('browse'));
+    await rest(tester);
+    await tester.fling(find.byType(Scrollable).at(1), const Offset(0, 400), 1200);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(pulled, 1);
+    await shot(tester, '20-pulled');
+    await close(tester, w);
+  });
+
   testWidgets('small phone with large text, and a phone on its side', (tester) async {
     final (app, w) = await boot(tester, size: const Size(360, 640), text: 1.6);
     await shot(tester, '17-small');

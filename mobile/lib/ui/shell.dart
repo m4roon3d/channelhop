@@ -17,8 +17,9 @@ import 'live.dart';
 import 'mine.dart';
 
 class ChannelhopApp extends StatelessWidget {
-  const ChannelhopApp({super.key, required this.app, required this.watch, required this.pictures, this.zone = '', this.scanner = Scan.new});
+  const ChannelhopApp({super.key, required this.app, required this.watch, required this.pictures, this.zone = '', this.scanner = Scan.new, this.refresh});
   final AppState app;
+  final Future<String> Function()? refresh;
   final Watch watch;
   final Pictures pictures;
   final String zone;
@@ -29,6 +30,7 @@ class ChannelhopApp extends StatelessWidget {
     app: app,
     watch: watch,
     pictures: pictures,
+    refresh: refresh,
     child: MaterialApp(
       title: 'channelhop',
       debugShowCheckedModeBanner: false,
@@ -104,6 +106,25 @@ class _ShellState extends State<Shell> {
     app.go(const Spot('live'));
   }
 
+  /// Pulling a page down past its top fetches the newest channel list and listings.
+  Widget _pullable(Widget view, String name) {
+    final refresh = Hop.of(context).refresh;
+    if (refresh == null || name == 'live') return view;
+    return RefreshIndicator(
+      color: Hue.ground,
+      backgroundColor: Hue.glow,
+      edgeOffset: MediaQuery.paddingOf(context).top,
+      onRefresh: () async {
+        final said = await refresh();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(said, style: type(15, w: 600, color: Hue.ground)), backgroundColor: Hue.glow, behavior: SnackBarBehavior.floating, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))));
+      },
+      child: view,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final hop = Hop.of(context), app = hop.app, w = hop.watch, page = app.page, size = MediaQuery.sizeOf(context);
@@ -138,19 +159,19 @@ class _ShellState extends State<Shell> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    switch (page.view) {
-                  'live' => const LiveView(),
-                  'browse' => BrowseView(focus: _find),
-                  'set' => SetView(page.filters),
-                  'mine' => MineView(onScan: _scan, zone: widget.zone),
-                  _ => HomeView(
-                    onScan: _scan,
-                    onSearch: () {
-                      app.go(const Spot('browse'));
-                      WidgetsBinding.instance.addPostFrameCallback((_) => _find.requestFocus());
-                    },
-                  ),
-                    },
+                    _pullable(switch (page.view) {
+                      'live' => const LiveView(),
+                      'browse' => BrowseView(focus: _find),
+                      'set' => SetView(page.filters),
+                      'mine' => MineView(onScan: _scan, zone: widget.zone),
+                      _ => HomeView(
+                        onScan: _scan,
+                        onSearch: () {
+                          app.go(const Spot('browse'));
+                          WidgetsBinding.instance.addPostFrameCallback((_) => _find.requestFocus());
+                        },
+                      ),
+                    }, page.view),
                     // Keeps the clock and battery readable over whatever scrolls beneath them
                     if (page.view == 'home' || page.view == 'mine')
                       Positioned(

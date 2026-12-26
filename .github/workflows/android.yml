@@ -57,17 +57,17 @@ jobs:
         run: timeout 400 dart run tool/scan_here.dart 2>&1 | tee /tmp/ci/scan.txt
       - name: Release signing key (from repository secrets, if set)
         env:
-          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          STORE_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PW: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.CHANNELHOP_KEYSTORE_B64 }}
+          KEY_PW: ${{ secrets.CHANNELHOP_KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_B64" ]; then
+          KEYSTORE_B64=$(tr -d '[:space:]' <<< "$KEYSTORE_B64")
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEY_PW" ]; then
             echo "$KEYSTORE_B64" | base64 -d > android/app/channelhop-release.jks
-            printf 'storeFile=channelhop-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PW" "$KEY_ALIAS" "$KEY_PW" > android/key.properties
+            printf 'storeFile=channelhop-release.jks\nstorePassword=%s\nkeyAlias=channelhop\nkeyPassword=%s\n' "$KEY_PW" "$KEY_PW" > android/key.properties
+            keytool -list -keystore android/app/channelhop-release.jks -storepass "$KEY_PW" -alias channelhop > /dev/null || { echo "::error::The CHANNELHOP_KEYSTORE_B64 secret has no key called channelhop, or CHANNELHOP_KEY_PASSWORD doesn't open it. See mobile/README.md."; exit 1; }
             echo "SIGNING=release" >> "$GITHUB_ENV"
           else
-            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the APK is signed with a throwaway key, so updates need an uninstall first."
+            echo "::warning::No CHANNELHOP_KEYSTORE_B64 and CHANNELHOP_KEY_PASSWORD secrets: the APK is signed with a throwaway key, so updates need an uninstall first."
             echo "SIGNING=throwaway" >> "$GITHUB_ENV"
           fi
       - name: Build APK
@@ -101,8 +101,8 @@ jobs:
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           gh release create "android-v${VERSION}-${{ github.run_number }}" "$GITHUB_WORKSPACE/channelhop-android.apk" \
             --title "channelhop for Android ${VERSION} (build ${{ github.run_number }})" \
-            --notes "Download channelhop-android.apk on your phone and open it. Allow installs from your browser if asked. Signed with the ${SIGNING} key." \
-            --latest
+            --notes "Download channelhop-android.apk on your phone and open it. Allow installs from your browser if asked. Signed with the ${SIGNING} key.$([ "$SIGNING" = release ] || echo ' This one can only be installed after uninstalling the app, which clears presets.')" \
+            $([ "$SIGNING" = release ] && echo --latest || echo --prerelease)
 
   device:
     needs: build

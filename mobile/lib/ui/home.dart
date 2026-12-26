@@ -43,7 +43,9 @@ class HomeView extends StatelessWidget {
     final sections = <Widget Function()>[
       () => GlobeHero(onSearch: onSearch),
       if (app.askToScan) () => ScanPrompt(onScan: onScan),
+      if (app.narrowed) () => const _Narrowed(),
       () => Rail('My dial', app.dial, list: 'dial', onMore: () => app.go(const Spot('mine'))),
+      if (app.recent.length > 1) () => Rail('Watched lately', app.lately, list: 'lately'),
       () => Rail('Start here', app.starters, list: 'start', width: math.min(300, MediaQuery.sizeOf(context).width * .68)),
       if (near.isNotEmpty) () => Rail(app.from(app.home), near.take(20).toList(), list: 'home', onMore: () => set('country', app.home)),
       () => const _DayParts(),
@@ -63,6 +65,34 @@ class HomeView extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 30),
       itemCount: sections.length,
       itemBuilder: (context, i) => sections[i](),
+    );
+  }
+}
+
+/// Says the lists are narrowed to some languages or countries, with a way to change it.
+class _Narrowed extends StatelessWidget {
+  const _Narrowed();
+
+  @override
+  Widget build(BuildContext context) {
+    final app = Hop.of(context).app;
+    final what = [for (final l in app.onlyLangs) app.tongue(l), for (final c in app.onlyLands) app.countryName(c)]..sort();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(gutter, 18, gutter, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Showing ${what.length > 3 ? '${what.take(3).join(', ')} and ${what.length - 3} more' : what.join(', ')} only',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: type(15, w: 600, color: Hue.soft, line: 1.35),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Pill('Change', onTap: () => app.go(const Spot('mine'))),
+        ],
+      ),
     );
   }
 }

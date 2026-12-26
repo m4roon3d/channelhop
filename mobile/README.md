@@ -21,5 +21,12 @@ GitHub Actions builds it ("Build Android APK") and publishes the APK as a releas
 
 ## Signing
 
-Without these four repository secrets each build is signed with a throwaway key, and updating means uninstalling first, which clears presets:
-`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+Set the repository secrets `CHANNELHOP_KEYSTORE_B64` (the base64 of a PKCS12 key store whose key alias is `channelhop`) and `CHANNELHOP_KEY_PASSWORD` (its password, used for the store and the key). Then every APK from `main` is signed with the same key and installs over the one before, keeping presets.
+
+Without them each build is signed with a throwaway key, and updating means uninstalling first, which clears presets. The release notes say which key signed it.
+
+To make the key once, on a computer with Java:
+
+    keytool -genkeypair -keystore channelhop.jks -storetype PKCS12 -alias channelhop -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=channelhop"
+
+Keep `channelhop.jks` and its password somewhere safe. A lost key means one more uninstall.

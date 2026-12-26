@@ -12,10 +12,13 @@ import '../watch.dart';
 
 /// Hands the app's state to every screen.
 class Hop extends InheritedNotifier<Listenable> {
-  Hop({super.key, required this.app, required this.watch, required this.pictures, required super.child}) : super(notifier: Listenable.merge([app, watch]));
+  Hop({super.key, required this.app, required this.watch, required this.pictures, this.refresh, required super.child}) : super(notifier: Listenable.merge([app, watch]));
   final AppState app;
   final Watch watch;
   final Pictures pictures;
+
+  /// Fetches the newest channel list and listings, and says what changed.
+  final Future<String> Function()? refresh;
 
   static Hop of(BuildContext c) => c.dependOnInheritedWidgetOfExactType<Hop>()!;
 
@@ -410,5 +413,8 @@ Future<T?> choose<T>(BuildContext context, String title, List<(String, String, b
   ),
 );
 
-String manyChannels(int n) => '$n channel${n == 1 ? '' : 's'}';
+String manyChannels(int n) => '${thousands(n)} channel${n == 1 ? '' : 's'}';
+
+/// 6255 as "6,255".
+String thousands(int n) => '$n'.replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},');
 String manyCountries(int n) => '$n ${n == 1 ? 'country' : 'countries'}';
