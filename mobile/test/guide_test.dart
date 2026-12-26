@@ -26,4 +26,10 @@ void main() {
     app.setGuide(Guide.parse('{"at":29971440,"ch":{"${c.id}":[[0,30,"Morning show"]]}}'));
     expect(app.onNow(c)!.$1.title, 'Morning show');
   });
+
+  test('a list is told apart by when it was tested', () {
+    expect(listStamp('[\n{"meta":1,"seen":12769,"kept":6255,"checked":"2026-12-26T17:20Z","borrowed":5358,"langs":{'), '"2026-12-26T17:20Z"');
+    expect(listStamp('[\n{"meta":1,"seen":1,"kept":1,"checked":null,"langs":{'), 'null');
+    expect(listStamp('[\n{"meta":1,"seen":1'), isNull);
+  });
 }

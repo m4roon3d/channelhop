@@ -206,3 +206,6 @@ class Guide {
     return null;
   }
 }
+
+/// When a channel list was tested, read from its first few hundred bytes.
+String? listStamp(String head) => RegExp(r'"checked":\s*("[^"]*"|null)').firstMatch(head)?.group(1);

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
@@ -98,10 +99,16 @@ Future<Catalogue> _list(File saved, String bundled) async {
   return built;
 }
 
-/// Fetches last night's tested list, at most every six hours, and uses it once nothing is playing.
+/// Fetches the newest tested list whenever the site has a different one, and uses it once nothing is playing.
+/// Only the first few hundred bytes are read to tell.
 Future<void> _refresh(AppState app, File saved, Watch watch) async {
   try {
-    if (saved.existsSync() && DateTime.now().difference(saved.lastModifiedSync()).inHours < 6) return;
+    if (saved.existsSync()) {
+      final here = await saved.openRead(0, 600).transform(const Utf8Decoder(allowMalformed: true)).join();
+      final there = (await fetch(Uri.parse('${siteBase}channels.json'), max: 600, cut: true, limit: const Duration(seconds: 10))).text;
+      final a = listStamp(here), b = listStamp(there);
+      if (a != null && a == b) return;
+    }
     final text = (await fetch(Uri.parse('${siteBase}channels.json'), max: 3000000, limit: const Duration(seconds: 30))).text;
     final c = Catalogue.parse(text);
     await saved.writeAsString(text);
