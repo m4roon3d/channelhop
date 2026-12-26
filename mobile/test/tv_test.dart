@@ -195,7 +195,20 @@ void main() {
     }
     final screen = Tv.cast('Living room TV', '192.168.1.40');
     late FakeTv fake;
-    final first = app.all.firstWhere((c) => c.feeds.length > 1 && c.feeds.every((f) => !f.tube));
+    // A channel of its own, so the test doesn't hang on last night's stream results
+    final first = Channel({
+      'id': 'Two.in',
+      'n': 'Two Feeds',
+      'c': 'IN',
+      'l': ['eng'],
+      'g': ['News'],
+      'z': 'Asia/Kolkata',
+      'w': '',
+      's': [
+        ['https://one.example/live.m3u8', 720, 0],
+        ['https://two.example/live.m3u8', 480, 0],
+      ],
+    });
     final w = makeWatch(app, opened: opened, connect: (t) async => fake = FakeTv(t, plays: (u) => u != first.feeds.first.url));
     w.play(first);
     await until(() => opened.isNotEmpty);
