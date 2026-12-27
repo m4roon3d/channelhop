@@ -24,8 +24,9 @@ async function run(name, viewport, mobile) {
 
   // The guide
   await go('tv');
-  await page.waitForSelector('#tvrows .tvr, #tvn:not([hidden])', { timeout: 30000 });
+  await page.waitForSelector('#tvrows .tvr, #tvn:not([hidden])', { timeout: 30000, state: 'attached' });
   const rows = await page.locator('#tvrows .tvr').count();
+  notes.push(`${name}: first row box ${JSON.stringify(await page.locator('#tvrows .tvr').first().boundingBox().catch(() => null))}, grid ${JSON.stringify(await page.locator('#tvg').boundingBox())}`);
   notes.push(`${name}: guide shows ${rows} rows, ${await page.locator('#tvw').textContent()}`);
   await shot('guide');
   const live = page.locator('#tvrows .sh.on').first();
@@ -107,8 +108,9 @@ async function run(name, viewport, mobile) {
   await ctx.close();
 }
 
-await run('phone', { width: 390, height: 844 }, true);
-await run('wide', { width: 1366, height: 900 }, false);
+for (const [n, v, m] of [['phone', { width: 390, height: 844 }, true], ['wide', { width: 1366, height: 900 }, false]]) {
+  try { await run(n, v, m); } catch (e) { errors.push(`${n}: stopped: ${e.message.split('\n')[0]}`); }
+}
 await browser.close();
 fs.writeFileSync(`${out}/notes.txt`, [...notes, '', 'Errors:', ...errors].join('\n') + '\n');
 console.log(notes.join('\n'));
