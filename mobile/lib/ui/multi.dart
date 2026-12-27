@@ -188,7 +188,7 @@ class _MultiViewState extends State<MultiView> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              CustomPaint(painter: IdentPainter(Ident.of(t.c))),
+              CustomPaint(painter: IdentPainter(Ident.of(t.c), lettering: false)),
               if (v != null && v.value.isInitialized) ColoredBox(color: Colors.black, child: Center(child: AspectRatio(aspectRatio: v.value.aspectRatio, child: VideoPlayer(v)))),
               Positioned(
                 left: 10,

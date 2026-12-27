@@ -30,6 +30,9 @@ PER_CHANNEL_ELSE = 2
 FIRST = {"IN": ["airtelxstream.in", "dishtv.in", "tataplay.com", "zee5.com", "jiotv.com"]}
 SITE_COUNTRY = {"tataplay.com": "IN", "airtelxstream.in": "IN", "dishtv.in": "IN", "jiotv.com": "IN", "zee5.com": "IN"}
 SKIP_SITES = set()  # sites known to give wrong schedules can go here
+# Sites that turn away quick runs of requests get a shard of their own, asked one request at a time
+GENTLE = {"tataplay.com": "--maxConnections=1 --delay=400"}
+QUICK = "--maxConnections=6"
 
 
 def norm(name):
@@ -110,14 +113,18 @@ def main():
             picks[s].append(line)
 
     # Even shards by request count; a site stays in one shard so its own limits hold
-    shards = [[] for _ in range(SHARDS)]
-    load = [0] * SHARDS
-    for site in sorted(picks, key=lambda s: -len(picks[s])):
-        i = load.index(min(load))
+    gentle = [s for s in picks if s in GENTLE][: SHARDS - 1]
+    quick = SHARDS - len(gentle)
+    shards = [[] for _ in range(quick)] + [[s] for s in gentle]
+    load = [0] * quick + [len(picks[s]) for s in gentle]
+    for site in sorted((s for s in picks if s not in gentle), key=lambda s: -len(picks[s])):
+        i = load.index(min(load[:quick]))
         shards[i].append(site)
         load[i] += len(picks[site])
     os.makedirs(OUT, exist_ok=True)
     for i, sites in enumerate(shards):
+        with open(os.path.join(OUT, f"shard-{i}.args"), "w") as fh:
+            fh.write(GENTLE.get(sites[0], QUICK) if i >= quick and sites else QUICK)
         with open(os.path.join(OUT, f"shard-{i}.channels.xml"), "w", encoding="utf8") as fh:
             fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<channels>\n')
             for s in sites:

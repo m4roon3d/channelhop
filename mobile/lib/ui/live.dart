@@ -544,9 +544,7 @@ class _Now extends StatelessWidget {
                 },
               ),
               _Act(Ic.moon, w.sleep > 0 ? w.sleepLeft : 'Sleep', on: w.sleep > 0, onTap: () => _sleep(context, w)),
-              _Act(Ic.cast, w.casting ? 'On TV' : 'Cast', on: w.casting, onTap: () => castSheet(context, w)),
-              if (w.feeds.length > 1 && !w.tube) _Act(Ic.quality, 'Quality', onTap: () => _quality(context, w)),
-              if (!w.tube && !w.casting) _Act(Ic.audio, 'Audio only', on: app.audioOnly, onTap: () => w.setAudioOnly(!app.audioOnly)),
+              if (!w.tube && !w.casting) _Act(Ic.audio, 'Audio', on: app.audioOnly, onTap: () => w.setAudioOnly(!app.audioOnly)),
               if (c.feeds.any((f) => !f.tube))
                 _Act(
                   Ic.multi,
@@ -556,6 +554,8 @@ class _Now extends StatelessWidget {
                     app.go(const Spot('multi'));
                   },
                 ),
+              _Act(Ic.cast, w.casting ? 'On TV' : 'Cast', on: w.casting, onTap: () => castSheet(context, w)),
+              if (w.feeds.length > 1 && !w.tube) _Act(Ic.quality, 'Quality', onTap: () => _quality(context, w)),
               if (c.hasSite) _Act(Ic.site, 'Website', onTap: () => openLink(c.site)),
             ],
           ),
@@ -591,7 +591,7 @@ class _Act extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 72,
+    width: 66,
     child: Semantics(
       button: true,
       selected: on,

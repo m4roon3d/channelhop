@@ -316,7 +316,7 @@ async function tvGrid(){
  const none=cs.length-tvRows.length;$('tvn').hidden=!!tvRows.length&&!none;$('tvn').textContent=tvRows.length?`${many1(none,'more channel')} here ${none==1?'publishes':'publish'} no schedule.`:'None of these channels publishes a schedule for this day.';
  const g=$('tvg'),inn=$('tvin'),W=1440*PX;inn.style.cssText=`width:${W}px;height:${tvRows.length*RH+40}px`;
  let ruler='';for(let m=0;m<1440;m+=30)ruler+=`<span style="left:${m*PX}px">${clockOf(a+m)}</span>`;
- const n=nowM();inn.innerHTML=`<div class="tvh">${ruler}</div><div class="tvnow" style="left:${(n-a)*PX}px" ${n<a||n>b?'hidden':''}></div><div id="tvrows"></div>`;
+ const n=nowM();inn.innerHTML=`<div class="tvh"><b class="tvk"></b>${ruler}</div><div class="tvnow" style="left:${(n-a)*PX}px" ${n<a||n>b?'hidden':''}></div><div id="tvrows"></div>`;
  g.scrollTop=0;g.scrollLeft=Math.max(0,((n>a&&n<b?n:a+19*60)-a-30)*PX);tvPaint()}
 tvGrid.n=0;
 function tvPaint(){const g=$('tvg'),box=$('tvrows');if(!box)return;const i0=Math.max(0,Math.floor((g.scrollTop-40)/RH)-4),i1=Math.min(tvRows.length,i0+Math.ceil(g.clientHeight/RH)+9),a=tvAt,n=nowM(),rem=new Set(my.remind.map(r=>r[0]+'|'+r[1]));

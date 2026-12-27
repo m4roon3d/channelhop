@@ -159,7 +159,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     await shot(tester, '17-guide');
-    await tester.tap(find.text('Cricket Tonight').first);
+    await tester.tap(find.text('Cricket Tonight').hitTestable().first);
     await rest(tester);
     await shot(tester, '18-show');
     await tester.tapAt(const Offset(195, 60));

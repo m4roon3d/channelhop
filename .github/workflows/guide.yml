@@ -50,8 +50,22 @@ jobs:
         run: |
           mkdir -p ../out
           timeout 60m npm run grab --- --channels=../plan/shard-${{ matrix.shard }}.channels.xml --output='../out/{site}.xml' \
-            --days=4 --maxConnections=6 --timeout=20000 2>&1 | grep -vE "^\s+\[[0-9]+/[0-9]+\].*\([1-9][0-9]* programs\)$" | tail -400 || true
+            --days=4 $(cat ../plan/shard-${{ matrix.shard }}.args) --timeout=20000 > ../grab.log 2>&1 || true
           ls -la ../out || true
+          # Per site: requests that brought shows, that brought none, and the errors seen
+          python3 - ../grab.log <<'PY'
+          import collections, re, sys
+          ok, none, err, last = collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter), ""
+          for line in open(sys.argv[1], errors="ignore"):
+              m = re.search(r"\] (\S+) \(\w*\) - .* \((\d+) programs\)", line)
+              if m:
+                  last = m[1]
+                  (ok if int(m[2]) else none)[last] += 1
+              elif "ERR:" in line and last:
+                  err[last][line.split("ERR:")[1].strip()[:70]] += 1
+          for s in sorted(set(ok) | set(none), key=lambda s: -(ok[s] + none[s])):
+              print(f"{s}: {ok[s]} with shows, {none[s]} empty", dict(err[s].most_common(3)))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: grabbed-${{ matrix.shard }}
@@ -81,12 +95,11 @@ jobs:
           du -sh data/guide | tee -a data/build.txt
           ls -la data/guide/*/ | sort -k5 -n | tail -8 | tee -a data/build.txt
           echo "::notice title=Guide coverage::$(grep 'channels have listings' data/build.txt)"
-      - name: Before, with the old builder from main
+      - name: Before, from the ready-made guides alone, as on main
         if: github.event_name == 'pull_request'
         continue-on-error: true
         run: |
-          git show origin/main:tools/build_guide.py > /tmp/old_guide.py
-          python /tmp/old_guide.py channels.json /tmp/old.json 2>&1 | tail -3 | tee data/before.txt
+          python tools/build_guide.py channels.json /tmp/before 2>&1 | tail -3 | tee data/before.txt
           echo "::notice title=Guide coverage before::$(grep 'channels have listings' data/before.txt)"
       - name: Keep it on guide-data (or ci-guide for a pull request)
         run: |

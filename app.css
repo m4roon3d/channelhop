@@ -252,6 +252,8 @@ body.kids .foot>div:first-child{display:none}
 body.playing .tvg{height:calc(100dvh - 380px)}
 .tvin{position:relative;margin-left:var(--lab,112px)}
 .tvh{position:sticky;top:0;z-index:3;height:40px;background:var(--ground);border-bottom:1px solid var(--lift)}
+.tvk{position:sticky;left:0;z-index:4;float:left;margin-left:calc(-1 * var(--lab,112px));width:var(--lab,112px);height:39px;background:var(--ground);border-right:1px solid var(--lift)}
+@media(min-width:900px){.tvk{width:160px;margin-left:-160px}}
 .tvh span{position:absolute;top:10px;font-size:13px;font-weight:600;color:var(--soft);padding-left:6px;border-left:1px solid var(--lift);white-space:nowrap}
 .tvnow{position:absolute;top:0;bottom:0;width:2px;background:var(--live);z-index:2;pointer-events:none}
 .tvr{position:absolute;left:0;right:0;height:64px;border-bottom:1px solid var(--panel)}
