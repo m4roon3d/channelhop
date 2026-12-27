@@ -101,16 +101,26 @@ class _StageState extends State<Stage> {
           builder: (context, box) => Stack(
             fit: StackFit.expand,
             children: [
-              if (v != null && v.value.isInitialized) Center(child: AspectRatio(aspectRatio: v.value.aspectRatio, child: VideoPlayer(v))),
+              if (v != null && v.value.isInitialized && !w.earOnly) Center(child: AspectRatio(aspectRatio: v.value.aspectRatio, child: VideoPlayer(v))),
               if (w.tube) TubeView(key: TubeView.one, watch: w, feed: w.feed!),
               IgnorePointer(
                 ignoring: w.phase != Phase.lost,
                 child: AnimatedOpacity(
-                  opacity: w.phase == Phase.on && !w.casting ? 0 : 1,
+                  opacity: w.phase == Phase.on && !w.casting && !w.earOnly ? 0 : 1,
                   duration: const Duration(milliseconds: 350),
                   child: _Slate(c, w),
                 ),
               ),
+              if (w.earOnly && w.phase == Phase.on)
+                Align(
+                  alignment: Alignment.topRight,
+                  child: Container(
+                    margin: EdgeInsets.fromLTRB(0, 12 + pad.top, 14 + pad.right, 0),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(color: const Color(0xB8070F2C), borderRadius: BorderRadius.circular(12)),
+                    child: Text('Audio only', style: type(14, w: 650)),
+                  ),
+                ),
               if (controls) ...[
                 IgnorePointer(
                   child: AnimatedOpacity(
@@ -516,7 +526,9 @@ class _Now extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Row(
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
             children: [
               if (w.tube) ...[
                 _Act(Ic.up, 'Previous', onTap: () => w.hop(-1)),
@@ -534,8 +546,19 @@ class _Now extends StatelessWidget {
               _Act(Ic.moon, w.sleep > 0 ? w.sleepLeft : 'Sleep', on: w.sleep > 0, onTap: () => _sleep(context, w)),
               _Act(Ic.cast, w.casting ? 'On TV' : 'Cast', on: w.casting, onTap: () => castSheet(context, w)),
               if (w.feeds.length > 1 && !w.tube) _Act(Ic.quality, 'Quality', onTap: () => _quality(context, w)),
+              if (!w.tube && !w.casting) _Act(Ic.audio, 'Audio only', on: app.audioOnly, onTap: () => w.setAudioOnly(!app.audioOnly)),
+              if (c.feeds.any((f) => !f.tube))
+                _Act(
+                  Ic.multi,
+                  'Multi-view',
+                  onTap: () {
+                    if (!app.multi.contains(c.id)) app.multi = [...app.multi, c.id].reversed.take(4).toList().reversed.toList();
+                    app.go(const Spot('multi'));
+                  },
+                ),
               if (c.hasSite) _Act(Ic.site, 'Website', onTap: () => openLink(c.site)),
             ],
+          ),
           ),
         ],
       ),
@@ -567,7 +590,8 @@ class _Act extends StatelessWidget {
   final bool on;
 
   @override
-  Widget build(BuildContext context) => Expanded(
+  Widget build(BuildContext context) => SizedBox(
+    width: 72,
     child: Semantics(
       button: true,
       selected: on,

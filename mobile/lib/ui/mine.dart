@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../device.dart';
 import '../look.dart';
+import '../state.dart';
 import 'bits.dart';
 import 'only.dart';
 
@@ -23,6 +24,28 @@ class _MineViewState extends State<MineView> {
   void dispose() {
     _text.dispose();
     super.dispose();
+  }
+
+  String _kidsSaid = '';
+
+  Future<void> _kids(AppState app) async {
+    if (!app.kids) {
+      final a = await askPin(context, 'Choose a PIN', 'Four digits. You’ll need them to turn kids mode off.');
+      if (a == null || !mounted) return;
+      final b = await askPin(context, 'Type it again', 'The same four digits.');
+      if (b == null || !mounted) return;
+      if (a != b) {
+        setState(() => _kidsSaid = 'The two PINs didn’t match, so kids mode is still off.');
+        return;
+      }
+      Hop.of(context).watch.stop();
+      app.startKids(a);
+      setState(() => _kidsSaid = '');
+    } else {
+      final a = await askPin(context, 'Turn off kids mode', 'Type the PIN.');
+      if (a == null || !mounted) return;
+      setState(() => _kidsSaid = app.stopKids(a) ? '' : 'That PIN didn’t match, so kids mode stays on.');
+    }
   }
 
   @override
@@ -176,6 +199,30 @@ class _MineViewState extends State<MineView> {
             ),
           ),
         ]),
+        block('Kids mode', [
+          Text(
+            app.kids
+                ? 'On. Only kids’ channels show anywhere in channelhop until it’s turned off with the PIN.'
+                : 'Shows only kids’ channels everywhere in channelhop, until it’s turned off with a 4-digit PIN.',
+            style: soft,
+          ),
+          if (_kidsSaid.isNotEmpty) ...[const SizedBox(height: 8), Text(_kidsSaid, style: type(16, w: 600, color: Hue.glow, line: 1.4))],
+          const SizedBox(height: 14),
+          Pill(app.kids ? 'Turn off kids mode' : 'Turn on kids mode', hot: !app.kids, ic: Ic.lock, onTap: () => _kids(app)),
+        ]),
+        block('Show reminders', [
+          Text(
+            app.reminders.isEmpty
+                ? 'Open a show in the TV guide and choose Remind me. A notification comes a few minutes before it starts.'
+                : '${app.reminders.length} set. A notification comes a few minutes before each show starts, and tapping it opens the channel.',
+            style: soft,
+          ),
+          for (final r in app.reminders.toList()..sort((a, b) => a.start.compareTo(b.start)))
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Text('${r.title} · ${r.channel} · ${hm(context, r.start)}', style: type(16, w: 600, line: 1.35)),
+            ),
+        ]),
         block('Add your own channels', [
           Text('Paste an M3U playlist, or a name and a link on two lines. It stays on this phone.', style: soft),
           const SizedBox(height: 14),
@@ -289,4 +336,43 @@ class _Choice extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Asks for a 4-digit PIN. Null if the question is closed.
+Future<String?> askPin(BuildContext context, String title, String say) {
+  final t = TextEditingController();
+  return showDialog<String>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: Hue.panel,
+      title: Text(title, style: type(23, w: 750, wide: 108)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(say, style: type(16, color: Hue.soft, line: 1.4)),
+          const SizedBox(height: 14),
+          TextField(
+            controller: t,
+            autofocus: true,
+            obscureText: true,
+            keyboardType: TextInputType.number,
+            maxLength: 4,
+            textAlign: TextAlign.center,
+            cursorColor: Hue.glow,
+            style: type(28, w: 700).copyWith(letterSpacing: 12),
+            decoration: const InputDecoration(counterText: '', filled: true, fillColor: Hue.lift, border: OutlineInputBorder(borderSide: BorderSide.none)),
+            onSubmitted: (v) => Navigator.pop(context, v),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text('Cancel', style: type(16, w: 650))),
+        TextButton(
+          onPressed: () => Navigator.pop(context, t.text),
+          child: Text('OK', style: type(16, w: 650, color: Hue.glow)),
+        ),
+      ],
+    ),
+  ).then((v) => v != null && RegExp(r'^\d{4}$').hasMatch(v) ? v : null);
 }

@@ -58,6 +58,8 @@ class HomeView extends StatelessWidget {
           Pairs([for (final e in langs.take(12)) LanguageRow(e.key, e.value)]),
         ],
       ),
+      () => Rail('Food and travel', app.spread(app.all.where((c) => c.topics.contains('Food') || c.topics.contains('Travel'))).take(14).toList(), list: 'Food', onMore: () => set('topic', 'Food')),
+      () => Rail('Documentaries', app.spread(app.all.where((c) => c.topics.contains('Documentary'))).take(14).toList(), list: 'Documentary', onMore: () => set('topic', 'Documentary')),
       for (final g in const ['Kids', 'Learning', 'Sport']) () => Rail(g, some(g, 14), list: g, onMore: () => set('genre', g)),
     ];
     return ListView.builder(

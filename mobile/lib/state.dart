@@ -8,6 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'data.dart';
 import 'device.dart';
 import 'idents.dart';
+import 'listings.dart';
 import 'scan.dart';
 import 'sun.dart';
 
@@ -64,10 +65,13 @@ class AppState extends ChangeNotifier {
     later = DateTime.fromMillisecondsSinceEpoch(prefs.getInt('later') ?? 0);
     onlyLangs = {...?prefs.getStringList('onlyLangs')};
     onlyLands = {...?prefs.getStringList('onlyLands')};
+    kids = prefs.getBool('kids') ?? false;
+    audioOnly = prefs.getBool('audioOnly') ?? false;
     try {
       _own = [for (final j in jsonDecode(prefs.getString('own') ?? '[]') as List) Channel(j as Map<String, dynamic>)];
       _miss = (jsonDecode(prefs.getString('miss') ?? '{}') as Map<String, dynamic>).cast();
       _strikes = (jsonDecode(prefs.getString('strikes') ?? '{}') as Map<String, dynamic>).cast();
+      reminders = [for (final r in jsonDecode(prefs.getString('reminders') ?? '[]') as List) Reminder.fromJson(r as List)]..removeWhere((r) => r.end.isBefore(now()));
       final s = prefs.getString('scan');
       if (s != null) scan = ScanResult.fromJson(jsonDecode(s) as Map<String, dynamic>);
       if (scan?.fresh == false) scan = null;
@@ -88,6 +92,79 @@ class AppState extends ChangeNotifier {
   }
 
   (Show, Show?)? onNow(Channel c) => guide?.at(c.id, now());
+
+  /// Several days of shows, read from the site a day and a country at a time.
+  Listings? listings;
+
+  // ---- show reminders ----
+
+  List<Reminder> reminders = [];
+
+  /// Sets or clears the alarm on the phone for a reminder. Set by main.
+  void Function(Reminder r, bool on)? alarm;
+
+  bool reminded(String id, DateTime start) => reminders.any((r) => r.id == id && r.start == start);
+
+  void toggleReminder(Channel c, Listing s) {
+    final old = reminders.where((r) => r.id == c.id && r.start == s.start).firstOrNull;
+    if (old != null) {
+      reminders.remove(old);
+      alarm?.call(old, false);
+    } else {
+      final r = Reminder(c.id, c.name, s.title, s.start, s.end);
+      reminders.add(r);
+      alarm?.call(r, true);
+    }
+    _keep('reminders', [for (final r in reminders) r.toJson()]);
+    notifyListeners();
+  }
+
+  /// Sets every reminder's alarm again, as an update or a restart can clear them.
+  void rearm() {
+    reminders.removeWhere((r) => r.end.isBefore(now()));
+    for (final r in reminders) {
+      alarm?.call(r, true);
+    }
+  }
+
+  // ---- kids mode and audio only ----
+
+  /// Only kids' channels are listed and played, until the PIN turns it off.
+  bool kids = false;
+  bool get kidsPinSet => prefs.getString('kidsPin') != null;
+  static String pinHash(String pin) {
+    var h = 0xcbf29ce484222325;
+    for (final b in utf8.encode('channelhop:$pin')) {
+      h = ((h ^ b) * 0x100000001b3) & 0x7FFFFFFFFFFFFFFF;
+    }
+    return h.toRadixString(16);
+  }
+
+  void startKids(String pin) {
+    kids = true;
+    prefs.setString('kidsPin', pinHash(pin));
+    prefs.setBool('kids', true);
+    notifyListeners();
+  }
+
+  /// False when the PIN is wrong.
+  bool stopKids(String pin) {
+    if (pinHash(pin) != prefs.getString('kidsPin')) return false;
+    kids = false;
+    prefs.setBool('kids', false);
+    notifyListeners();
+    return true;
+  }
+
+  bool audioOnly = false;
+  void setAudioOnly(bool on) {
+    audioOnly = on;
+    prefs.setBool('audioOnly', on);
+    notifyListeners();
+  }
+
+  /// The channels in multi-view, at most four.
+  List<String> multi = [];
 
   List<Channel> all = [];
   Map<String, Channel> _by = {};
@@ -169,7 +246,7 @@ class AppState extends ChangeNotifier {
   int _away(String id) => (_strikes[id] ?? 0) >= strikesOut ? 7 * _day : _day;
 
   /// Listed: plays here, and passes the language and country choice. Presets always are.
-  bool alive(Channel c) => plays(c) && wanted(c);
+  bool alive(Channel c) => (!kids || c.genres.contains('Kids')) && plays(c) && wanted(c);
 
   bool get narrowed => onlyLangs.isNotEmpty || onlyLands.isNotEmpty;
   bool wanted(Channel c) {
@@ -343,6 +420,8 @@ class AppState extends ChangeNotifier {
     if (home.isNotEmpty) ('home', countryName(home)),
     if (lineup.key == 'list' && lineup.channels.isNotEmpty) ('list', 'Your last list'),
     for (final g in genreNames) (g, g),
+    for (final t in topicParents.keys)
+      if (all.where((c) => alive(c) && c.topics.contains(t)).length >= 6) (t, t),
   ];
 
   List<Channel> listOf(String key) => switch (key) {
@@ -351,6 +430,7 @@ class AppState extends ChangeNotifier {
     'start' => starters,
     'home' => fromCountry(home),
     'list' => lineup.key == 'list' ? lineup.channels : const [],
+    _ when topicParents.containsKey(key) => openFirst((all.where((c) => alive(c) && c.topics.contains(key)).toList()..sort((a, b) => a.no - b.no))),
     _ => openFirst((all.where((c) => alive(c) && c.genres.contains(key)).toList()..sort((a, b) => a.no - b.no))),
   };
 
@@ -389,13 +469,14 @@ class AppState extends ChangeNotifier {
 
   bool _passes(Channel c, String kind, String v) => switch (kind) {
     'genre' => c.genres.contains(v),
+    'topic' => c.topics.contains(v),
     'country' => c.country == v,
     'lang' => c.langs.contains(v),
     _ => inPart(c, v),
   };
   List<Channel> matching(Map<String, String> f) => all.where((c) => alive(c) && f.entries.every((e) => _passes(c, e.key, e.value))).sortedBy((c) => c.no);
   String label(String kind, String v) => switch (kind) {
-    'genre' => v,
+    'genre' || 'topic' => v,
     'country' => countryName(v),
     'lang' => tongue(v),
     _ => partsOfDay.firstWhere((p) => p.key == v).name,
@@ -406,7 +487,7 @@ class AppState extends ChangeNotifier {
     final want = fold(q.trim()), w = want.split(RegExp(r'\s+'));
     final hit = [
       for (final c in all)
-        if (alive(c) && w.every((_words[c.id] ??= fold([c.name, land(c), for (final l in c.langs) '${tongue(l)} ${world.native[l]?.$1 ?? ''}', ...c.genres].join(' '))).contains)) c,
+        if (alive(c) && w.every((_words[c.id] ??= fold([c.name, land(c), for (final l in c.langs) '${tongue(l)} ${world.native[l]?.$1 ?? ''}', ...c.genres, ...c.topics].join(' '))).contains)) c,
     ];
     int score(Channel c) => (fold(c.name).startsWith(want) ? 0 : 2) + (c.local ? 1 : 0);
     return hit..sort((a, b) => score(a) != score(b) ? score(a) - score(b) : a.no - b.no);
@@ -519,6 +600,24 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     return true;
   }
+}
+
+/// A show to be reminded of, a few minutes before it starts.
+class Reminder {
+  Reminder(this.id, this.channel, this.title, this.start, this.end);
+  factory Reminder.fromJson(List<dynamic> j) => Reminder(
+    j[0] as String,
+    j[1] as String,
+    j[2] as String,
+    DateTime.fromMillisecondsSinceEpoch((j[3] as num).toInt(), isUtc: true),
+    DateTime.fromMillisecondsSinceEpoch((j[4] as num).toInt(), isUtc: true),
+  );
+  final String id, channel, title;
+  final DateTime start, end;
+
+  /// Ties the phone's alarm to this one, so it can be cleared.
+  int get key => (id.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0x3FFFFFFF) ^ start.millisecondsSinceEpoch ~/ 60000) & 0x3FFFFFFF;
+  List<Object> toJson() => [id, channel, title, start.millisecondsSinceEpoch, end.millisecondsSinceEpoch];
 }
 
 extension SortedBy<T> on Iterable<T> {

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main, android]
     paths: ['mobile/**', '.github/workflows/android.yml', '.github/scripts/**']
+  pull_request:
+    paths: ['mobile/**', '.github/workflows/android.yml', '.github/scripts/**']
   workflow_dispatch:
 
 permissions:

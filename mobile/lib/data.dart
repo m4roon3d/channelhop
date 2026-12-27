@@ -28,6 +28,7 @@ class Channel {
       country = j['c'] as String? ?? '',
       langs = [...?(j['l'] as List?)?.cast<String>()],
       genres = [...?(j['g'] as List?)?.cast<String>()],
+      topics = [...?(j['t'] as List?)?.cast<String>()],
       zone = j['z'] as String? ?? '',
       site = j['w'] as String? ?? '',
       feeds = [for (final f in j['s'] as List) Feed(f as List)],
@@ -35,6 +36,9 @@ class Channel {
 
   final String id, name, country, zone, site;
   final List<String> langs, genres;
+
+  /// Finer than genres, like Food or Travel: see [topicParents].
+  final List<String> topics;
   List<Feed> feeds;
   final bool own;
 
@@ -142,6 +146,32 @@ const starting = [
   'TRTWorld.tr',
   'YleTV1.fi',
 ];
+
+/// Finer topics, each under one of the genres (tools/topics.py names them).
+const topicParents = {
+  'Food': 'Lifestyle',
+  'Travel': 'Lifestyle',
+  'Home and garden': 'Lifestyle',
+  'Health and fitness': 'Lifestyle',
+  'Fashion': 'Lifestyle',
+  'Relax': 'Lifestyle',
+  'Comedy': 'Entertainment',
+  'Gaming': 'Entertainment',
+  'Films': 'Film and series',
+  'Series': 'Film and series',
+  'Classics': 'Film and series',
+  'Documentary': 'Learning',
+  'Science and tech': 'Learning',
+  'Nature': 'Learning',
+  'History': 'Learning',
+  'Weather': 'News',
+  'Football': 'Sport',
+  'Cricket': 'Sport',
+  'Motoring': 'Sport',
+  'Outdoors': 'Sport',
+  'Cartoons': 'Kids',
+  'Family': 'Kids',
+};
 
 const genreNames = ['News', 'Entertainment', 'Film and series', 'Music', 'Sport', 'Kids', 'Learning', 'Culture', 'Lifestyle', 'Business', 'Parliament', 'Faith', 'Shopping', 'General'];
 

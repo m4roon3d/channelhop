@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import 'data.dart';
+import 'listings.dart';
 import 'net.dart';
 import 'state.dart';
 import 'watch.dart';
@@ -17,6 +18,9 @@ class Updater {
 
   final AppState app;
   final Watch watch;
+
+  /// The full guide, refreshed with the channel list when the page is pulled down.
+  Listings? full;
   final File list, listings;
   final Future<Got> Function(Uri url, {int max, bool cut, Duration limit}) get;
 
@@ -46,7 +50,7 @@ class Updater {
   /// Pull to refresh: fetches both now and says what changed, in a few words.
   Future<String> pull() => _busy ??= () async {
     try {
-      final (said, _) = await (channels(), guide(force: true)).wait;
+      final (said, _, _) = await (channels(), guide(force: true), full?.load(force: true) ?? Future<GuideIndex?>.value(null)).wait;
       return said;
     } finally {
       _busy = null;

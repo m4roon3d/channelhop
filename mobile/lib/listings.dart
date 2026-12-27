@@ -20,7 +20,7 @@ class Listing {
 
 /// Which days and countries the site has listings for.
 class GuideIndex {
-  GuideIndex(this.days, this.cover, this.at);
+  GuideIndex(this.days, this.cover, this.at, {this.more = 8});
 
   factory GuideIndex.parse(String text) {
     final j = jsonDecode(text) as Map<String, dynamic>;
@@ -28,6 +28,7 @@ class GuideIndex {
       [...(j['days'] as List).cast<String>()],
       {for (final e in (j['cover'] as Map<String, dynamic>).entries) e.key: ((e.value as List)[0] as num).toInt()},
       DateTime.fromMillisecondsSinceEpoch(((j['at'] as num?)?.toInt() ?? 0) * 60000, isUtc: true),
+      more: (j['more'] as num?)?.toInt() ?? 8,
     );
   }
 
@@ -37,6 +38,9 @@ class GuideIndex {
   /// Country code to how many of its channels have listings.
   final Map<String, int> cover;
   final DateTime at;
+
+  /// How many files a country's descriptions for a day are split into.
+  final int more;
 
   /// Where the listings run out.
   DateTime get last => days.isEmpty ? DateTime.now() : DateTime.parse('${days.last}T00:00:00Z').add(const Duration(days: 1));
@@ -88,8 +92,11 @@ class Listings {
     }();
   }
 
-  Future<Map<String, List<dynamic>>> _file(String day, String cc, {bool more = false}) => _files['$day/$cc$more'] ??= () async {
-    final t = await _text('$day/$cc${more ? '.more' : ''}.json', const Duration(hours: 6));
+  /// Which description file holds a channel: the sum of its id's character codes, as build_guide.py does it.
+  static int bucket(String id, int of) => id.codeUnits.fold(0, (a, b) => a + b) % of;
+
+  Future<Map<String, List<dynamic>>> _file(String day, String cc, {int? more}) => _files['$day/$cc/$more'] ??= () async {
+    final t = await _text('$day/$cc${more == null ? '' : '.more.$more'}.json', const Duration(hours: 6));
     try {
       return t == null ? <String, List<dynamic>>{} : ((jsonDecode(t) as Map<String, dynamic>)['ch'] as Map<String, dynamic>).cast<String, List<dynamic>>();
     } catch (_) {
@@ -143,7 +150,7 @@ class Listings {
   /// What the broadcaster says about a show, or empty.
   Future<String> about(Channel c, Listing s) async {
     if (s.day.isEmpty) return '';
-    final l = (await _file(s.day, c.country, more: true))[c.id];
+    final l = (await _file(s.day, c.country, more: bucket(c.id, index?.more ?? 8)))[c.id];
     return l != null && s.index < l.length ? l[s.index] as String? ?? '' : '';
   }
 

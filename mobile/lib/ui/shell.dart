@@ -12,9 +12,11 @@ import '../state.dart';
 import '../watch.dart';
 import 'bits.dart';
 import 'browse.dart';
+import 'guide.dart';
 import 'home.dart';
 import 'live.dart';
 import 'mine.dart';
+import 'multi.dart';
 
 class ChannelhopApp extends StatelessWidget {
   const ChannelhopApp({super.key, required this.app, required this.watch, required this.pictures, this.zone = '', this.scanner = Scan.new, this.refresh});
@@ -114,7 +116,7 @@ class _ShellState extends State<Shell> {
   /// Pulling a page down past its top fetches the newest channel list and listings.
   Widget _pullable(Widget view, String name) {
     final refresh = Hop.of(context).refresh;
-    if (refresh == null || name == 'live') return view;
+    if (refresh == null || name == 'live' || name == 'tv' || name == 'multi') return view;
     return RefreshIndicator(
       color: Hue.ground,
       backgroundColor: Hue.glow,
@@ -174,6 +176,8 @@ class _ShellState extends State<Shell> {
                   children: [
                     _pullable(switch (page.view) {
                       'live' => const LiveView(),
+                      'tv' => const GuideView(),
+                      'multi' => const MultiView(),
                       'browse' => BrowseView(focus: _find),
                       'set' => SetView(page.filters),
                       'mine' => MineView(onScan: _scan, zone: widget.zone),
@@ -204,10 +208,10 @@ class _ShellState extends State<Shell> {
                 ),
               ),
               // Out of the way while typing in the search box, unless it's YouTube's, which would restart
-              if (w.cur != null && page.view != 'live' && (w.tube || MediaQuery.viewInsetsOf(context).bottom == 0)) const MiniPlayer(),
+              if (w.cur != null && page.view != 'live' && page.view != 'multi' && (w.tube || MediaQuery.viewInsetsOf(context).bottom == 0)) const MiniPlayer(),
             ],
           ),
-          bottomNavigationBar: _Tabs(view: page.view == 'set' ? 'browse' : page.view, onLive: _openLive),
+          bottomNavigationBar: _Tabs(view: page.view == 'set' ? 'browse' : page.view == 'multi' ? 'live' : page.view, onLive: _openLive),
         ),
       ),
     );
@@ -230,7 +234,7 @@ class _Tabs extends StatelessWidget {
           height: 62,
           child: Row(
             children: [
-              for (final (key, name, ic) in const [('home', 'Home', Ic.home), ('live', 'Live', Ic.live), ('browse', 'Browse', Ic.browse), ('mine', 'My dial', Ic.dial)])
+              for (final (key, name, ic) in const [('home', 'Home', Ic.home), ('live', 'Live', Ic.live), ('tv', 'Guide', Ic.guide), ('browse', 'Browse', Ic.browse), ('mine', 'My dial', Ic.dial)])
                 Expanded(
                   child: Semantics(
                     button: true,
@@ -243,7 +247,7 @@ class _Tabs extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          IcView(ic, color: view == key ? Hue.glow : Hue.soft, fill: view == key && ic != Ic.home ? const Color(0x33FFB199) : null),
+                          IcView(ic, color: view == key ? Hue.glow : Hue.soft, fill: view == key && ic != Ic.home && ic != Ic.guide ? const Color(0x33FFB199) : null),
                           const SizedBox(height: 3),
                           Text(name, style: type(13, w: 600, color: view == key ? Hue.glow : Hue.soft, line: 1.2)),
                         ],
