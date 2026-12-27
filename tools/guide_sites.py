@@ -27,11 +27,12 @@ SHARDS = int(sys.argv[5]) if len(sys.argv) > 5 else 6
 PER_CHANNEL = {"IN": 4}  # sources asked for each channel, so one that fails has a stand-in
 PER_CHANNEL_ELSE = 2
 # Sites that answer for a whole country, tried first for its channels, the most reliable first
-FIRST = {"IN": ["airtelxstream.in", "dishtv.in", "tataplay.com", "zee5.com", "jiotv.com"]}
+FIRST = {"IN": ["airtelxstream.in", "dishtv.in", "tataplay.com", "zee5.com"]}
 SITE_COUNTRY = {"tataplay.com": "IN", "airtelxstream.in": "IN", "dishtv.in": "IN", "jiotv.com": "IN", "zee5.com": "IN"}
-SKIP_SITES = set()  # sites known to give wrong schedules can go here
+# Sites known to give wrong schedules, or nothing to the nightly run: JioTV answers only inside India
+SKIP_SITES = {"jiotv.com"}
 # Sites that turn away quick runs of requests get a shard of their own, asked one request at a time
-GENTLE = {"tataplay.com": "--maxConnections=1 --delay=400"}
+GENTLE = {"tataplay.com": "--maxConnections=1 --delay=1000"}
 QUICK = "--maxConnections=6"
 
 
