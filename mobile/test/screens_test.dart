@@ -1,7 +1,13 @@
 @Tags(['screens'])
 library;
 
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:channelhop/listings.dart';
 import 'package:channelhop/look.dart';
+import 'package:channelhop/net.dart';
 import 'package:channelhop/state.dart';
 import 'package:channelhop/ui/home.dart';
 import 'package:channelhop/ui/shell.dart';
@@ -118,6 +124,81 @@ void main() {
     }
     app.back();
     expect(app.page.filters, {'genre': 'Music'});
+    await close(tester, w);
+  });
+
+  testWidgets('guide, a show, show search, topics, multi-view and kids mode', (tester) async {
+    final (app, w) = await boot(tester);
+    // Two days of made-up shows for 16 Indian channels, from midnight UTC today
+    final now = DateTime.now().toUtc(), day0 = DateTime.utc(now.year, now.month, now.day), m0 = day0.millisecondsSinceEpoch ~/ 60000;
+    final days = [for (var d = 0; d < 3; d++) day0.add(Duration(days: d)).toIso8601String().substring(0, 10)];
+    final chans = app.fromCountry('IN').take(16).toList();
+    const names = ['Morning Headlines', 'Prime Time', 'Cricket Tonight', 'Kitchen Stories', 'The Big Debate', 'Film: Monsoon', 'Music Hour', 'Weather'];
+    final files = <String, Object>{
+      'index.json': {'at': m0, 'days': days, 'cover': {'IN': [16, 685]}, 'more': 8},
+    };
+    for (final (d, name) in days.indexed) {
+      files['$name/IN.json'] = {
+        'ch': {
+          for (final (k, c) in chans.indexed)
+            c.id: [
+              for (var t = d * 1440 - (k * 7) % 45; t < (d + 1) * 1440; t += 45 + (k * 13) % 50) [m0 + t, 45 + (k * 13) % 50, names[(t ~/ 45 + k) % names.length], if (k.isEven) 'S1 E${t ~/ 90 % 12 + 1}'],
+            ],
+        },
+      };
+    }
+    Future<Got> get(Uri u, {int max = 0, bool cut = false, Duration limit = Duration.zero}) async {
+      final body = files[u.path.split('/guide/').last];
+      if (body == null) throw Refused(404);
+      return Got(u, Uint8List.fromList(utf8.encode(jsonEncode(body))));
+    }
+
+    app.listings = Listings(Directory.systemTemp, get: get, keep: false);
+    app.go(const Spot('tv'));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await shot(tester, '17-guide');
+    await tester.tap(find.text('Cricket Tonight').first);
+    await rest(tester);
+    await shot(tester, '18-show');
+    await tester.tapAt(const Offset(195, 60));
+    await rest(tester);
+    await tester.enterText(find.byType(TextField), 'kitchen');
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await shot(tester, '19-find-show');
+    await tester.enterText(find.byType(TextField), '');
+    await rest(tester);
+    for (final c in app.all.where(app.alive).take(10)) {
+      if (c.topics.isEmpty) c.topics.addAll(['Food', 'Travel']);
+    }
+    app.go(const Spot('browse'));
+    await rest(tester);
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -560));
+    await rest(tester);
+    await shot(tester, '20-topics');
+    app.go(const Spot('set', {'topic': 'Food'}));
+    await rest(tester);
+    await shot(tester, '21-food');
+    app.multi = [for (final c in chans.where((c) => c.feeds.any((f) => !f.tube)).take(3)) c.id];
+    app.go(const Spot('multi'));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await shot(tester, '22-multi');
+    app.startKids('1234');
+    app.go(const Spot('home'));
+    await rest(tester);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -640));
+    await rest(tester);
+    await shot(tester, '23-kids-home');
+    app.go(const Spot('mine'));
+    await rest(tester);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -1700));
+    await rest(tester);
+    await shot(tester, '24-kids-mode');
     await close(tester, w);
   });
 

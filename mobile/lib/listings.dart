@@ -48,8 +48,11 @@ class GuideIndex {
 
 /// The full guide: a file for each day and country on the site, read when needed and kept for a few hours.
 class Listings {
-  Listings(this.dir, {this.get = fetch});
+  Listings(this.dir, {this.get = fetch, this.keep = true});
   final Directory dir;
+
+  /// Keeps copies on the phone, to use offline and for a few hours. Tests turn it off.
+  final bool keep;
   final Future<Got> Function(Uri url, {int max, bool cut, Duration limit}) get;
 
   GuideIndex? index;
@@ -58,6 +61,13 @@ class Listings {
 
   Future<String?> _text(String path, Duration fresh) async {
     final f = File('${dir.path}/${path.replaceAll('/', '_')}');
+    if (!keep) {
+      try {
+        return (await get(Uri.parse('${siteBase}guide/$path'), max: 8000000, cut: false, limit: const Duration(seconds: 30))).text;
+      } catch (_) {
+        return null;
+      }
+    }
     try {
       if (f.existsSync() && DateTime.now().difference(f.lastModifiedSync()) < fresh) return await f.readAsString();
     } catch (_) {}
