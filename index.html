@@ -46,7 +46,7 @@
   <nav aria-label="Main">
     <a href="#home"><svg><use href="#i-home"/></svg>Home</a>
     <a href="#live"><svg><use href="#i-live"/></svg>Live</a>
-    <a href="#tv"><svg><use href="#i-guide"/></svg>Guide</a>
+    <a href="#tvguide"><svg><use href="#i-guide"/></svg>Guide</a>
     <a href="#browse"><svg><use href="#i-browse"/></svg>Browse</a>
     <a href="#mine"><svg><use href="#i-dial"/></svg>My dial</a>
   </nav>
@@ -110,7 +110,7 @@
 
 <section id="live" hidden><div class="strip" id="strip" role="tablist" aria-label="Channel lists"></div><div class="guide" id="guide"></div></section>
 
-<section id="tv" hidden>
+<section id="tvguide" hidden>
   <div class="tvbar"><h1>TV guide</h1><button class="pick" id="tvw" aria-haspopup="dialog"></button></div>
   <div class="tvtop"><div class="days" id="tvd" role="tablist" aria-label="Day"></div>
   <div class="ask"><svg><use href="#i-search"/></svg><input type="search" id="tvq" placeholder="Find a show" aria-label="Find a show" autocomplete="off"></div></div>
@@ -149,7 +149,7 @@
 </div>
 <dialog id="scan"><div class="sc"><p class="big1" id="sn">0</p><p id="ss" aria-live="polite">Listening for stations</p><div class="track"><i id="sb"></i></div><div class="wall" id="sw"></div><button class="btn hot" id="sx">Stop</button></div></dialog>
 <dialog id="sheet"><div class="shh"><h2 id="sht"></h2><button class="ic" id="shx" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div id="shb"></div></dialog>
-<dialog id="pin"><form method="dialog" class="pf"><h2 id="pint">Choose a PIN</h2><p id="pinp"></p><label class="sr" for="pinv">PIN</label><input id="pinv" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><p id="pine" class="err" aria-live="polite"></p><div><button class="btn" value="no" formnovalidate>Cancel</button><button class="btn hot" value="ok" id="pino">OK</button></div></form></dialog>
+<dialog id="pind"><form method="dialog" class="pf"><h2 id="pint">Choose a PIN</h2><p id="pinp"></p><label class="sr" for="pinv">PIN</label><input id="pinv" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><p id="pine" class="err" aria-live="polite"></p><div><button class="btn" value="no" formnovalidate>Cancel</button><button class="btn hot" value="ok" id="pino">OK</button></div></form></dialog>
 <div class="ping" id="ping" role="status" hidden></div>
 <script src="idents.js"></script>
 <script src="globe.js"></script>

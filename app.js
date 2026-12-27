@@ -272,11 +272,11 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
  if(/^\d$/.test(e.key)){digits+=e.key;$('osd').textContent=digits;$('osd').classList.add('on');clearTimeout(dt);dt=setTimeout(()=>{const n=+digits;digits='';play(n<=my.saved.length?by.get(my.saved[n-1]):all.find(c=>c.no==n))},900)}
  if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')yt?yt.toggleMute():V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
 function route(){
- const h=location.hash.slice(1)||'home',m=h.match(/^(genre|topic|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','tv','browse','set','mine','multi'].includes(v))v='home';if(view=='multi'&&v!='multi')mvStop();
- view=v;B.dataset.view=v;for(const s of['home','live','tv','browse','set','mine','multi'])$(s).hidden=s!=v;
- const tabs={home:'#home',live:'#live',tv:'#tv',browse:'#browse',set:'#browse',mine:'#mine',multi:'#live'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const h=location.hash.slice(1)||'home',m=h.match(/^(genre|topic|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','tvguide','browse','set','mine','multi'].includes(v))v='home';if(view=='multi'&&v!='multi')mvStop();
+ view=v;B.dataset.view=v;for(const s of['home','live','tvguide','browse','set','mine','multi'])$(s).hidden=s!=v;
+ const tabs={home:'#home',live:'#live',tvguide:'#tvguide',browse:'#browse',set:'#browse',mine:'#mine',multi:'#live'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  scrollTo(0,0);if(v!='live')from=h;
- if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='tv')tvView();if(v=='multi')mvShow();if(v=='home'){prompt1();home();fit();hero(stop,0)}
+ if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='tvguide')tvView();if(v=='multi')mvShow();if(v=='home'){prompt1();home();fit();hero(stop,0)}
  if(v=='live'){if(!cur){const c=by.get(my.recent[0])||starters()[0];if(!list.length)list=Object.assign([...listOf(shelfList)],{key:shelfList});play(c,false)}guide();document.querySelector('#strip [aria-selected=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(wide())document.querySelector('.line.on')?.scrollIntoView({block:'center'});scrollTo(0,0)}}
 addEventListener('hashchange',route);addEventListener('resize',()=>{fit();wire()});
 
@@ -301,7 +301,7 @@ let tvDay=0,tvWho='',tvRows=[],tvAt=0,tvData={};const PX=4,RH=64;
 function tvChoices(idx){const o=[];if(dials().some(c=>idx.cover[c.c]))o.push(['dial','My dial']);if(homeland&&idx.cover[homeland])o.push([homeland,head.countries[homeland]?.[0]||homeland]);
  Object.keys(idx.cover).filter(cc=>cc!=homeland&&head.countries[cc]).sort((a,b)=>head.countries[a][0].localeCompare(head.countries[b][0])).forEach(cc=>o.push([cc,head.countries[cc][0]]));return o}
 async function tvView(){
- const idx=await gIndex();if(view!='tv')return;
+ const idx=await gIndex();if(view!='tvguide')return;
  if(!idx){$('tvg').hidden=true;$('tvd').innerHTML='';$('tvw').hidden=true;$('tvn').hidden=false;$('tvn').textContent='The TV guide isn’t ready yet. It comes with the next nightly update.';return}
  const ch=tvChoices(idx);if(!ch.some(x=>x[0]==tvWho))tvWho=ch[0]?.[0]||'';$('tvw').hidden=!ch.length;$('tvw').textContent=ch.find(x=>x[0]==tvWho)?.[1]||'';
  // Local days that the files reach
@@ -340,7 +340,7 @@ async function info(c,p){
 
 // Reminders go off while channelhop is open in this browser; the Android app also reminds when it's closed
 my.remind=(my.remind||[]).filter(r=>r[1]+(r[3]||60)>nowM());
-function remind(c,p){const i=my.remind.findIndex(r=>r[0]==c.id&&r[1]==p[0]);if(i>=0)my.remind.splice(i,1);else{my.remind.push([c.id,p[0],p[2],p[1]]);if(window.Notification?.permission=='default')Notification.requestPermission().catch(()=>{})}keep();if(view=='tv')tvPaint()}
+function remind(c,p){const i=my.remind.findIndex(r=>r[0]==c.id&&r[1]==p[0]);if(i>=0)my.remind.splice(i,1);else{my.remind.push([c.id,p[0],p[2],p[1]]);if(window.Notification?.permission=='default')Notification.requestPermission().catch(()=>{})}keep();if(view=='tvguide')tvPaint()}
 function ring(){const n=nowM();for(const r of my.remind){if(r[4]||n<r[1]-2)continue;r[4]=1;const c=by.get(r[0]);if(!c)continue;
   try{if(window.Notification?.permission=='granted'&&document.hidden){const x=new Notification(r[2],{body:`Starting now on ${c.n}`,tag:r[0]+r[1]});x.onclick=()=>{focus();play(c);x.close()}}}catch{}
   const g=$('ping');g.innerHTML=`<p><b>${esc(r[2])}</b> is starting on ${esc(c.n)}</p><button class="btn hot" id="pgw">Watch</button><button class="ic" id="pgx" aria-label="Close">${ic('x')}</button>`;g.hidden=false;$('pgw').onclick=()=>{g.hidden=true;play(c)};$('pgx').onclick=()=>g.hidden=true}
@@ -389,7 +389,7 @@ $('mvb').onclick=()=>{if(cur&&mvCan(cur)&&!mv.includes(cur.id)){if(mv.length>=4)
 
 // ---- kids mode: only kids' channels, until a 4-digit PIN turns it off ----
 const hash=async p=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('channelhop:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{let h=7;for(const ch of'channelhop:'+p)h=(h*31+ch.charCodeAt())|0;return'x'+h}};
-function askPin(title,say){return new Promise(ok=>{const d=$('pin');$('pint').textContent=title;$('pinp').textContent=say;$('pine').textContent='';$('pinv').value='';d.onclose=()=>ok(d.returnValue=='ok'?$('pinv').value:null);d.returnValue='';d.showModal();$('pinv').focus()})}
+function askPin(title,say){return new Promise(ok=>{const d=$('pind');$('pint').textContent=title;$('pinp').textContent=say;$('pine').textContent='';$('pinv').value='';d.onclose=()=>ok(d.returnValue=='ok'?$('pinv').value:null);d.returnValue='';d.showModal();$('pinv').focus()})}
 async function kidsFlip(){
  if(!kidsOn()){const a=await askPin('Choose a PIN','Four digits. You’ll need them to turn kids mode off.');if(!a||!/^\d{4}$/.test(a))return;const b=await askPin('Type it again','The same four digits.');if(b!==a){$('kidp').textContent='The two PINs didn’t match, so kids mode is still off.';return}
   my.kids={on:true,pin:await hash(a)};}

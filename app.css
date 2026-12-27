@@ -224,7 +224,7 @@ body:not([data-view=live]) .tube .big{inset:0 92px auto 0;height:52px}
 .kid{display:flex;align-items:center;gap:4px;margin-inline-start:auto;padding:6px 12px 6px 8px;border-radius:16px;background:var(--glow);color:var(--ground);font-weight:700;font-size:14px;cursor:pointer}
 .kid+#find{margin-inline-start:6px}
 body.kids .foot>div:first-child{display:none}
-#pin{max-width:400px}.pf{padding:22px var(--g);display:grid;gap:12px}.pf p{color:var(--soft)}
+#pind{max-width:400px}.pf{padding:22px var(--g);display:grid;gap:12px}.pf p{color:var(--soft)}
 #pinv{height:56px;border-radius:12px;border:0;background:var(--lift);font-size:28px;letter-spacing:.5em;text-align:center;width:100%}
 .pf div{display:flex;gap:8px;justify-content:end}.err{color:var(--glow)!important;min-height:1.2em}
 
@@ -238,7 +238,7 @@ body.kids .foot>div:first-child{display:none}
 .ping p{flex:1;font-weight:600;line-height:1.3}.ping .btn{background:var(--ground);color:var(--ink)}
 
 /* TV guide */
-#tv{padding-top:22px}
+#tvguide{padding-top:22px}
 .tvbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:var(--g)}
 .tvbar h1{font-size:40px;font-weight:820;font-stretch:112%;letter-spacing:-.02em}
 .pick{min-height:44px;padding:0 16px;border-radius:10px;background:var(--panel);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}

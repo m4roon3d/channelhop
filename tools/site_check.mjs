@@ -23,7 +23,7 @@ async function run(name, viewport, mobile) {
   await shot('home');
 
   // The guide
-  await go('tv');
+  await go('tvguide');
   await page.waitForSelector('#tvrows .tvr, #tvn:not([hidden])', { timeout: 30000, state: 'attached' });
   const rows = await page.locator('#tvrows .tvr').count();
   notes.push(`${name}: first row box ${JSON.stringify(await page.locator('#tvrows .tvr').first().boundingBox().catch(() => null))}, grid ${JSON.stringify(await page.locator('#tvg').boundingBox())}`);
