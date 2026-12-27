@@ -1,0 +1,35 @@
+name: Check the site
+# Opens the site, with the last guide built for a pull request, in a browser and goes through
+# its pages. Pictures and notes land on the ci-site branch.
+on:
+  pull_request:
+    paths: ['index.html', 'app.js', 'app.css', 'idents.js', 'tools/site_check.mjs', '.github/workflows/site-check.yml']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The site, with a guide
+        run: |
+          mkdir site && cp index.html check.html tube.html youtube.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/
+          for b in ci-guide guide-data; do
+            if git fetch -q --depth 1 origin "$b" 2>/dev/null; then git archive FETCH_HEAD guide guide.json | tar -x -C site && echo "guide from $b" && break; fi
+          done
+          ls site
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Go through the pages
+        run: |
+          (cd site && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/site_check.mjs http://localhost:8000/ shots
+      - name: Keep the pictures on ci-site
+        if: always()
+        run: |
+          cd shots && git init -q -b ci-site && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Site check ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-site

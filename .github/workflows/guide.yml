@@ -1,0 +1,114 @@
+name: TV guide
+# Reads several days of listings from the open TV guide sites the iptv-org EPG project
+# keeps grabbers for, for the channels channelhop carries, and keeps the result on the
+# guide-data branch. "Refresh channels and publish" copies it into the site.
+# On a pull request it only builds and reports how many channels have a guide, on ci-guide.
+on:
+  schedule: [{ cron: "40 0 * * *" }]
+  workflow_dispatch:
+  pull_request:
+    paths: ['tools/build_guide.py', 'tools/guide_sites.py', 'tools/guide_now.py', '.github/workflows/guide.yml']
+permissions: { contents: write, actions: write }
+concurrency:
+  group: guide-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  SHARDS: 6
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which guide site to ask for each channel
+        run: |
+          git clone -q --depth 1 https://github.com/iptv-org/epg /tmp/epg
+          curl -fsSL --retry 2 -o /tmp/channels.csv https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv || true
+          python tools/guide_sites.py /tmp/epg /tmp/channels.csv channels.json plan "$SHARDS"
+      - uses: actions/upload-artifact@v4
+        with: { name: guide-plan, path: plan }
+
+  grab:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5] }
+    steps:
+      - run: git clone -q --depth 1 https://github.com/iptv-org/epg epg
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: epg/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: guide-plan, path: plan }
+      - name: Install the grabber
+        working-directory: epg
+        run: npm ci --no-audit --no-fund
+      - name: Grab four days of listings
+        working-directory: epg
+        continue-on-error: true
+        run: |
+          mkdir -p ../out
+          timeout 60m npm run grab --- --channels=../plan/shard-${{ matrix.shard }}.channels.xml --output='../out/{site}.xml' \
+            --days=4 $(cat ../plan/shard-${{ matrix.shard }}.args) --timeout=20000 > ../grab.log 2>&1 || true
+          ls -la ../out || true
+          # Per site: requests that brought shows, that brought none, and the errors seen
+          python3 - ../grab.log <<'PY'
+          import collections, re, sys
+          ok, none, err, last = collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter), ""
+          for line in open(sys.argv[1], errors="ignore"):
+              m = re.search(r"\] (\S+) \(\w*\) - .* \((\d+) programs\)", line)
+              if m:
+                  last = m[1]
+                  (ok if int(m[2]) else none)[last] += 1
+              elif "ERR:" in line and last:
+                  err[last][line.split("ERR:")[1].strip()[:70]] += 1
+          for s in sorted(set(ok) | set(none), key=lambda s: -(ok[s] + none[s])):
+              print(f"{s}: {ok[s]} with shows, {none[s]} empty", dict(err[s].most_common(3)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grabbed-${{ matrix.shard }}
+          path: out
+          if-no-files-found: ignore
+
+  build:
+    needs: grab
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: guide-plan, path: plan }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'grabbed-*', path: grabbed, merge-multiple: true }
+      - name: Build the guide
+        run: |
+          mkdir -p data && cp plan/plan.json data/
+          python tools/build_guide.py channels.json data plan/plan.json grabbed/*.xml 2>&1 | tee data/build.txt
+          test -f data/guide/index.json
+          echo "Sizes:" | tee -a data/build.txt
+          du -sh data/guide | tee -a data/build.txt
+          ls -la data/guide/*/ | sort -k5 -n | tail -8 | tee -a data/build.txt
+          echo "::notice title=Guide coverage::$(grep 'channels have listings' data/build.txt)"
+      - name: Before, from the ready-made guides alone, as on main
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          python tools/build_guide.py channels.json /tmp/before 2>&1 | tail -3 | tee data/before.txt
+          echo "::notice title=Guide coverage before::$(grep 'channels have listings' data/before.txt)"
+      - name: Keep it on guide-data (or ci-guide for a pull request)
+        run: |
+          BRANCH=${{ github.event_name == 'pull_request' && 'ci-guide' || 'guide-data' }}
+          cd data && git init -q -b "$BRANCH" && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Guide built $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$BRANCH"
+      - name: Publish the site with the new guide
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh.yml --ref main || echo "::warning::Could not start the site refresh"

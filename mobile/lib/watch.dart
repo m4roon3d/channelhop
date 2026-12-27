@@ -169,6 +169,8 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   // ---- tuning ----
 
   void play(Channel c, {int hop = 0}) {
+    // Kids mode plays only kids' channels, however a channel is asked for
+    if (app.kids && !c.genres.contains('Kids')) return;
     _hop = hop;
     _next?.cancel();
     cur = c;
@@ -182,6 +184,27 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void pick(int i) => unawaited(_tune(i));
+
+  /// Sound only, from the smallest stream there is, and it keeps playing when the app is left.
+  /// YouTube's player always shows its picture.
+  bool get earOnly => app.audioOnly && !tube && !casting;
+  void setAudioOnly(bool on) {
+    app.setAudioOnly(on);
+    if (cur != null && !casting && !(feed?.tube ?? true) && phase != Phase.lost) unawaited(_tune(at));
+    _tell();
+  }
+
+  /// The address to play for sound alone, found in the stream's own list of versions.
+  Future<Feed> _ear(Feed f) async {
+    if (!RegExp(r'\.m3u8?(\?|$)').hasMatch(f.url)) return f;
+    try {
+      final a = await fetch(Uri.parse(f.url), max: 400000);
+      final u = Playlist.parse(a.text, a.url).earOnly;
+      return u == null ? f : Feed([u.toString(), 0, f.inCountry ? 1 : 0]);
+    } catch (_) {
+      return f;
+    }
+  }
 
   Future<void> _drop() async {
     _wait?.cancel();
@@ -223,7 +246,9 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
       _wait = Timer(const Duration(seconds: 40), fail);
       return;
     }
-    final v = open(feeds[i]);
+    final use = app.audioOnly ? await _ear(feeds[i]) : feeds[i];
+    if (me != _turn) return;
+    final v = open(use);
 
     _wait = Timer(patience, fail);
     try {
@@ -409,11 +434,11 @@ class Watch extends ChangeNotifier with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.paused) return;
     if (tube) pauseTube?.call();
-    if (app.leaving == Leaving.stop && !small) pause();
+    if (app.leaving == Leaving.stop && !small && !earOnly) pause();
   }
 
   void arm() => device.armWindow(
-    app.leaving == Leaving.window && phase == Phase.on && !paused && video != null,
+    app.leaving == Leaving.window && phase == Phase.on && !paused && video != null && !earOnly,
     w: video?.value.size.width.round().clamp(1, 9999) ?? 16,
     h: video?.value.size.height.round().clamp(1, 9999) ?? 9,
   );

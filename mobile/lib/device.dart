@@ -47,6 +47,11 @@ class Device {
   /// Lets the app hear answers sent to everyone on the Wi-Fi, while it looks for TVs.
   Future<void> hearAll(bool on) => _ask<void>('multicast', on);
 
+  /// Sets an alarm that shows a notification a few minutes before a show, which opens its channel when tapped.
+  Future<void> remind({required int key, required String id, required String title, required String text, required DateTime at}) =>
+      _ask<void>('remind', {'key': key, 'id': id, 'title': title, 'text': text, 'at': at.millisecondsSinceEpoch});
+  Future<void> forget(int key) => _ask<void>('forget', key);
+
   /// Reads the first picture out of a saved piece of video and writes it as a JPEG.
   Future<bool> firstPicture(String from, String to) async => await _ask<bool>('picture', {'from': from, 'to': to}) ?? false;
 }

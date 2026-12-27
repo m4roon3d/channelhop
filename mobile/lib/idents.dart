@@ -304,9 +304,10 @@ const _tile = {'News': 0, 'Business': 0, 'Music': 0, 'Faith': 2, 'Entertainment'
 
 /// A genre's pattern on its own, for tiles and page headers.
 class GenreArt extends CustomPainter {
-  factory GenreArt(String genre, [int? pick]) {
-    final g = motifs.containsKey(genre) ? genre : 'General', tint = tints[picks[g]![pick ?? _tile[g]!]], p = Pattern();
-    motifs[g]!(p, dice(seed(g) + 7), tint.a, tint.b);
+  /// [key] varies the pattern, so topics under one genre each look their own.
+  factory GenreArt(String genre, [int? pick, String? key]) {
+    final g = motifs.containsKey(genre) ? genre : 'General', tint = tints[picks[g]![(pick ?? _tile[g]!) % picks[g]!.length]], p = Pattern();
+    motifs[g]!(p, dice(seed(key ?? g) + 7), tint.a, tint.b);
     return GenreArt._(tint, p.shapes);
   }
   GenreArt._(this.tint, this.shapes);

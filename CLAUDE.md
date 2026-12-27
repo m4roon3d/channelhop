@@ -8,6 +8,7 @@ World live TV web app. Plain HTML, CSS and JavaScript, no build step. See README
 - Don't route streams through a VPN, proxy or relay. A station's country limits are its own to set.
 - The globe shows land only, no national borders.
 - Keep the `duskline:` storage fallbacks in `app.js`; earlier presets load through them.
+- The TV guide only ties listings to a channel by iptv-org id or an exact, unique name in the same country (`tools/guide_sites.py`). A channel with no listing beats one with someone else's.
 
 ## Android app
 In `mobile/` (Flutter). It follows the same rules as the site: the same channel list, drawn cards, no VPN or relay, land-only globe.

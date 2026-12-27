@@ -44,6 +44,19 @@ class HomeView extends StatelessWidget {
       () => GlobeHero(onSearch: onSearch),
       if (app.askToScan) () => ScanPrompt(onScan: onScan),
       if (app.narrowed) () => const _Narrowed(),
+      if (app.kids)
+        () => Container(
+          margin: const EdgeInsets.fromLTRB(gutter, 22, gutter, 0),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          decoration: BoxDecoration(color: Hue.glow, borderRadius: BorderRadius.circular(12)),
+          child: Row(
+            children: [
+              const IcView(Ic.lock, color: Hue.ground),
+              const SizedBox(width: 10),
+              Expanded(child: Text('Kids mode is on, so only kids’ channels show. It turns off in My dial, with the PIN.', style: type(15, w: 600, color: Hue.ground, line: 1.35))),
+            ],
+          ),
+        ),
       () => Rail('My dial', app.dial, list: 'dial', onMore: () => app.go(const Spot('mine'))),
       if (app.recent.length > 1) () => Rail('Watched lately', app.lately, list: 'lately'),
       () => Rail('Start here', app.starters, list: 'start', width: math.min(300, MediaQuery.sizeOf(context).width * .68)),
@@ -58,6 +71,8 @@ class HomeView extends StatelessWidget {
           Pairs([for (final e in langs.take(12)) LanguageRow(e.key, e.value)]),
         ],
       ),
+      () => Rail('Food and travel', app.spread(app.all.where((c) => c.topics.contains('Food') || c.topics.contains('Travel'))).take(14).toList(), list: 'Food', onMore: () => set('topic', 'Food')),
+      () => Rail('Documentaries', app.spread(app.all.where((c) => c.topics.contains('Documentary'))).take(14).toList(), list: 'Documentary', onMore: () => set('topic', 'Documentary')),
       for (final g in const ['Kids', 'Learning', 'Sport']) () => Rail(g, some(g, 14), list: g, onMore: () => set('genre', g)),
     ];
     return ListView.builder(

@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data.dart';
 import '../idents.dart';
+import '../listings.dart';
 import '../look.dart';
 import '../state.dart';
 import 'bits.dart';
+import 'guide.dart';
 
 /// Search, then every genre, language and country.
 class BrowseView extends StatefulWidget {
@@ -16,10 +18,18 @@ class BrowseView extends StatefulWidget {
 
 class _BrowseViewState extends State<BrowseView> {
   static final _text = TextEditingController();
+  String _asked = '';
+  Future<List<(String, Listing)>>? _shows;
 
   @override
   Widget build(BuildContext context) {
     final hop = Hop.of(context), q = _text.text.trim(), hits = q.isEmpty ? const <Channel>[] : hop.app.find(q);
+    // Shows on now and over the next days, for the countries of your channels
+    if (q != _asked) {
+      _asked = q;
+      final app = hop.app, lands = {app.home, for (final c in app.dial) c.country, for (final c in app.lately) c.country}.where((x) => x.isNotEmpty);
+      _shows = q.length < 3 ? null : app.listings?.find(q, lands, DateTime.now(), limit: 12);
+    }
     return SafeArea(
       bottom: false,
       child: Column(
@@ -60,23 +70,39 @@ class _BrowseViewState extends State<BrowseView> {
           Expanded(
             child: q.isEmpty
                 ? const _Shelves()
-                : hits.isEmpty
-                ? Padding(
-                    padding: const EdgeInsets.all(gutter),
-                    child: Text('Nothing matches “$q”. Try a country, a language, or part of a channel name.', style: type(17, color: Hue.soft, line: 1.45)),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    itemExtent: ChannelLine.height,
-                    itemCount: hits.length,
-                    itemBuilder: (context, i) => ChannelLine(
-                      hits[i],
-                      on: hits[i] == hop.watch.cur,
-                      onTap: () {
-                        widget.focus.unfocus();
-                        hop.play(hits[i], 'list', hits);
-                      },
-                    ),
+                : FutureBuilder<List<(String, Listing)>>(
+                    future: _shows,
+                    builder: (context, got) {
+                      final shows = [for (final (id, s) in got.data ?? const <(String, Listing)>[]) if (hop.app.by(id) case final c? when hop.app.alive(c)) (c, s)];
+                      if (hits.isEmpty && shows.isEmpty) {
+                        return Padding(
+                          padding: const EdgeInsets.all(gutter),
+                          child: Text('Nothing matches “$q”. Try a country, a language, or part of a channel name.', style: type(17, color: Hue.soft, line: 1.45)),
+                        );
+                      }
+                      return ListView.builder(
+                        padding: const EdgeInsets.only(bottom: 20),
+                        itemCount: hits.length + (shows.isEmpty ? 0 : shows.length + 1),
+                        itemBuilder: (context, i) {
+                          if (i < hits.length) {
+                            return SizedBox(
+                              height: ChannelLine.height,
+                              child: ChannelLine(
+                                hits[i],
+                                on: hits[i] == hop.watch.cur,
+                                onTap: () {
+                                  widget.focus.unfocus();
+                                  hop.play(hits[i], 'list', hits);
+                                },
+                              ),
+                            );
+                          }
+                          if (i == hits.length) return const Heading('On TV', top: 22);
+                          final (c, s) = shows[i - hits.length - 1];
+                          return ShowRow(c, s);
+                        },
+                      );
+                    },
                   ),
           ),
         ],
@@ -90,7 +116,7 @@ class _Shelves extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = Hop.of(context).app, genres = app.count((c) => c.genres), lands = app.count((c) => c.own ? const [] : [c.country]);
+    final app = Hop.of(context).app, genres = app.count((c) => c.genres), lands = app.count((c) => c.own ? const [] : [c.country]), topics = app.count((c) => c.topics);
     final langs = app.count((c) => c.langs).entries.toList()..sort((a, b) => b.value - a.value);
     final regions = <String, List<String>>{};
     for (final c in lands.keys) {
@@ -100,6 +126,10 @@ class _Shelves extends StatelessWidget {
     final rows = <Widget Function()>[
       () => const Heading('Genres', top: 8),
       () => Pairs(gap: 10, line: 10, [for (final g in genreNames) if (genres[g] != null) _GenreTile(g, genres[g]!)]),
+      if (topics.isNotEmpty) ...[
+        () => const Heading('Topics'),
+        () => Pairs(gap: 10, line: 10, [for (final t in topicParents.keys) if (topics[t] != null) _GenreTile(t, topics[t]!, topic: true)]),
+      ],
       () => const Heading('Languages'),
       for (var i = 0; i < langs.length; i += 2) () => Pairs([for (final e in langs.skip(i).take(2)) LanguageRow(e.key, e.value, size: 20)]),
       () => const Heading('Countries'),
@@ -121,19 +151,22 @@ class _Shelves extends StatelessWidget {
 }
 
 class _GenreTile extends StatelessWidget {
-  const _GenreTile(this.genre, this.count);
+  const _GenreTile(this.genre, this.count, {this.topic = false});
   final String genre;
   final int count;
 
+  /// A topic, like Food, drawn in its genre's pattern.
+  final bool topic;
+
   @override
   Widget build(BuildContext context) {
-    final art = GenreArt(genre);
+    final art = topic ? GenreArt(topicParents[genre] ?? 'General', topicParents.keys.toList().indexOf(genre) + 1, genre) : GenreArt(genre);
     return Semantics(
       button: true,
       label: '$genre, $count channels',
       excludeSemantics: true,
       child: Press(
-        onTap: () => Hop.of(context).app.go(Spot('set', {'genre': genre})),
+        onTap: () => Hop.of(context).app.go(Spot('set', {topic ? 'topic' : 'genre': genre})),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(9),
           child: CustomPaint(
@@ -231,7 +264,9 @@ class SetView extends StatelessWidget {
     final app = Hop.of(context).app, main = filters.keys.first, v = filters[main]!, found = app.matching(filters), list = app.spread(found);
     final genres = app.count((c) => c.genres.where((g) => g != 'General'), found).entries.toList()..sort((a, b) => b.value - a.value);
     final part = main == 'time' ? partsOfDay.firstWhere((p) => p.key == v) : null;
-    final art = GenreArt(main == 'genre' ? v : genres.firstOrNull?.key ?? 'General', main == 'genre' ? null : 0);
+    final art = main == 'topic'
+        ? GenreArt(topicParents[v] ?? 'General', topicParents.keys.toList().indexOf(v) + 1, v)
+        : GenreArt(main == 'genre' ? v : genres.firstOrNull?.key ?? 'General', main == 'genre' ? null : 0);
     final ink = part == null ? art.tint.letters : Color(part.ink), own = main == 'lang' ? app.world.native[v]?.$1 : null, title = own ?? app.label(main, v);
     final places = {for (final c in found) c.country}.length, named = own != null && fold(own) != fold(app.tongue(v)) ? '${app.tongue(v)}, ' : '';
     final say = found.isEmpty

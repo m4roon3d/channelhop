@@ -14,6 +14,7 @@ Usage: build_catalogue.py [cache_dir] [out.json]
 """
 import collections, concurrent.futures, csv, io, json, os, re, sys, urllib.request
 from urllib.parse import urlparse
+from topics import PARENT, genre_from_name, topics
 
 CACHE = sys.argv[1] if len(sys.argv) > 1 else None
 OUT = sys.argv[2] if len(sys.argv) > 2 else "channels.json"
@@ -224,6 +225,10 @@ def main():
         if len(genres) > 1 and "General" in genres:
             genres.remove("General")
         name = ch["name"]
+        # Finer topics, like Food or Travel, and a broad genre from the name for "general" channels
+        fine = topics(ch["categories"].split(";"), name)
+        if genres == ["General"]:
+            genres = [genre_from_name(name) or (PARENT[fine[0]] if fine else "General")]
         if many[cid] > 1 and langs:
             label = lang_name.get(langs[0], langs[0]).split(" (")[0]
             if label.lower() not in name.lower():
@@ -235,7 +240,7 @@ def main():
         out.append(dict(
             id=cid if many[cid] == 1 else f"{cid}~{'-'.join(langs)}",
             n=name, c="GB" if ch["country"] == "UK" else ch["country"], l=list(langs), g=genres, z=tz,
-            w=ch["website"], s=[s[:3] for s in streams], v=streams[0][3]))
+            w=ch["website"], s=[s[:3] for s in streams], v=streams[0][3], **({"t": fine} if fine else {})))
     out.sort(key=lambda r: r["n"].casefold())
     used_l = {l for r in out for l in r["l"]}
     used_c = {r["c"] for r in out}

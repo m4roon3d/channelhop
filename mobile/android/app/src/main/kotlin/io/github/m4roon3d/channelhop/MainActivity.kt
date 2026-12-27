@@ -31,7 +31,8 @@ import java.util.concurrent.Executors
 
 /**
  * The few things channelhop needs from Android itself: the small window, which country and time zone
- * the phone is in, whether the connection is metered, and the first picture out of a piece of video.
+ * the phone is in, whether the connection is metered, the first picture out of a piece of video,
+ * and alarms for show reminders (Reminders.kt).
  */
 class MainActivity : AudioServiceActivity() {
     private var channel: MethodChannel? = null
@@ -98,6 +99,22 @@ class MainActivity : AudioServiceActivity() {
                         result.success(null)
                     }
                     "shrink" -> result.success(shrink())
+                    "remind" -> {
+                        askOnce()
+                        Reminders.set(
+                            applicationContext,
+                            call.argument<Int>("key")!!,
+                            call.argument<String>("id")!!,
+                            call.argument<String>("title")!!,
+                            call.argument<String>("text")!!,
+                            call.argument<Number>("at")!!.toLong(),
+                        )
+                        result.success(null)
+                    }
+                    "forget" -> {
+                        Reminders.clear(applicationContext, (call.arguments as Number).toInt())
+                        result.success(null)
+                    }
                     "multicast" -> {
                         // Lets the app hear TVs answering everyone on the Wi-Fi while it looks for them
                         try {

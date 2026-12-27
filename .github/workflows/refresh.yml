@@ -17,11 +17,18 @@ jobs:
         run: python tools/build_catalogue.py "" fresh.json && mv fresh.json channels.json || echo "kept old catalogue"
       - name: Test every stream
         run: python tools/check_streams.py channels.json || echo "kept old test results"
-      - name: Now and next, from open TV guides
+      - name: TV guide, as last grabbed by the "TV guide" workflow
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with: { ref: guide-data, path: gd }
+      - run: mkdir site && cp index.html check.html tube.html youtube.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/
+      - name: Cut what's on now, or build a small guide if there is none yet
         run: |
-          curl -fsSL --retry 2 -o guide.json https://m4roon3d.github.io/channelhop/guide.json || true
-          python tools/build_guide.py channels.json guide.json || echo "kept the last guide"
-      - run: mkdir site && cp index.html check.html tube.html youtube.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/ && (cp guide.json site/ || true)
+          if [ -f gd/guide/index.json ]; then
+            cp -r gd/guide site/ && (python tools/guide_now.py gd/guide site/guide.json || cp gd/guide.json site/ || true)
+          else
+            python tools/build_guide.py channels.json site || echo "no guide this time"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: go

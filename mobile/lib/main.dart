@@ -11,6 +11,7 @@ import 'package:timezone/data/latest_all.dart' as zones;
 
 import 'data.dart';
 import 'device.dart';
+import 'listings.dart';
 import 'pictures.dart';
 import 'state.dart';
 import 'update.dart';
@@ -44,6 +45,13 @@ Future<void> main() async {
   await pictures.open();
   final watch = Watch(app, device, pictures);
   final updater = Updater(app, watch, saved, File('${files.path}/guide.json'));
+  app.listings = Listings(Directory('${cache.path}/guide'));
+  updater.full = app.listings;
+  // Show reminders are alarms on the phone, which tap through to the channel
+  app.alarm = (r, on) => on
+      ? device.remind(key: r.key, id: r.id, title: r.title, text: 'On ${r.channel} at ${_clock(r.start)}', at: r.start).ignore()
+      : device.forget(r.key).ignore();
+  app.rearm();
   void open(String id) {
     final c = app.by(id);
     if (c == null) return;
@@ -71,4 +79,11 @@ Future<void> main() async {
   if (watch.cur != null) watch.remote!.show(watch);
   unawaited(updater.channels());
   unawaited(updater.guide());
+}
+
+/// A show's start as this phone shows times, for its reminder.
+String _clock(DateTime t) {
+  final l = t.toLocal(), m = '${l.minute}'.padLeft(2, '0');
+  if (MediaQueryData.fromView(WidgetsBinding.instance.platformDispatcher.views.first).alwaysUse24HourFormat) return '${l.hour}:$m';
+  return '${l.hour % 12 == 0 ? 12 : l.hour % 12}:$m ${l.hour < 12 ? 'AM' : 'PM'}';
 }
