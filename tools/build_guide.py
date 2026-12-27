@@ -16,8 +16,9 @@ Writes, into OUTDIR:
   guide/DAY/CC.json      one UTC day for one country: {"ch": {id: [[start, length, title,
                          episode, category], ...]}}, start in minutes since 1970, empty
                          fields dropped from the end
-  guide/DAY/CC.more.json the descriptions for the same shows, in the same order:
-                         {"ch": {id: ["...", ...]}}, loaded only when a show is opened
+  guide/DAY/CC.more.K.json the descriptions for the same shows, in the same order:
+                         {"ch": {id: ["...", ...]}}, loaded only when a show is opened. K is
+                         bucket(id), so one file holds an eighth of a country's channels
 Usage:
   build_guide.py [channels.json] [OUTDIR] [plan.json] [grabbed.xml ...]"""
 import collections, csv, datetime, gzip, io, json, os, re, shutil, sys, urllib.request
@@ -72,6 +73,14 @@ def when(s):
     z = m[3] or "+0000"
     off = (int(z[1:3]) * 60 + int(z[3:5])) * (1 if z[0] == "+" else -1)
     return int(t.replace(tzinfo=datetime.timezone.utc).timestamp() // 60) - off
+
+
+MORE = 8
+
+
+def bucket(cid):
+    """Which of the MORE description files holds a channel: the sum of its id's character codes."""
+    return sum(ord(ch) for ch in cid) % MORE
 
 
 def clip(s, n):
@@ -193,6 +202,12 @@ def main():
                 used[s] += 1
                 break
 
+    # How each guide site did: channels asked of it, and how many it gave shows for
+    asked = collections.Counter(s for v in plan.values() for s, _ in v)
+    if asked:
+        print("site: answered/asked")
+        for s, n in asked.most_common():
+            print(f"  {s}: {sum(1 for b, v in plan.items() if any(x == s for x, _ in v) and any(cid.partition('~')[0] == b for cid in got.get(s, {})))}/{n}")
     total = collections.Counter(c["c"] for c in cat if not c.get("own") and c["s"])
     have = collections.Counter(country[cid] for cid in ch)
     india = f", India {have['IN']} of {total['IN']}" if total["IN"] else ""
@@ -230,12 +245,14 @@ def main():
             continue
         os.makedirs(os.path.join(root, name), exist_ok=True)
         for cc in by_cc:
-            for suffix, body in (("", by_cc[cc]), (".more", more[cc])):
-                with open(os.path.join(root, name, cc + suffix + ".json"), "w", encoding="utf8") as fh:
-                    json.dump({"ch": body}, fh, ensure_ascii=False, separators=(",", ":"))
+            parts = [("", by_cc[cc])] + [(f".more.{k}", {i: v for i, v in more[cc].items() if bucket(i) == k}) for k in range(MORE)]
+            for suffix, body in parts:
+                if body:
+                    with open(os.path.join(root, name, cc + suffix + ".json"), "w", encoding="utf8") as fh:
+                        json.dump({"ch": body}, fh, ensure_ascii=False, separators=(",", ":"))
         days.append(name)
     with open(os.path.join(root, "index.json"), "w", encoding="utf8") as fh:
-        json.dump({"at": now, "days": days, "from": dict(used), "n": len(ch),
+        json.dump({"at": now, "days": days, "from": dict(used), "n": len(ch), "more": MORE,
                    "cover": {cc: [have[cc], total[cc]] for cc in sorted(have, key=lambda c: -have[c])}},
                   fh, ensure_ascii=False, separators=(",", ":"))
 

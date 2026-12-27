@@ -5,6 +5,8 @@ const HLS='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
 const TOUR=[['ArirangTV.kr~eng-kor','Seoul',37.6,127],['NHKWorldJapan.jp','Tokyo',35.7,139.7],['ABCNews.au','Sydney',-33.9,151.2],['MCOTHD.th','Bangkok',13.8,100.5],['TVRI.id~ind','Jakarta',-6.2,106.8],['AsianetSuvarnaNews.in','Bengaluru',13,77.6],['NDTV24x7.in','New Delhi',28.6,77.2],['DunyaNews.pk','Lahore',31.5,74.3],['SkyNewsArabia.ae','Abu Dhabi',24.5,54.4],['AlJazeera.qa~eng','Doha',25.3,51.5],['KamemeTV.ke','Nairobi',-1.3,36.8],['TRTWorld.tr','Istanbul',41,29],['YleTV1.fi','Helsinki',60.2,24.9],['DW.de~eng','Berlin',52.5,13.4],['RaiNews24.it','Rome',41.9,12.5],['France24.fr~eng','Paris',48.9,2.3],['24Horas.es','Madrid',40.4,-3.7],['TVCultura.br','São Paulo',-23.5,-46.6],['BloombergTV.us','New York',40.7,-74],['CityNewsToronto.ca','Toronto',43.7,-79.4],['Capital21.mx','Mexico City',19.4,-99.1]];
 const START=['France24.fr~eng','AlJazeera.qa~eng','NHKWorldJapan.jp','DW.de~eng','AsianetSuvarnaNews.in','NDTV24x7.in','RedBullTV.at','ArirangTV.kr~eng-kor','RadioItaliaTV.it','ABCNews.au','TRTWorld.tr','YleTV1.fi'];
 const GENRES=['News','Entertainment','Film and series','Music','Sport','Kids','Learning','Culture','Lifestyle','Business','Parliament','Faith','Shopping','General'];
+// Finer topics within the genres, each under one genre (tools/topics.py names them)
+const TOPICS={Food:'Lifestyle',Travel:'Lifestyle','Home and garden':'Lifestyle','Health and fitness':'Lifestyle',Fashion:'Lifestyle',Relax:'Lifestyle',Comedy:'Entertainment',Gaming:'Entertainment',Films:'Film and series',Series:'Film and series',Classics:'Film and series',Documentary:'Learning','Science and tech':'Learning',Nature:'Learning',History:'Learning',Weather:'News',Football:'Sport',Cricket:'Sport',Motoring:'Sport',Outdoors:'Sport',Cartoons:'Kids',Family:'Kids'};
 const TIMES=[['morning','Breakfast',5,11,'#ffc3a0','#e88d7a','#fff2dc','#3a1020','#3a1020','56px'],['midday','Daytime',11,17,'#8fd0ff','#2f7fd0','#fffbe2','#0c1840','#fff','32px'],['evening','Evening',17,22,'#f0708a','#6a2a6e','#ffd0a8','#fff','#fff','60px'],['late','Late night',22,29,'#16245c','#0a1236','#e9edff','#fff','#c9d4ff','32px']];
 let head={langs:{},countries:{}},world={zones:{},native:{},land:[]},all=[],by=new Map,list=[],cur=null,hls=null,blocked=false,wait=0,turn=0,sleep=0,sleepT=0,shown=60,f={},view='home',globe=null,stop=0,paused=false,tourT=0,shelfList='start',homeland='';
 // The old key is the app's first name, kept so earlier presets still load
@@ -20,7 +22,8 @@ const hr=c=>+(clock[c.z]||'12').slice(0,2),land=c=>c.own?'Your playlist':head.co
 let scan=load('channelhop:scan',null);if(scan&&Date.now()-scan.at>Scan.DAYS*864e5)scan=null;
 let gone=new Set(scan?.no);const off1=new Set(load('channelhop:blocked',[])),miss=load('channelhop:miss',{});
 const good=(c,s)=>isYT(s)?!off1.has(c.id):s[3]===1||s[3]===undefined&&!s[2]||c.c==homeland&&(s[3]===3||s[3]===undefined);
-const alive=c=>{if(!c.s.length||c.own)return true;if(Date.now()-(miss[c.id]||0)<864e5)return false;
+const kid=c=>c.g.includes('Kids'),kidsOn=()=>!!my.kids?.on;
+const alive=c=>{if(kidsOn()&&!kid(c))return false;if(!c.s.length||c.own)return true;if(Date.now()-(miss[c.id]||0)<864e5)return false;
  if(scan?.ok[c.id])return true;if(gone.has(c.id))return c.s.some(s=>isYT(s)&&good(c,s));return c.s.some(s=>good(c,s))};
 // On air, but only for viewers in its own country
 const locked=c=>!alive(c)&&c.c!=homeland&&c.s.some(s=>s[2]||s[3]===3),local=c=>c.s.length>0&&c.s.every(s=>s[2]);
@@ -83,33 +86,36 @@ function home(){
  +rail('News',g('News').slice(0,18),{kind:'rows',href:'genre-news',row:line,key:'News'})+rail('Music',g('Music').slice(0,14),{href:'genre-music',key:'Music'})
  +rail('Film and series',g('Film and series').slice(0,14),{href:'genre-film-and-series',key:'Film and series'})
  +`<section class="rail"><div><h2>In your language</h2><a href="#browse">All languages</a></div><div class="tongues">${L.slice(0,12).map(tone).join('')}</div></section>`
+ +rail('Food and travel',spread(all.filter(c=>c.t?.some(x=>x=='Food'||x=='Travel'))).slice(0,14),{href:'topic-food',key:'Food'})+rail('Documentaries',spread(all.filter(c=>c.t?.includes('Documentary'))).slice(0,14),{href:'topic-documentary',key:'Documentary'})
  +rail('Kids',g('Kids').slice(0,14),{href:'genre-kids',key:'Kids'})+rail('Learning',g('Learning').slice(0,14),{href:'genre-learning',key:'Learning'})+rail('Sport',g('Sport').slice(0,14),{href:'genre-sport',key:'Sport'});
  watch($('rails'))}
 const tone=([l,n])=>`<a href="#lang-${l}"><b lang="${esc(world.native[l]?.[1]||'')}">${esc(world.native[l]?.[0]||tongue(l))}</b><small>${n}</small></a>`;
 const inTime=(c,k)=>{const t=TIMES.find(x=>x[0]==k),h=hr(c);return(h>=t[2]&&h<t[3])||(h+24>=t[2]&&h+24<t[3])};
 
 // ---- guide ----
-const LISTS=()=>[...(my.saved.length?[['dial','My dial']]:[]),['start','Start here'],...(homeland?[['home',head.countries[homeland][0]]]:[]),...(list.length&&!list.key?[['list','Your last list']]:[]),...GENRES.map(g=>[g,g])];
-const listOf=k=>k=='dial'?dials():k=='start'?starters():k=='home'?all.filter(c=>c.c==homeland&&alive(c)):k=='list'?list:all.filter(c=>alive(c)&&c.g.includes(k)).sort((a,b)=>local(a)-local(b)||a.no-b.no);
+const LISTS=()=>[...(my.saved.length?[['dial','My dial']]:[]),['start','Start here'],...(homeland?[['home',head.countries[homeland][0]]]:[]),...(list.length&&!list.key?[['list','Your last list']]:[]),...GENRES.map(g=>[g,g]),...Object.keys(TOPICS).filter(t=>all.filter(c=>alive(c)&&c.t?.includes(t)).length>=6).map(t=>[t,t])];
+const listOf=k=>k=='dial'?dials():k=='start'?starters():k=='home'?all.filter(c=>c.c==homeland&&alive(c)):k=='list'?list:k in TOPICS?all.filter(c=>alive(c)&&c.t?.includes(k)).sort((a,b)=>local(a)-local(b)||a.no-b.no):all.filter(c=>alive(c)&&c.g.includes(k)).sort((a,b)=>local(a)-local(b)||a.no-b.no);
 let depth=70;
 function guide(){const ls=LISTS();if(!ls.some(l=>l[0]==shelfList))shelfList=ls[0][0];const s=$('strip'),x=s.scrollLeft;s.innerHTML=ls.map(l=>`<button role="tab" data-g="${esc(l[0])}" aria-selected="${l[0]==shelfList}">${esc(l[1])}</button>`).join('');s.scrollLeft=x;
  const a=listOf(shelfList);$('guide').innerHTML=a.slice(0,depth).map(line).join('')+(a.length>depth?'<button class="btn" id="deep" style="margin:16px auto;display:block">Show more</button>':'');if($('deep'))$('deep').onclick=()=>{depth+=100;guide()}}
 
 // ---- browse and sets ----
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),key=c=>c.k??=norm([c.n,land(c),...langs(c),...c.l.map(l=>world.native[l]?.[0]||''),...c.g].join(' '));
-const art=(g,i=0)=>{const p=PAL[PICK[g][i]],r=rng(seed(g)+7);return[p,`<svg class="art" viewBox="0 0 160 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${MOTIF[g](r,p[1],p[2])}</svg>`]};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),key=c=>c.k??=norm([c.n,land(c),...langs(c),...c.l.map(l=>world.native[l]?.[0]||''),...c.g,...(c.t||[])].join(' '));
+const art=(g,i=0,k=g)=>{const p=PAL[PICK[g][i%PICK[g].length]],r=rng(seed(k)+7);return[p,`<svg class="art" viewBox="0 0 160 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${MOTIF[g](r,p[1],p[2])}</svg>`]};
 const GI={News:0,Business:0,Music:0,Faith:2,Entertainment:0,Learning:0,Parliament:0,'Film and series':3,Kids:0,Sport:0,Culture:1,Lifestyle:1,Shopping:1,General:7};
 function browse(){
- const q=norm($('q').value.trim());
+ const raw=$('q').value.trim(),q=norm(raw);
+ if(raw.length>=3){clearTimeout(browse.t);browse.t=setTimeout(()=>findShows(raw,myLands(),12).then(r=>{if($('q').value.trim()!==raw||!r.length||view!='browse')return;found1=r;$('shelf').insertAdjacentHTML('beforeend',`<h2>On TV</h2><div class="shows">${r.map(showRow).join('')}</div>`)}),300)}
  if(q){const w=q.split(/\s+/),r=all.filter(c=>alive(c)&&w.every(x=>key(c).includes(x))).sort((a,b)=>norm(b.n).startsWith(q)-norm(a.n).startsWith(q)||local(a)-local(b));list=r;$('shelf').innerHTML=r.length?`<h2>${many1(r.length)}</h2><div class="guide" data-list="list">${r.slice(0,80).map(line).join('')}</div>`:`<p class="none">Nothing matches “${esc($('q').value)}”. Try a country, a language, or part of a channel name.</p>`;return}
  const n=count(c=>c.g),cc=count(c=>c.own?[]:[c.c]),reg={};Object.keys(cc).forEach(c=>(reg[head.countries[c][1]]??=[]).push(c));const L=Object.entries(count(c=>c.l)).sort((a,b)=>b[1]-a[1]);
  $('shelf').innerHTML=`<h2>Genres</h2><div class="gen">${GENRES.filter(g=>n[g]).map(g=>{const[p,s]=art(g,GI[g]);return`<a href="#genre-${slug(g)}" style="background:${p[0]};color:${p[3]}">${s}<b>${g}</b><span>${n[g]}</span></a>`}).join('')}</div>
+ ${(()=>{const t=count(c=>c.t||[]),k=Object.keys(TOPICS).filter(x=>t[x]);return k.length?`<h2>Topics</h2><div class="gen tops">${k.map((x,i)=>{const[p,s]=art(TOPICS[x],i+1,x);return`<a href="#topic-${slug(x)}" style="background:${p[0]};color:${p[3]}">${s}<b>${esc(x)}</b><span>${t[x]}</span></a>`}).join('')}</div>`:''})()}
  <h2>Languages</h2><div class="tongues all">${L.map(tone).join('')}</div><h2>Countries</h2><div class="lands">${Object.keys(reg).sort((a,b)=>reg[b].length-reg[a].length).map(r=>`<h3>${r}</h3>`+reg[r].sort((a,b)=>head.countries[a][0].localeCompare(head.countries[b][0])).map(c=>`<a href="#country-${c.toLowerCase()}"><span class="fan">${all.filter(x=>x.c==c&&alive(x)).slice(0,3).map(x=>pic(x)).join('')}</span><span>${esc(head.countries[c][0])}</span><small>${cc[c]}</small></a>`).join('')).join('')}</div>`}
-const TESTS={genre:v=>c=>slug2.g[v]&&c.g.includes(slug2.g[v]),country:v=>c=>c.c.toLowerCase()==v,lang:v=>c=>c.l.includes(v),time:v=>c=>inTime(c,v)},slug2={g:Object.fromEntries(GENRES.map(g=>[slug(g),g]))};
-const label=(k,v)=>k=='genre'?slug2.g[v]:k=='country'?head.countries[v.toUpperCase()]?.[0]:k=='lang'?tongue(v):TIMES.find(t=>t[0]==v)?.[1];
+const TESTS={topic:v=>c=>!!slug2.t[v]&&!!c.t?.includes(slug2.t[v]),genre:v=>c=>slug2.g[v]&&c.g.includes(slug2.g[v]),country:v=>c=>c.c.toLowerCase()==v,lang:v=>c=>c.l.includes(v),time:v=>c=>inTime(c,v)},slug2={g:Object.fromEntries(GENRES.map(g=>[slug(g),g])),t:Object.fromEntries(Object.keys(TOPICS).map(t=>[slug(t),t]))};
+const label=(k,v)=>k=='topic'?slug2.t[v]:k=='genre'?slug2.g[v]:k=='country'?head.countries[v.toUpperCase()]?.[0]:k=='lang'?tongue(v):TIMES.find(t=>t[0]==v)?.[1];
 function setPage(){
  const ks=Object.keys(f),r=all.filter(c=>alive(c)&&ks.every(k=>TESTS[k](f[k])(c)));list=spread(r);const main=ks[0],v=f[main];
- const g=main=='genre'?slug2.g[v]:Object.entries(count(c=>c.g,r)).filter(x=>x[0]!='General').sort((a,b)=>b[1]-a[1])[0]?.[0]||'General';let[p,s]=art(g in MOTIF?g:'General',main=='genre'?GI[g]:0);
+ const g=main=='genre'?slug2.g[v]:main=='topic'?TOPICS[slug2.t[v]]:Object.entries(count(c=>c.g,r)).filter(x=>x[0]!='General').sort((a,b)=>b[1]-a[1])[0]?.[0]||'General';let[p,s]=main=='topic'&&slug2.t[v]?art(g,Object.keys(TOPICS).indexOf(slug2.t[v])+1,slug2.t[v]):art(g in MOTIF?g:'General',main=='genre'?GI[g]:0);
  let t=label(main,v),lang='',st=`background:${p[0]};color:${p[3]}`;if(main=='lang'&&world.native[v]){t=world.native[v][0];lang=world.native[v][1]}
  if(main=='time'){const x=TIMES.find(x=>x[0]==v);st=`background:linear-gradient(${x[4]},${x[4]} 72%,${x[5]} 72%);color:${x[7]}`;s=''}
  const where=Object.keys(count(c=>[c.c],r)).length,say=main=='lang'&&norm(t)!=norm(tongue(v))?tongue(v)+', ':'';
@@ -127,7 +133,7 @@ $('chips').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)ret
 let editing=false;
 function mine(){const d=dials();$('edit').hidden=!d.length;$('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
  $('dial').innerHTML=(d.length?`<div class="pre${editing?' ed':''}" data-list="dial">${d.map((c,i)=>`<div><span class="n">${i+1}</span>${card(c)}<div class="mv"><button data-mv="-1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} earlier">${ic('prev')}</button><button data-mv="0" data-i="${esc(c.id)}" aria-label="Remove ${esc(c.n)}">${ic('x')}</button><button data-mv="1" data-i="${esc(c.id)}" aria-label="Move ${esc(c.n)} later">${ic('next')}</button></div></div>`).join('')}</div>`:`<div class="zero"><h2>No presets yet</h2><p>Save a channel while you watch it and it takes the next number here. On a keyboard, typing that number tunes to it.</p><button class="btn hot" id="s12">Fill with 12 to start</button></div>`)+rail('Watched lately',my.recent.map(i=>by.get(i)).filter(Boolean),{key:'recent'});
- if($('s12'))$('s12').onclick=()=>{my.saved=starters().map(c=>c.id);keep();mine()};$('pics').checked=my.pics;
+ if($('s12'))$('s12').onclick=()=>{my.saved=starters().map(c=>c.id);keep();mine()};$('pics').checked=my.pics;kidsMark();remSay();
  const nt=all.filter(c=>c.s.some(isYT)).length;$('sat').textContent=scan?`Last scanned ${new Date(scan.at).toLocaleDateString(undefined,{day:'numeric',month:'long'})}. ${Object.keys(scan.ok).length} answered from here.`:'Not scanned on this device yet.';$('about').textContent=`iptv-org, an open community list, had ${(head.seen||0).toLocaleString()} links. channelhop keeps the channels whose stream comes from the broadcaster’s own servers, ${(head.kept||0).toLocaleString()} in all. ${nt?nt+' of them can play through the broadcaster’s official YouTube live stream. ':''} ${head.checked?'Last tested '+head.checked+'.':'They haven’t been tested yet, so some will be off air.'}`}
 
 // ---- player ----
@@ -169,7 +175,7 @@ function halt(){clearTimeout(wait);yt?.stop();yt=null;$('player').classList.remo
 let from='home';const shrink=()=>location.hash=from;
 let hop=0,hops=0,why='';
 function play(c,go=true,dir=0){hop=dir;why='';
- if(!c)return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
+ if(!c||kidsOn()&&!kid(c))return;if(cur&&cur!=c){const u=grab(V);if(u)hang(cur,u)}cur=c;$('player').hidden=false;B.classList.add('playing');
  my.recent=[c.id,...my.recent.filter(i=>i!=c.id)].slice(0,14);keep();
  $('pn').textContent=c.n;listing(c);$('pm').textContent=c.own?'From your playlist':`${land(c)}, ${clock[c.z]} there now. ${langs(c).slice(0,3).join(', ')}.${local(c)&&c.c!=homeland&&!scan?.ok[c.id]?' Usually plays only inside the country.':''}`;
  $('osd').textContent=`${num(c)}  ${c.n}`;$('osd').classList.add('on');clearTimeout(play.o);play.o=setTimeout(()=>$('osd').classList.remove('on'),2600);
@@ -177,7 +183,7 @@ function play(c,go=true,dir=0){hop=dir;why='';
  const fit=s=>(scan?.ok[c.id]==s[0])*4+(s[3]===1)*2+(isYT(s)?1:0);c.s=[...c.s].sort((a,b)=>fit(b)-fit(a));glow(palOf(c));mark();lit();
  if('mediaSession'in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:c.n,artist:land(c)});try{navigator.mediaSession.setActionHandler('nexttrack',()=>zap(1));navigator.mediaSession.setActionHandler('previoustrack',()=>zap(-1))}catch{}}
  $('near').innerHTML=c.own?'':rail('More from '+land(c),all.filter(x=>x.c==c.c&&x!=c&&alive(x)).sort((a,b)=>local(a)-local(b)).slice(0,14),{href:'country-'+c.c.toLowerCase(),key:'recent'});
- if(go&&view!='live')location.hash='live';tune(0);poke()}
+ if(go&&view!='live')location.hash='live';tune(0);poke();earMark()}
 const lit=()=>document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l.dataset.id==cur?.id));
 function lost(c,me,tube){
  if(blocked)return slate('Outside video is switched off in this preview. Open channelhop.html in Chrome to watch.');
@@ -201,7 +207,7 @@ async function tune(i){
  try{await lib()}catch{}if(me!=turn)return;
  if(/\.(mp4|webm)(\?|$)/.test(s[0])||!(window.Hls&&Hls.isSupported())){V.onerror=fail;V.src=s[0];go();return}
  hls=new Hls({manifestLoadingMaxRetry:0,levelLoadingMaxRetry:1,startLevel:-1,abrEwmaDefaultEstimate:1.2e6});let fixed=0;
- hls.on(Hls.Events.ERROR,(_,d)=>{if([401,403,451].includes(d.response?.code))why='refused';if(!d.fatal||me!=turn)return;if(d.type=='mediaError'&&!fixed++)hls.recoverMediaError();else fail()});hls.on(Hls.Events.MANIFEST_PARSED,go);hls.loadSource(s[0]);hls.attachMedia(V)}
+ hls.on(Hls.Events.ERROR,(_,d)=>{if([401,403,451].includes(d.response?.code))why='refused';if(!d.fatal||me!=turn)return;if(d.type=='mediaError'&&!fixed++)hls.recoverMediaError();else fail()});hls.on(Hls.Events.MANIFEST_PARSED,()=>{earOnly();go()});hls.loadSource(s[0]);hls.attachMedia(V)}
 function zap(d,auto){if(!auto)hops=0;const on=c=>c==cur||alive(c);let a=(list.length>1&&list.includes(cur)?list:listOf(shelfList)).filter(on);if(!a.includes(cur)||a.length<2)a=all.filter(on);play(a[(a.indexOf(cur)+d+a.length)%a.length],true,d);document.querySelector('#live .line.on')?.scrollIntoView({block:'nearest'})}
 function off(){turn++;halt();if(tv)cast.framework.CastContext.getInstance().endCurrentSession(true);cur=null;$('player').hidden=true;B.classList.remove('playing');lit();if(view=='live')guide()}
 const mark=()=>{const on=my.saved.includes(cur.id);$('save').setAttribute('aria-pressed',on);$('save').lastChild.textContent=on?'Preset '+(my.saved.indexOf(cur.id)+1):'Save'};
@@ -266,13 +272,132 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
  if(/^\d$/.test(e.key)){digits+=e.key;$('osd').textContent=digits;$('osd').classList.add('on');clearTimeout(dt);dt=setTimeout(()=>{const n=+digits;digits='';play(n<=my.saved.length?by.get(my.saved[n-1]):all.find(c=>c.no==n))},900)}
  if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')yt?yt.toggleMute():V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
 function route(){
- const h=location.hash.slice(1)||'home',m=h.match(/^(genre|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','browse','set','mine'].includes(v))v='home';
- view=v;B.dataset.view=v;for(const s of['home','live','browse','set','mine'])$(s).hidden=s!=v;
- const tabs={home:'#home',live:'#live',browse:'#browse',set:'#browse',mine:'#mine'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const h=location.hash.slice(1)||'home',m=h.match(/^(genre|topic|country|lang|time)-(.+)$/);let v=m?'set':({now:'home',dial:'mine'}[h]||h);if(!['home','live','tv','browse','set','mine','multi'].includes(v))v='home';if(view=='multi'&&v!='multi')mvStop();
+ view=v;B.dataset.view=v;for(const s of['home','live','tv','browse','set','mine','multi'])$(s).hidden=s!=v;
+ const tabs={home:'#home',live:'#live',tv:'#tv',browse:'#browse',set:'#browse',mine:'#mine',multi:'#live'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  scrollTo(0,0);if(v!='live')from=h;
- if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='home'){prompt1();home();fit();hero(stop,0)}
+ if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='tv')tvView();if(v=='multi')mvShow();if(v=='home'){prompt1();home();fit();hero(stop,0)}
  if(v=='live'){if(!cur){const c=by.get(my.recent[0])||starters()[0];if(!list.length)list=Object.assign([...listOf(shelfList)],{key:shelfList});play(c,false)}guide();document.querySelector('#strip [aria-selected=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(wide())document.querySelector('.line.on')?.scrollIntoView({block:'center'});scrollTo(0,0)}}
 addEventListener('hashchange',route);addEventListener('resize',()=>{fit();wire()});
+
+// ---- the full guide: several days of shows, a file per day and country (tools/build_guide.py) ----
+const GD={idx:undefined,f:{}};
+const gIndex=()=>GD.idx!==undefined?Promise.resolve(GD.idx):(GD.p??=fetch('guide/index.json').then(r=>r.ok?r.json():null).catch(()=>null).then(x=>GD.idx=x));
+// Descriptions are apart, in one of a few files per country and day, picked by the channel id
+const bucket=id=>[...id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%(GD.idx?.more||8);
+const gFile=(day,cc,more)=>{const k=`${day}/${cc}${more!=null?'.more.'+more:''}`;return GD.f[k]??=fetch(`guide/${k}.json`).then(r=>r.ok?r.json():{ch:{}}).catch(()=>({ch:{}}))};
+const nowM=()=>Date.now()/6e4,dayStart=d=>{const t=new Date(d);t.setHours(0,0,0,0);return t};
+// The UTC days whose files hold a local day's shows
+const utcDays=(a,b)=>{const o=[];for(let t=Math.floor(a/1440)*1440;t<b;t+=1440)o.push(new Date(t*6e4).toISOString().slice(0,10));return o};
+async function shows(cs,a,b){const idx=await gIndex();if(!idx)return{};const days=utcDays(a,b).filter(d=>idx.days.includes(d)),ccs=[...new Set(cs.map(c=>c.c))],m={};
+ const files=await Promise.all(days.flatMap(d=>ccs.map(cc=>gFile(d,cc).then(f=>[d,f]))));
+ for(const c of cs)for(const[d,f]of files){const l=f.ch[c.id];if(!l)continue;const x=m[c.id]??={};l.forEach((p,i)=>{if(p[0]+p[1]>a&&p[0]<b&&!x[p[0]])x[p[0]]=full(p,d,i)})}
+ return Object.fromEntries(Object.entries(m).map(([k,v])=>[k,Object.values(v).sort((x,y)=>x[0]-y[0])]))}
+// A show: start, length, title, episode, kind, and where its description is: day file and place in it
+const full=(p,d,i)=>[p[0],p[1],p[2],p[3]||'',p[4]||'',d,i];
+const when=m=>new Date(m*6e4),clockOf=m=>when(m).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const dayName=m=>{const d=dayStart(when(m)),t=dayStart(new Date),n=Math.round((d-t)/864e5);return n==0?'Today':n==1?'Tomorrow':n==-1?'Yesterday':d.toLocaleDateString([],{weekday:'long'})};
+let tvDay=0,tvWho='',tvRows=[],tvAt=0,tvData={};const PX=4,RH=64;
+function tvChoices(idx){const o=[];if(dials().some(c=>idx.cover[c.c]))o.push(['dial','My dial']);if(homeland&&idx.cover[homeland])o.push([homeland,head.countries[homeland]?.[0]||homeland]);
+ Object.keys(idx.cover).filter(cc=>cc!=homeland&&head.countries[cc]).sort((a,b)=>head.countries[a][0].localeCompare(head.countries[b][0])).forEach(cc=>o.push([cc,head.countries[cc][0]]));return o}
+async function tvView(){
+ const idx=await gIndex();if(view!='tv')return;
+ if(!idx){$('tvg').hidden=true;$('tvd').innerHTML='';$('tvw').hidden=true;$('tvn').hidden=false;$('tvn').textContent='The TV guide isn’t ready yet. It comes with the next nightly update.';return}
+ const ch=tvChoices(idx);if(!ch.some(x=>x[0]==tvWho))tvWho=ch[0]?.[0]||'';$('tvw').hidden=!ch.length;$('tvw').textContent=ch.find(x=>x[0]==tvWho)?.[1]||'';
+ // Local days that the files reach
+ const last=Math.max(...idx.days.map(d=>Date.parse(d)/6e4+1440)),days=[];for(let d=dayStart(new Date);d/6e4<last&&days.length<8;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))days.push(d);
+ tvDay=Math.min(tvDay,days.length-1);$('tvd').innerHTML=days.map((d,i)=>`<button role="tab" data-d="${i}" aria-selected="${i==tvDay}">${esc(dayName(d/6e4))}<small>${d.toLocaleDateString([],{day:'numeric',month:'short'})}</small></button>`).join('');
+ tvAt=days[tvDay]/6e4;$('tvq').value?tvFind():tvGrid()}
+async function tvGrid(){
+ $('tvf').hidden=true;$('tvg').hidden=false;
+ const cs=(tvWho=='dial'?dials():all.filter(c=>c.c==tvWho)).filter(alive),a=tvAt,b=a+1440,me=++tvGrid.n;
+ tvData=await shows(cs,a,b);if(me!=tvGrid.n)return;
+ tvRows=cs.filter(c=>tvData[c.id]?.length);if(tvWho!='dial')tvRows.sort((x,y)=>local(x)-local(y)||num(x)-num(y));
+ const none=cs.length-tvRows.length;$('tvn').hidden=!!tvRows.length&&!none;$('tvn').textContent=tvRows.length?`${many1(none,'more channel')} here ${none==1?'publishes':'publish'} no schedule.`:'None of these channels publishes a schedule for this day.';
+ const g=$('tvg'),inn=$('tvin'),W=1440*PX;inn.style.cssText=`width:${W}px;height:${tvRows.length*RH+40}px`;
+ let ruler='';for(let m=0;m<1440;m+=30)ruler+=`<span style="left:${m*PX}px">${clockOf(a+m)}</span>`;
+ const n=nowM();inn.innerHTML=`<div class="tvh">${ruler}</div><div class="tvnow" style="left:${(n-a)*PX}px" ${n<a||n>b?'hidden':''}></div><div id="tvrows"></div>`;
+ g.scrollTop=0;g.scrollLeft=Math.max(0,((n>a&&n<b?n:a+19*60)-a-30)*PX);tvPaint()}
+tvGrid.n=0;
+function tvPaint(){const g=$('tvg'),box=$('tvrows');if(!box)return;const i0=Math.max(0,Math.floor((g.scrollTop-40)/RH)-4),i1=Math.min(tvRows.length,i0+Math.ceil(g.clientHeight/RH)+9),a=tvAt,n=nowM(),rem=new Set(my.remind.map(r=>r[0]+'|'+r[1]));
+ let h='';for(let i=i0;i<i1;i++){const c=tvRows[i];h+=`<div class="tvr" style="top:${40+i*RH}px"><button class="tvc" data-tc="${esc(c.id)}"><span>${num(c)}</span><b>${esc(c.n)}</b></button>${tvData[c.id].map(p=>{const x=Math.max(0,(p[0]-a)*PX),w=Math.min(1440*PX,(p[0]+p[1]-a)*PX)-x;return w<2?'':`<button class="sh${p[0]<=n&&n<p[0]+p[1]?' on':''}${rem.has(c.id+'|'+p[0])?' rem':''}" data-sh="${esc(c.id)}|${p[0]}" style="left:${x}px;width:${w}px"><b>${esc(p[2])}</b><span>${clockOf(p[0])}${p[3]?' · '+esc(p[3]):''}</span></button>`}).join('')}</div>`}
+ box.innerHTML=h}
+$('tvg').addEventListener('scroll',()=>{if(!tvPaint.f)tvPaint.f=requestAnimationFrame(()=>{tvPaint.f=0;tvPaint()})},{passive:true});
+$('tvd').onclick=e=>{const b=e.target.closest('[data-d]');if(b){tvDay=+b.dataset.d;tvView()}};
+$('tvw').onclick=async()=>{const idx=await gIndex();if(!idx)return;sheet('Channels',tvChoices(idx).map(([k,n])=>[n,k=='dial'?'':`${idx.cover[k][0]} with listings`,k==tvWho,k]),k=>{tvWho=k;tvView()})};
+$('tvin').onclick=e=>{const t=e.target.closest('[data-tc]');if(t){const c=by.get(t.dataset.tc);list=Object.assign([...tvRows],{key:'tv'});shelfList='list';return play(c)}
+ const s=e.target.closest('[data-sh]');if(s){const[id,st]=s.dataset.sh.split('|'),p=tvData[id]?.find(x=>x[0]==+st);if(p)info(by.get(id),p)}};
+
+// ---- a show: details, watch, remind ----
+async function info(c,p){
+ const n=nowM(),on=p[0]<=n&&n<p[0]+p[1],soon=p[0]>n,set=()=>my.remind.some(r=>r[0]==c.id&&r[1]==p[0]);
+ $('sht').textContent=p[2];
+ const draw=d=>{$('shb').innerHTML=`<div class="si"><p class="sw">${esc(c.n)} · ${dayName(p[0])}, ${clockOf(p[0])} to ${clockOf(p[0]+p[1])}${on?' · <b>On now</b>':''}</p>${p[3]||p[4]?`<p class="sk">${esc([p[3],p[4]].filter(Boolean).join(' · '))}</p>`:''}<p class="sd">${d===null?'':esc(d||'No description from the broadcaster.')}</p>
+  <div class="sa">${on||!soon?`<button class="btn hot" id="siw">${ic('play')}${on?'Watch now':'Watch channel'}</button>`:`<button class="btn hot" id="sir" aria-pressed="${set()}">${ic('bell')}${set()?'Reminder set':'Remind me'}</button><button class="btn" id="siw">Watch channel</button>`}</div></div>`;
+  $('siw').onclick=()=>{$('sheet').close();play(c)};if($('sir'))$('sir').onclick=()=>{remind(c,p);draw(d)}};
+ $('shb').onclick=null;draw(null);$('sheet').showModal();
+ const f=p[5]?await gFile(p[5],c.c,bucket(c.id)):null;if($('sheet').open&&$('sht').textContent==p[2])draw(f?.ch[c.id]?.[p[6]]??'')}
+
+// Reminders go off while channelhop is open in this browser; the Android app also reminds when it's closed
+my.remind=(my.remind||[]).filter(r=>r[1]+(r[3]||60)>nowM());
+function remind(c,p){const i=my.remind.findIndex(r=>r[0]==c.id&&r[1]==p[0]);if(i>=0)my.remind.splice(i,1);else{my.remind.push([c.id,p[0],p[2],p[1]]);if(window.Notification?.permission=='default')Notification.requestPermission().catch(()=>{})}keep();if(view=='tv')tvPaint()}
+function ring(){const n=nowM();for(const r of my.remind){if(r[4]||n<r[1]-2)continue;r[4]=1;const c=by.get(r[0]);if(!c)continue;
+  try{if(window.Notification?.permission=='granted'&&document.hidden){const x=new Notification(r[2],{body:`Starting now on ${c.n}`,tag:r[0]+r[1]});x.onclick=()=>{focus();play(c);x.close()}}}catch{}
+  const g=$('ping');g.innerHTML=`<p><b>${esc(r[2])}</b> is starting on ${esc(c.n)}</p><button class="btn hot" id="pgw">Watch</button><button class="ic" id="pgx" aria-label="Close">${ic('x')}</button>`;g.hidden=false;$('pgw').onclick=()=>{g.hidden=true;play(c)};$('pgx').onclick=()=>g.hidden=true}
+ const k=my.remind.length;my.remind=my.remind.filter(r=>r[1]+(r[3]||60)>n);if(k!=my.remind.length||my.remind.some(r=>r[4]))keep()}
+setInterval(ring,2e4);
+
+// ---- find a show by name, across the guide for your channels ----
+async function findShows(q,ccs,limit=60){const idx=await gIndex();if(!idx)return[];const w=norm(q).split(/\s+/).filter(Boolean),n=nowM(),o=[];
+ const files=await Promise.all(idx.days.flatMap(d=>ccs.filter(cc=>idx.cover[cc]).map(cc=>gFile(d,cc).then(f=>[d,f]))));const seen=new Set;
+ for(const[d,f]of files)for(const[id,l]of Object.entries(f.ch)){const c=by.get(id);if(!c||!alive(c))continue;l.forEach((p,i)=>{const k=id+p[0];if(p[0]+p[1]<n||seen.has(k))return;const t=norm(p[2]+' '+(p[3]||''));if(w.every(x=>t.includes(x))){seen.add(k);o.push([c,full(p,d,i)])}})}
+ return o.sort((a,b)=>a[1][0]-b[1][0]).slice(0,limit)}
+const showRow=([c,p])=>`<button class="shr" data-sr="${esc(c.id)}|${p[0]}"><time>${dayName(p[0])}<br>${clockOf(p[0])}</time><span><b>${esc(p[2])}</b><small>${esc(c.n)}${p[3]?' · '+esc(p[3]):''}</small></span>${p[0]<=nowM()?'<i>On now</i>':''}</button>`;
+let found1=[];
+const myLands=()=>[...new Set([homeland,...dials().map(c=>c.c),...my.recent.map(i=>by.get(i)?.c)].filter(Boolean))];
+async function tvFind(){const q=$('tvq').value.trim();if(q.length<2){$('tvf').hidden=true;$('tvg').hidden=false;return tvGrid()}
+ const me=++tvFind.n,ccs=tvWho=='dial'?myLands():[tvWho],r=await findShows(q,ccs);if(me!=tvFind.n)return;found1=r;$('tvg').hidden=true;$('tvf').hidden=false;$('tvn').hidden=true;
+ $('tvf').innerHTML=r.length?`<h2>${r.length} ${r.length==1?'show':'shows'}</h2>${r.map(showRow).join('')}`:`<p class="none">No show called “${esc(q)}” in the guide for ${esc($('tvw').textContent)} over the next days.</p>`}
+tvFind.n=0;$('tvq').oninput=()=>{clearTimeout(tvFind.t);tvFind.t=setTimeout(tvFind,250)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sr]');if(!t)return;const[id,st]=t.dataset.sr.split('|'),x=found1.find(([c,p])=>c.id==id&&p[0]==+st);if(x)info(...x)});
+
+// ---- audio only: the sound, and the smallest stream there is ----
+function earOnly(){if(!hls?.levels?.length)return;const on=!!my.audio;$('stage').classList.toggle('ear',on);
+ if(on){const a=hls.levels.findIndex(l=>l.audioCodec&&!l.videoCodec&&!/avc|hvc|hev|vp0|av01/.test(l.codecSet||''));const i=a>=0?a:hls.levels.reduce((b,l,k)=>l.bitrate<hls.levels[b].bitrate?k:b,0);hls.autoLevelCapping=i;hls.currentLevel=i}
+ else{hls.autoLevelCapping=-1;hls.currentLevel=-1}}
+const earMark=()=>{$('aud').setAttribute('aria-pressed',!!my.audio);$('stage').classList.toggle('ear',!!my.audio&&!$('player').classList.contains('tube'))};
+$('aud').onclick=()=>{my.audio=!my.audio;keep();earMark();if(isYT(cur?.s[tune.i])&&my.audio){$('osd').textContent='YouTube channels play with the picture';$('osd').classList.add('on');setTimeout(()=>$('osd').classList.remove('on'),2600)}else earOnly()};
+
+// ---- multi-view: up to four channels at once, one of them heard ----
+let mv=[],mvEar=0;const mvPlayers=[];
+const mvCan=c=>c&&c.s.some(s=>!isYT(s));
+function mvShow(){if(cur)off();const g=$('mvg');g.dataset.n=Math.max(2,mv.length+(mv.length<4));
+ g.innerHTML=mv.map((id,i)=>{const c=by.get(id);return`<div class="mvt${i==mvEar?' ear':''}" data-mi="${i}"><span class="pic">${ident(c,esc)}</span><video playsinline muted></video><p>${esc(c.n)}</p><button class="ic mvx" data-mx="${i}" aria-label="Remove ${esc(c.n)}">${ic('x')}</button></div>`}).join('')+(mv.length<4?`<button class="mvt add" id="mva">${ic('plus')}<span>Add a channel</span></button>`:'');
+ mvStop(true);mv.forEach((id,i)=>mvPlay(by.get(id),g.querySelector(`[data-mi="${i}"] video`),i));if($('mva'))$('mva').onclick=mvAdd}
+async function mvPlay(c,v,i){try{await lib()}catch{}const s=c.s.filter(s=>!isYT(s));let k=0;
+ const go=()=>{if(k>=s.length){v.closest('.mvt')?.classList.add('dead');return}const u=s[k++][0];
+  if(window.Hls?.isSupported()&&!/\.(mp4|webm)(\?|$)/.test(u)){const h=new Hls({capLevelToPlayerSize:true,maxBufferLength:12,manifestLoadingMaxRetry:0});mvPlayers[i]?.destroy?.();mvPlayers[i]=h;h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){h.destroy();go()}});h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));h.loadSource(u);h.attachMedia(v)}
+  else{v.onerror=go;v.src=u;v.play().catch(()=>{})}};
+ v.muted=i!=mvEar;v.onplaying=()=>v.closest('.mvt')?.classList.add('live');go()}
+function mvStop(keep){mvPlayers.forEach(h=>h?.destroy?.());mvPlayers.length=0;document.querySelectorAll('#mvg video').forEach(v=>{v.removeAttribute('src');v.load()});if(!keep)$('mvg').innerHTML=''}
+function mvAdd(){const seen=new Set,o=[];for(const c of[cur,...my.recent.map(i=>by.get(i)),...dials(),...starters()])if(c&&mvCan(c)&&alive(c)&&!mv.includes(c.id)&&!seen.has(c.id)){seen.add(c.id);o.push(c)}
+ sheet('Add a channel',o.slice(0,30).map(c=>[c.n,sub(c),false,c.id]),id=>{mv.push(id);mvShow()})}
+$('mvg').onclick=e=>{const x=e.target.closest('[data-mx]');if(x){mv.splice(+x.dataset.mx,1);mvEar=Math.min(mvEar,Math.max(0,mv.length-1));return mvShow()}
+ const t=e.target.closest('[data-mi]');if(t){mvEar=+t.dataset.mi;document.querySelectorAll('#mvg .mvt').forEach((m,i)=>{m.classList.toggle('ear',i==mvEar);const v=m.querySelector('video');if(v)v.muted=i!=mvEar})}};
+$('mvx').onclick=()=>{const c=by.get(mv[mvEar]);mvStop();location.hash='live';if(c)setTimeout(()=>play(c),0)};
+$('mvb').onclick=()=>{if(cur&&mvCan(cur)&&!mv.includes(cur.id)){if(mv.length>=4)mv.shift();mv.push(cur.id);mvEar=mv.length-1}location.hash='multi'};
+
+// ---- kids mode: only kids' channels, until a 4-digit PIN turns it off ----
+const hash=async p=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('channelhop:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{let h=7;for(const ch of'channelhop:'+p)h=(h*31+ch.charCodeAt())|0;return'x'+h}};
+function askPin(title,say){return new Promise(ok=>{const d=$('pin');$('pint').textContent=title;$('pinp').textContent=say;$('pine').textContent='';$('pinv').value='';d.onclose=()=>ok(d.returnValue=='ok'?$('pinv').value:null);d.returnValue='';d.showModal();$('pinv').focus()})}
+async function kidsFlip(){
+ if(!kidsOn()){const a=await askPin('Choose a PIN','Four digits. You’ll need them to turn kids mode off.');if(!a||!/^\d{4}$/.test(a))return;const b=await askPin('Type it again','The same four digits.');if(b!==a){$('kidp').textContent='The two PINs didn’t match, so kids mode is still off.';return}
+  my.kids={on:true,pin:await hash(a)};}
+ else{const a=await askPin('Turn off kids mode','Type the PIN.');if(a==null)return;if(await hash(a)!=my.kids.pin){$('pine').textContent='';$('kidp').textContent='That PIN didn’t match, so kids mode stays on.';return}my.kids={on:false}}
+ keep();kidsMark();if(cur&&!alive(cur))off();route()}
+function kidsMark(){$('kid').hidden=!kidsOn();$('kidb').textContent=kidsOn()?'Turn off kids mode':'Turn on kids mode';B.classList.toggle('kids',kidsOn())}
+$('kidb').onclick=kidsFlip;
+const remSay=()=>{$('remp').textContent=(my.remind.length?`${many1(my.remind.length,'reminder')} set. `:'Open a show in the TV guide and choose Remind me. ')+'A reminder shows while channelhop is open in this browser. The Android app reminds you even when it’s closed.'};$('kid').onclick=()=>location.hash='mine';
 
 const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(await fetch(n+'.json')).json()};
 (async()=>{
@@ -287,7 +412,7 @@ const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(awa
  const at=()=>{const s=TOUR.filter(t=>by.get(t[0])).map(t=>[...t,Globe.dusk(t[2],t[3])?.to??24]);tour=s.filter(t=>alive(by.get(t[0]))).sort((a,b)=>(a[4]>23.2?a[4]-24:a[4])-(b[4]>23.2?b[4]-24:b[4]))};at();
  try{const n=count(c=>[c.z]);globe=new Globe($('earth'),{land:world.land,lights:[...Object.entries(world.zones).map(([z,p])=>[...p,n[z]||1]),...TOUR.map(t=>[t[2],t[3],6])]});if(!globe.g)globe=null}catch(e){console.warn(e);globe=null}
  if(globe){globe.sun=Globe.sun().v;globe.onframe=wire;const t=tour[0];globe.lat=aim(t)[0]+10;globe.lon=aim(t)[1]-50}
- route();if(view=='home'&&globe&&!still)hero(0,2200);if(document.fonts)document.fonts.ready.then(wire);
+ kidsMark();route();if(view=='home'&&globe&&!still)hero(0,2200);if(document.fonts)document.fonts.ready.then(wire);
  // Listings come separately, as the channels can play without them
  get('guide').then(g=>{if(!g?.ch)return;G=g.ch;gAt=g.at;if(view=='live')guide();if(cur)listing(cur)}).catch(()=>{});
  setInterval(()=>{tick();listing(cur);if(globe)globe.sun=Globe.sun().v;if(view=='home'&&globe){$('when').textContent=skyline(tour[stop]);globe.draw()}},6e4)

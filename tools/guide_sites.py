@@ -24,9 +24,10 @@ CSV = sys.argv[2]
 CAT = sys.argv[3] if len(sys.argv) > 3 else "channels.json"
 OUT = sys.argv[4] if len(sys.argv) > 4 else "guide-plan"
 SHARDS = int(sys.argv[5]) if len(sys.argv) > 5 else 6
-PER_CHANNEL = 2  # sources asked for each channel, so one that fails has a stand-in
-# Sites that answer for a whole country, tried first for its channels
-FIRST = {"IN": ["tataplay.com", "airtelxstream.in", "dishtv.in", "jiotv.com", "zee5.com"]}
+PER_CHANNEL = {"IN": 4}  # sources asked for each channel, so one that fails has a stand-in
+PER_CHANNEL_ELSE = 2
+# Sites that answer for a whole country, tried first for its channels, the most reliable first
+FIRST = {"IN": ["airtelxstream.in", "dishtv.in", "tataplay.com", "zee5.com", "jiotv.com"]}
 SITE_COUNTRY = {"tataplay.com": "IN", "airtelxstream.in": "IN", "dishtv.in": "IN", "jiotv.com": "IN", "zee5.com": "IN"}
 SKIP_SITES = set()  # sites known to give wrong schedules can go here
 
@@ -103,7 +104,7 @@ def main():
 
     plan, picks = {}, collections.defaultdict(list)
     for base, v in offers.items():
-        v = sorted(v, key=lambda o: rank(base, o))[:PER_CHANNEL]
+        v = sorted(v, key=lambda o: rank(base, o))[: PER_CHANNEL.get(ours[base], PER_CHANNEL_ELSE)]
         plan[base] = [[s, by] for s, _, by in v]
         for s, line, _ in v:
             picks[s].append(line)
