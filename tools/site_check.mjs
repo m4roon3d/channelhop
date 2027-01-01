@@ -57,6 +57,20 @@ async function run(name, viewport, mobile) {
   // Topics
   await go('browse');
   await shot('browse');
+
+  // Web series: the shelf, then one series, whose player YouTube fills in
+  await go('series');
+  await page.waitForSelector('#series .grid .card', { timeout: 20000 });
+  notes.push(`${name}: web series on the shelf: ${await page.locator('#series .grid .card').count()}`);
+  await shot('series');
+  await go('series-aspirants');
+  await page.waitForSelector('#series .eps button', { timeout: 20000 });
+  await page.waitForTimeout(4000);
+  notes.push(`${name}: series page: ${await page.locator('#series h1').textContent()}, ${await page.locator('#series .eps button').count()} episodes, iframe ${await page.locator('#sp iframe').count()}`);
+  await shot('series-one');
+  await go('home');
+  notes.push(`${name}: home has the web series row: ${await page.locator('#rails h2', { hasText: 'Free web series' }).count() > 0}`);
+  await go('browse');
   const tops = await page.locator('.gen.tops a').count();
   notes.push(`${name}: ${tops} topics in Browse`);
   await page.locator('#shelf h2', { hasText: 'Topics' }).scrollIntoViewIfNeeded().catch(() => {});

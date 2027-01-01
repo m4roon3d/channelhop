@@ -7,6 +7,7 @@ import '../look.dart';
 import '../state.dart';
 import 'bits.dart';
 import 'guide.dart';
+import 'series.dart';
 
 /// Search, then every genre, language and country.
 class BrowseView extends StatefulWidget {
@@ -124,7 +125,8 @@ class _Shelves extends StatelessWidget {
     }
     final order = regions.keys.toList()..sort((a, b) => regions[b]!.length - regions[a]!.length);
     final rows = <Widget Function()>[
-      () => const Heading('Genres', top: 8),
+      if (app.seriesShelf.isNotEmpty) () => const SeriesRail(top: 8),
+      () => Heading('Genres', top: app.seriesShelf.isEmpty ? 8 : 34),
       () => Pairs(gap: 10, line: 10, [for (final g in genreNames) if (genres[g] != null) _GenreTile(g, genres[g]!)]),
       if (topics.isNotEmpty) ...[
         () => const Heading('Topics'),
