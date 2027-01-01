@@ -1,0 +1,43 @@
+
+::group::✅ Passing tests
+✅ /home/runner/work/channelhop/channelhop/mobile/test/full_guide_test.dart: the full guide reads a day file per country, joins days and finds descriptions
+✅ /home/runner/work/channelhop/channelhop/mobile/test/full_guide_test.dart: shows are found by every word of their title, from now on
+✅ /home/runner/work/channelhop/channelhop/mobile/test/full_guide_test.dart: topics, kids mode and reminders
+✅ /home/runner/work/channelhop/channelhop/mobile/test/full_guide_test.dart: audio only picks a sound-only version, or the smallest picture
+::endgroup::
+::group::⏭️ Skipped tests
+⏭️ /home/runner/work/channelhop/channelhop/mobile/test/screens_test.dart: (suite) (skipped)
+Skip: Screenshots only: run with --run-skipped --tags screens
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/channelhop/channelhop/mobile/test/guide_test.dart: the guide finds what is on now and next
+✅ /home/runner/work/channelhop/channelhop/mobile/test/guide_test.dart: a channel with listings shows what is on
+✅ /home/runner/work/channelhop/channelhop/mobile/test/guide_test.dart: a list is told apart by when it was tested
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: station cards are drawn from the same numbers as on the web
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: the sun sets where it should
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: every channel has a number, a card and a clock
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: a channel shows only if it can play here
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: presets are kept, moved and removed
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: the scan follows a stream to its video
+✅ /home/runner/work/channelhop/channelhop/mobile/test/tv_test.dart: a cast message survives the trip there and back
+✅ /home/runner/work/channelhop/channelhop/mobile/test/tv_test.dart: a Chromecast answer gives its name, address and port
+✅ /home/runner/work/channelhop/channelhop/mobile/test/tv_test.dart: the multicast question asks for a direct answer
+✅ /home/runner/work/channelhop/channelhop/mobile/test/tv_test.dart: a smart TV description says where it takes orders
+✅ /home/runner/work/channelhop/channelhop/mobile/test/tv_test.dart: orders to a smart TV are escaped
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: hopping skips past a dead channel by itself
+✅ /home/runner/work/channelhop/channelhop/mobile/test/logic_test.dart: shows: only playlists or videos in the five languages, hidden in kids mode, by language, the ones you started first
+✅ /home/runner/work/channelhop/channelhop/mobile/test/tv_test.dart: talks to a Google Cast device: connect, open the player, send the stream
+✅ /home/runner/work/channelhop/channelhop/mobile/test/tv_test.dart: a channel goes to the TV, hops on there, and comes back to the phone
+✅ /home/runner/work/channelhop/channelhop/mobile/test/choices_test.dart: picking languages and countries narrows every list, but keeps presets
+✅ /home/runner/work/channelhop/channelhop/mobile/test/choices_test.dart: a channel that keeps failing here stays out for a week
+✅ /home/runner/work/channelhop/channelhop/mobile/test/choices_test.dart: the sleep timer says how long is left
+✅ /home/runner/work/channelhop/channelhop/mobile/test/choices_test.dart: watched lately is a list to hop through
+✅ /home/runner/work/channelhop/channelhop/mobile/test/choices_test.dart: pulling down fetches a newer list, or says it is the newest
+No new listings: SocketException: down
+Kept the list already here: SocketException: down
+✅ /home/runner/work/channelhop/channelhop/mobile/test/choices_test.dart: a saved list newer than the one in the app is used
+✅ /home/runner/work/channelhop/channelhop/mobile/test/swipe_test.dart: down shrinks, sideways hops, up fills the screen
+✅ /home/runner/work/channelhop/channelhop/mobile/test/swipe_test.dart: a YouTube channel shrinks without starting again
+::endgroup::
+
+🎉 30 tests passed, 1 skipped.

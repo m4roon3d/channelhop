@@ -1,0 +1,15 @@
+
+::group::✅ Passing tests
+✅ home
+✅ live, mini player and lost
+✅ browse and sets
+✅ guide, a show, show search, topics, multi-view and kids mode
+✅ my dial
+✅ only show, recents and pulling down
+✅ on a TV
+✅ pull to refresh
+✅ small phone with large text, and a phone on its side
+✅ shows
+::endgroup::
+
+🎉 10 tests passed.
