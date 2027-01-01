@@ -151,16 +151,16 @@ void main() {
     expect(Series.parse('not json'), isEmpty);
     app.setSeries(all);
     app.setSeries(films, films: true);
-    expect(app.shelf().first.id, all.first.id);
+    expect(app.showShelf().first.id, all.first.id);
     final last = all.last;
     app.keepSeriesAt(last, 2, 95);
-    expect(app.shelf().first.id, last.id);
+    expect(app.showShelf().first.id, last.id);
     expect(app.seriesAt(last), (2, 95));
-    expect(app.shelf(lang: 'tam').every((s) => s.langs.contains('tam')), isTrue);
-    expect(app.shelf(films: true).every((s) => s.film), isTrue);
+    expect(app.showShelf(lang: 'tam').every((s) => s.langs.contains('tam')), isTrue);
+    expect(app.showShelf(films: true).every((s) => s.film), isTrue);
     app.showFailed(films.first);
-    expect(app.shelf(films: true).contains(films.first), isFalse);
+    expect(app.showShelf(films: true).contains(films.first), isFalse);
     app.startKids('1234');
-    expect(app.shelf(), isEmpty);
+    expect(app.showShelf(), isEmpty);
   });
 }

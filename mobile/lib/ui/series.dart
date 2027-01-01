@@ -82,8 +82,8 @@ class _ShowsViewState extends State<ShowsView> {
 
   @override
   Widget build(BuildContext context) {
-    final app = Hop.of(context).app, all = _films ? app.shorts : app.series, shelf = app.shelf(films: _films, lang: _lang);
-    final langs = [for (final l in Series.langs) if (all.any((x) => x.langs.contains(l))) l];
+    final app = Hop.of(context).app, all = _films ? app.shorts : app.series, shelf = app.showShelf(films: _films, lang: _lang);
+    final langs = [for (final l in Series.languages) if (all.any((x) => x.langs.contains(l))) l];
     return SafeArea(
       bottom: false,
       child: CustomScrollView(

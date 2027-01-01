@@ -40,15 +40,15 @@ class Series {
   String get youtube => film ? 'https://www.youtube.com/watch?v=$video' : 'https://www.youtube.com/playlist?list=$list';
 
   /// The languages shows are listed in.
-  static const langs = ['hin', 'tam', 'tel', 'mal', 'kan'];
+  static const languages = ['hin', 'tam', 'tel', 'mal', 'kan'];
 
-  /// Reads series.json, or shorts.json with [films], keeping only entries with a playlist or a video, in one of [langs].
+  /// Reads series.json, or shorts.json with [films], keeping only entries with a playlist or a video, in one of [languages].
   static List<Series> parse(String text, {bool films = false}) {
     try {
       final out = <Series>[];
       for (final j in jsonDecode(text) as List) {
         if (j is! Map<String, dynamic> || j['id'] is! String || j['n'] is! String) continue;
-        if (!((j['l'] as List?)?.any(langs.contains) ?? false)) continue;
+        if (!((j['l'] as List?)?.any(languages.contains) ?? false)) continue;
         if (films ? !RegExp(r'^[\w-]{11}$').hasMatch('${j['v']}') : !RegExp(r'^PL[\w-]{16,40}$').hasMatch('${j['list']}')) continue;
         out.add(Series._(films ? ({...j}..remove('list')) : ({...j}..remove('v')), out.length));
       }

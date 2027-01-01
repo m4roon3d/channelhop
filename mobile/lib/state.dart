@@ -621,7 +621,7 @@ class AppState extends ChangeNotifier {
   void seriesSeen() => notifyListeners();
 
   /// The shows to list: none in kids mode, only [lang] when one is picked, or else your languages when you picked some, and the ones you started first.
-  List<Series> shelf({bool films = false, String lang = ''}) {
+  List<Series> showShelf({bool films = false, String lang = ''}) {
     if (kids) return const [];
     final s = [
       for (final x in films ? shorts : series)
