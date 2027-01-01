@@ -14,12 +14,14 @@
 // The Android app plays YouTube channels through this page, in YouTube's own player.
 // It opens tube.html?id=CHANNEL&who=NAME&first=one|list and hears back through "hop".
 // A web series opens tube.html?list=PLAYLIST&who=NAME|NAME&i=EPISODE&t=SECONDS, and hears "at:EPISODE:SECONDS:EPISODES" as it plays.
+// A short film opens tube.html?v=VIDEO&who=NAME&t=SECONDS. Either may end with "lost:why", why being wrong (another channel), blocked or slow.
 {
-const q=new URLSearchParams(location.search),id=q.get('id')||'',list=q.get('list')||'',say=m=>window.hop?.postMessage?.(m);
+const q=new URLSearchParams(location.search),id=q.get('id')||'',list=q.get('list')||'',v=q.get('v')||'',say=m=>window.hop?.postMessage?.(m);
 let t=null;
 window.pauseTube=()=>t?.pause();
 window.playAt=k=>t?.play?.(k);
-if(/^PL[\w-]{16,40}$/.test(list))Tube.api().then(()=>{t=Tube.series(document.getElementById('yt'),{list,who:(q.get('who')||'').replace(/[^a-z0-9|]/g,''),i:+q.get('i')||0,t:+q.get('t')||0},{full:false,on:()=>say('live'),at:(i,s,n)=>say(`at:${i}:${s}:${n}`),fail:()=>say('lost')})}).catch(()=>say('lost'));
+if(/^PL[\w-]{16,40}$/.test(list))Tube.api().then(()=>{t=Tube.series(document.getElementById('yt'),{list,who:(q.get('who')||'').replace(/[^a-z0-9|]/g,''),i:+q.get('i')||0,t:+q.get('t')||0},{full:false,on:()=>say('live'),at:(i,s,n)=>say(`at:${i}:${s}:${n}`),fail:w=>say('lost:'+w)})}).catch(()=>say('lost:slow'));
+else if(/^[\w-]{11}$/.test(v))Tube.api().then(()=>{t=Tube.film(document.getElementById('yt'),{v,who:(q.get('who')||'').replace(/[^a-z0-9|]/g,''),t:+q.get('t')||0},{full:false,on:()=>say('live'),at:(i,s,n)=>say(`at:${i}:${s}:${n}`),fail:w=>say('lost:'+w)})}).catch(()=>say('lost:slow'));
 else if(/^UC[\w-]{22}$/.test(id))Tube.api().then(()=>{t=Tube.open(document.getElementById('yt'),{id,who:(q.get('who')||'').replace(/[^a-z0-9]/g,''),first:q.get('first')=='one'?'one':'list'},{full:false,live:()=>say('live'),fail:()=>say('lost')})}).catch(()=>say('lost'));
 else say('lost');
 }

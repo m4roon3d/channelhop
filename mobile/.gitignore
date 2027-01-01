@@ -51,3 +51,4 @@ app.*.map.json
 /assets/channels.json
 /assets/world.json
 /assets/series.json
+/assets/shorts.json

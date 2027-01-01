@@ -575,46 +575,59 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ---- web series ----
+  // ---- shows: web series and short films ----
 
-  List<Series> series = const [];
+  List<Series> series = const [], shorts = const [];
 
   /// A fresh list from the site replaces the one the app came with.
-  void setSeries(List<Series> s) {
+  void setSeries(List<Series> s, {bool films = false}) {
     if (s.isEmpty) return;
-    series = s;
+    films ? shorts = s : series = s;
     notifyListeners();
   }
 
-  /// Where each series was left: episode, seconds into it, and when.
-  late final Map<String, List<int>> _seriesAt = () {
+  Map<String, List<int>> _intMap(String k) {
     try {
-      return {
-        for (final e in (jsonDecode(prefs.getString('seriesAt') ?? '{}') as Map<String, dynamic>).entries) e.key: [for (final x in e.value as List) (x as num).toInt()],
-      };
+      return {for (final e in (jsonDecode(prefs.getString(k) ?? '{}') as Map<String, dynamic>).entries) e.key: [for (final x in e.value as List) (x as num).toInt()]};
     } catch (_) {
       return <String, List<int>>{};
     }
-  }();
+  }
 
-  (int, int)? seriesAt(String id) {
-    final a = _seriesAt[id];
+  /// Where each show was left: episode, seconds into it, and when.
+  late final Map<String, List<int>> _seriesAt = _intMap('seriesAt');
+
+  /// Shows that came from the wrong channel or wouldn't play here, and when. They stay off the shelves for a week.
+  late final Map<String, List<int>> _showMiss = _intMap('showMiss');
+
+  (int, int)? seriesAt(Series x) {
+    final a = _seriesAt[x.key];
     return a == null || a.length < 2 ? null : (a[0], a[1]);
   }
 
-  void keepSeriesAt(String id, int episode, int seconds) {
-    _seriesAt[id] = [episode, seconds, now().millisecondsSinceEpoch];
+  void keepSeriesAt(Series x, int episode, int seconds) {
+    _seriesAt[x.key] = [episode, seconds, now().millisecondsSinceEpoch];
     prefs.setString('seriesAt', jsonEncode(_seriesAt));
   }
 
-  /// After watching, so the rows show where you got to.
+  void showFailed(Series x) {
+    _showMiss[x.key] = [now().millisecondsSinceEpoch];
+    prefs.setString('showMiss', jsonEncode(_showMiss));
+  }
+
+  bool showGone(Series x) => now().millisecondsSinceEpoch - (_showMiss[x.key]?.firstOrNull ?? 0) < 7 * Duration.millisecondsPerDay;
+
+  /// After watching, so the shelves show where you got to.
   void seriesSeen() => notifyListeners();
 
-  /// The series to show: none in kids mode, only your languages when you picked some, and the ones you started first.
-  List<Series> get seriesShelf {
+  /// The shows to list: none in kids mode, only [lang] when one is picked, or else your languages when you picked some, and the ones you started first.
+  List<Series> shelf({bool films = false, String lang = ''}) {
     if (kids) return const [];
-    final s = [for (final x in series) if (onlyLangs.isEmpty || x.langs.any(onlyLangs.contains)) x];
-    int when(Series x) => _seriesAt[x.id]?.elementAtOrNull(2) ?? 0;
+    final s = [
+      for (final x in films ? shorts : series)
+        if (!showGone(x) && (lang.isNotEmpty ? x.langs.contains(lang) : onlyLangs.isEmpty || x.langs.any(onlyLangs.contains))) x,
+    ];
+    int when(Series x) => _seriesAt[x.key]?.elementAtOrNull(2) ?? 0;
     s.sort((a, b) => when(b) != when(a) ? when(b).compareTo(when(a)) : a.index.compareTo(b.index));
     return s;
   }

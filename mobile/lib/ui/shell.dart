@@ -17,6 +17,7 @@ import 'home.dart';
 import 'live.dart';
 import 'mine.dart';
 import 'multi.dart';
+import 'series.dart';
 
 class ChannelhopApp extends StatelessWidget {
   const ChannelhopApp({super.key, required this.app, required this.watch, required this.pictures, this.zone = '', this.scanner = Scan.new, this.refresh});
@@ -178,6 +179,7 @@ class _ShellState extends State<Shell> {
                       'live' => const LiveView(),
                       'tv' => const GuideView(),
                       'multi' => const MultiView(),
+                      'shows' => const ShowsView(),
                       'browse' => BrowseView(focus: _find),
                       'set' => SetView(page.filters),
                       'mine' => MineView(onScan: _scan, zone: widget.zone),
@@ -234,7 +236,7 @@ class _Tabs extends StatelessWidget {
           height: 62,
           child: Row(
             children: [
-              for (final (key, name, ic) in const [('home', 'Home', Ic.home), ('live', 'Live', Ic.live), ('tv', 'Guide', Ic.guide), ('browse', 'Browse', Ic.browse), ('mine', 'My dial', Ic.dial)])
+              for (final (key, name, ic) in const [('home', 'Home', Ic.home), ('live', 'Live', Ic.live), ('tv', 'Guide', Ic.guide), ('shows', 'Shows', Ic.play), ('browse', 'Browse', Ic.browse), ('mine', 'My dial', Ic.dial)])
                 Expanded(
                   child: Semantics(
                     button: true,

@@ -58,18 +58,28 @@ async function run(name, viewport, mobile) {
   await go('browse');
   await shot('browse');
 
-  // Web series: the shelf, then one series, whose player YouTube fills in
-  await go('series');
-  await page.waitForSelector('#series .grid .card', { timeout: 20000 });
-  notes.push(`${name}: web series on the shelf: ${await page.locator('#series .grid .card').count()}`);
-  await shot('series');
+  // Shows: web series, one series, short films, one film. YouTube fills in the players
+  await go('shows');
+  await page.waitForSelector('#shows .grid .card', { timeout: 20000 });
+  notes.push(`${name}: web series on the shelf: ${await page.locator('#shows .grid .card').count()}`);
+  await shot('shows');
+  await page.locator('#slangs [data-sl=tam]').click();
+  await page.waitForTimeout(300);
+  notes.push(`${name}: Tamil web series: ${await page.locator('#shows .grid .card').count()}`);
   await go('series-aspirants');
-  await page.waitForSelector('#series .eps button', { timeout: 20000 });
-  await page.waitForTimeout(4000);
-  notes.push(`${name}: series page: ${await page.locator('#series h1').textContent()}, ${await page.locator('#series .eps button').count()} episodes, iframe ${await page.locator('#sp iframe').count()}`);
+  await page.waitForSelector('#shows .eps button', { timeout: 20000 });
+  await page.waitForTimeout(3000);
+  notes.push(`${name}: series page: ${await page.locator('#shows h1').textContent()}, ${await page.locator('#shows .eps button').count()} episodes`);
   await shot('series-one');
-  await go('home');
-  notes.push(`${name}: home has the web series row: ${await page.locator('#rails h2', { hasText: 'Free web series' }).count() > 0}`);
+  await go('shorts');
+  await page.locator('#slangs [data-sl=""]').click();
+  await page.waitForSelector('#shows .grid .card', { timeout: 20000 });
+  notes.push(`${name}: short films on the shelf: ${await page.locator('#shows .grid .card').count()}`);
+  await shot('shorts');
+  await go('short-chutney');
+  await page.waitForSelector('#shows .shead h1', { timeout: 20000 });
+  await page.waitForTimeout(3000);
+  await shot('short-one');
   await go('browse');
   const tops = await page.locator('.gen.tops a').count();
   notes.push(`${name}: ${tops} topics in Browse`);

@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
         continue-on-error: true
         with: { ref: guide-data, path: gd }
-      - run: mkdir site && cp index.html check.html tube.html youtube.json series.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/
+      - run: mkdir site && cp index.html check.html tube.html youtube.json series.json shorts.json tube.js scan.js app.css app.js idents.js globe.js channels.json world.json site/
       - name: Cut what's on now, or build a small guide if there is none yet
         run: |
           if [ -f gd/guide/index.json ]; then

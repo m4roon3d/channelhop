@@ -39,5 +39,20 @@ const Tube={
     if(e.data==1){skips=0;if(!shown){shown=true;clearTimeout(limit);on()}}say()},
    onError:()=>skip('blocked')}});
   const tick=setInterval(say,5000);
-  return{stop,count:n,play(x){try{p.playVideoAt(x)}catch{}},pause(){try{p.pauseVideo()}catch{}}}}
+  return{stop,count:n,play(x){try{p.playVideoAt(x)}catch{}},pause(){try{p.pauseVideo()}catch{}}}},
+ // A short film: one video, from second t. It plays only if it comes from a channel named in who.
+ film(host,{v,who,t=0},{full=true,on=()=>{},at=()=>{},fail=()=>{}}={}){
+  const ok=(who||'').split('|').filter(Boolean),mine=a=>!ok.length||ok.some(w=>Tube.flat(a).includes(w));
+  let p=null,over=false,shown=false;
+  const stop=()=>{over=true;clearInterval(tick);clearTimeout(limit);try{p?.destroy()}catch{}host.innerHTML=''};
+  const lose=why=>{if(over)return;stop();fail(why)};
+  const limit=setTimeout(()=>shown||lose('slow'),30000);
+  const say=()=>{if(over||!shown)return;let s=0;try{s=Math.floor(p.getCurrentTime()||0)}catch{}at(0,s,1)};
+  const d=document.createElement('div');host.innerHTML='';host.append(d);
+  p=new YT.Player(d,{width:'100%',height:'100%',videoId:v,playerVars:{start:Math.max(0,t|0),autoplay:1,playsinline:1,rel:0,fs:full?1:0,origin:location.origin},events:{
+   onStateChange:e=>{if(over)return;let x={};try{x=p.getVideoData()||{}}catch{}if(x.author&&!mine(x.author))return lose('wrong');
+    if(e.data==1&&!shown){shown=true;clearTimeout(limit);on()}say()},
+   onError:()=>lose('blocked')}});
+  const tick=setInterval(say,5000);
+  return{stop,count:()=>1,play(){},pause(){try{p.pauseVideo()}catch{}}}}
 };

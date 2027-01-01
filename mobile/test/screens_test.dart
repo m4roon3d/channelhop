@@ -343,24 +343,28 @@ void main() {
     await close(tester, w);
   });
 
-  testWidgets('web series', (tester) async {
+  testWidgets('shows', (tester) async {
     final (app, w) = await boot(tester);
     app.setSeries(Series.parse(asset('series.json')));
+    app.setSeries(Series.parse(asset('shorts.json'), films: true), films: true);
+    await tester.tap(find.text('Shows').last);
     await rest(tester);
-    await tester.scrollUntilVisible(find.text('Free web series'), 300, scrollable: find.byType(Scrollable).first);
+    await shot(tester, '20-shows');
+    await tester.tap(find.text('Tamil'));
     await rest(tester);
-    await shot(tester, '20-series-row');
-    await tester.ensureVisible(find.byType(SeriesCard).first);
+    await tester.tap(find.text('Short films'));
+    await rest(tester);
+    await shot(tester, '21-shorts');
+    await tester.tap(find.text('All'));
+    await rest(tester);
+    await tester.tap(find.text('Web series'));
     await rest(tester);
     await tester.tap(find.byType(SeriesCard).first);
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.text('Episodes'), findsOneWidget);
-    expect(find.text('Aspirants'), findsOneWidget);
-    await shot(tester, '21-series');
-    await tester.tap(find.text('3'));
-    await rest(tester);
+    await shot(tester, '22-series');
     await close(tester, w);
   });
 }

@@ -36,7 +36,7 @@ jobs:
       - name: Bring in last night's tested channel list
         run: |
           mkdir -p /tmp/ci
-          cp ../channels.json ../world.json ../series.json assets/
+          cp ../channels.json ../world.json ../series.json ../shorts.json assets/
           if curl -fsSL --retry 3 -o /tmp/tested.json https://m4roon3d.github.io/channelhop/channels.json && python3 -c "import json;assert json.load(open('/tmp/tested.json'))[0]['checked']"; then
             cp /tmp/tested.json assets/channels.json
           else

@@ -12,7 +12,7 @@ What it does that the website can't:
 - show reminders: an alarm a few minutes before the show posts a notification that opens the channel, and comes back after the phone restarts (`Reminders.kt`)
 - multi-view (`lib/ui/multi.dart`), audio only (the stream's sound-only version, or its smallest), and kids mode behind a 4-digit PIN
 - pull any page down for the newest channel list and listings
-- free web series (`lib/series.dart`, `lib/ui/series.dart`): the site's `series.json`, each season playing through `tube.html` in YouTube's own player, carrying on from the episode and minute you left, and pausing when you leave the app
+- a Shows tab (`lib/series.dart`, `lib/ui/series.dart`) with web series and short films from the site's `series.json` and `shorts.json`, in Hindi, Tamil, Telugu, Malayalam and Kannada, each playing through `tube.html` in YouTube's own player, carrying on from the episode and minute you left, and pausing when you leave the app
 - My dial > Only show narrows every list to the languages and countries you pick
 - runs on Android TV and Fire TV from the same APK. It shows in the TV's launcher with `res/drawable-xhdpi/banner.png`. Every card and button takes focus from the remote. In Live the picture fills the screen: up and down change channel, the centre button opens the channel's page and guide, and back leaves (`TvRemote` in `lib/ui/shell.dart`)
 
@@ -22,7 +22,7 @@ What it does that the website can't:
 
 GitHub Actions builds it ("Build Android APK") and publishes the APK as a release from `main`. To build at home, copy the data in first:
 
-    cp ../channels.json ../world.json ../series.json assets/
+    cp ../channels.json ../world.json ../series.json ../shorts.json assets/
     flutter pub get && flutter run
 
 ## Signing

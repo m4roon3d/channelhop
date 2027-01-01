@@ -28,16 +28,19 @@ Future<void> main() async {
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Archivo'], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
-  final (prefs, files, cache, world, bundled, shows) = await (
+  final (prefs, files, cache, world, bundled, shows, films) = await (
     SharedPreferences.getInstance(),
     getApplicationSupportDirectory(),
     getTemporaryDirectory(),
     rootBundle.loadString('assets/world.json').then(World.parse),
     rootBundle.loadString('assets/channels.json'),
     rootBundle.loadString('assets/series.json').catchError((Object _) => '[]'),
+    rootBundle.loadString('assets/shorts.json').catchError((Object _) => '[]'),
   ).wait;
   final saved = File('${files.path}/channels.json');
-  final app = AppState(prefs, world, await Updater.kept(saved, bundled))..series = Series.parse(shows);
+  final app = AppState(prefs, world, await Updater.kept(saved, bundled))
+    ..series = Series.parse(shows)
+    ..shorts = Series.parse(films, films: true);
 
   final device = Device(), link = await device.start();
   final (zone, country) = await device.place();
@@ -82,8 +85,9 @@ Future<void> main() async {
   if (watch.cur != null) watch.remote!.show(watch);
   unawaited(updater.channels());
   unawaited(updater.guide());
-  // The site's list of web series is newer than the one the app came with
+  // The site's lists of web series and short films are newer than the one the app came with
   unawaited(fetch(Uri.parse('${siteBase}series.json'), max: 200000).then((g) => app.setSeries(Series.parse(g.text))).catchError((Object _) {}));
+  unawaited(fetch(Uri.parse('${siteBase}shorts.json'), max: 200000).then((g) => app.setSeries(Series.parse(g.text, films: true), films: true)).catchError((Object _) {}));
 }
 
 /// A show's start as this phone shows times, for its reminder.
