@@ -1,0 +1,24 @@
+phone: first row box null, grid {"x":0,"y":154,"width":390,"height":544}
+phone: guide shows 0 rows, India
+phone: show search 'news': none
+phone: web series on the shelf: 25
+phone: Tamil web series: 4
+phone: series page: Aspirants, 5 episodes
+phone: short films on the shelf: 39
+phone: 22 topics in Browse
+phone: multi-view tiles 2, playing 2
+phone: kids mode badge shown: true
+phone: kids mode after PIN: off
+wide: first row box null, grid {"x":92,"y":154,"width":1274,"height":640}
+wide: guide shows 0 rows, India
+wide: show search 'news': none
+wide: web series on the shelf: 25
+wide: Tamil web series: 4
+wide: series page: Aspirants, 5 episodes
+wide: short films on the shelf: 39
+wide: 22 topics in Browse
+wide: multi-view tiles 2, playing 2
+wide: kids mode badge shown: true
+wide: kids mode after PIN: off
+
+Errors:
