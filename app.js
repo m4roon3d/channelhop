@@ -80,7 +80,7 @@ function home(){
  const g=x=>spread(all.filter(c=>c.g.includes(x))),n=count(c=>c.g),L=Object.entries(count(c=>c.l)).filter(([l])=>world.native[l]).sort((a,b)=>b[1]-a[1]);
  const mine=dials(),near=homeland?all.filter(c=>c.c==homeland&&alive(c)).sort((a,b)=>local(a)-local(b)||(b.g[0]=='News')-(a.g[0]=='News')):[];
  const t=TIMES.map(([k,name,a,b,...s])=>{const cs=all.filter(c=>alive(c)&&inTime(c,k)),m=count(c=>[c.c],cs),N=Object.keys(m).length;return`<a href="#time-${k}" style="--s:${s[0]};--e:${s[1]};--o:${s[2]};--k:${s[3]};--ek:${s[4]};--y:${s[5]}"><i></i><b>${name}</b><span>${N?N+(N==1?' country':' countries'):'Nowhere right now'}</span></a>`}).join('');
- $('rails').innerHTML=(mine.length?rail('My dial',mine,{href:'mine',key:'dial'}):'')+rail('Start here',starters(),{kind:'xl',key:'start'})+sRail()
+ $('rails').innerHTML=(mine.length?rail('My dial',mine,{href:'mine',key:'dial'}):'')+rail('Start here',starters(),{kind:'xl',key:'start'})
  +rail(`From ${head.countries[homeland]?.[0]}`,near.slice(0,16),{href:'country-'+homeland.toLowerCase(),key:'home'})
  +`<section class="rail"><div><h2>Where it’s now…</h2></div><div class="day">${t}</div></section>`
  +rail('News',g('News').slice(0,18),{kind:'rows',href:'genre-news',row:line,key:'News'})+rail('Music',g('Music').slice(0,14),{href:'genre-music',key:'Music'})
@@ -108,7 +108,7 @@ function browse(){
  if(raw.length>=3){clearTimeout(browse.t);browse.t=setTimeout(()=>findShows(raw,myLands(),12).then(r=>{if($('q').value.trim()!==raw||!r.length||view!='browse')return;found1=r;$('shelf').insertAdjacentHTML('beforeend',`<h2>On TV</h2><div class="shows">${r.map(showRow).join('')}</div>`)}),300)}
  if(q){const w=q.split(/\s+/),r=all.filter(c=>alive(c)&&w.every(x=>key(c).includes(x))).sort((a,b)=>norm(b.n).startsWith(q)-norm(a.n).startsWith(q)||local(a)-local(b));list=r;$('shelf').innerHTML=r.length?`<h2>${many1(r.length)}</h2><div class="guide" data-list="list">${r.slice(0,80).map(line).join('')}</div>`:`<p class="none">Nothing matches “${esc($('q').value)}”. Try a country, a language, or part of a channel name.</p>`;return}
  const n=count(c=>c.g),cc=count(c=>c.own?[]:[c.c]),reg={};Object.keys(cc).forEach(c=>(reg[head.countries[c][1]]??=[]).push(c));const L=Object.entries(count(c=>c.l)).sort((a,b)=>b[1]-a[1]);
- $('shelf').innerHTML=`${sRail()}<h2>Genres</h2><div class="gen">${GENRES.filter(g=>n[g]).map(g=>{const[p,s]=art(g,GI[g]);return`<a href="#genre-${slug(g)}" style="background:${p[0]};color:${p[3]}">${s}<b>${g}</b><span>${n[g]}</span></a>`}).join('')}</div>
+ $('shelf').innerHTML=`<h2>Genres</h2><div class="gen">${GENRES.filter(g=>n[g]).map(g=>{const[p,s]=art(g,GI[g]);return`<a href="#genre-${slug(g)}" style="background:${p[0]};color:${p[3]}">${s}<b>${g}</b><span>${n[g]}</span></a>`}).join('')}</div>
  ${(()=>{const t=count(c=>c.t||[]),k=Object.keys(TOPICS).filter(x=>t[x]);return k.length?`<h2>Topics</h2><div class="gen tops">${k.map((x,i)=>{const[p,s]=art(TOPICS[x],i+1,x);return`<a href="#topic-${slug(x)}" style="background:${p[0]};color:${p[3]}">${s}<b>${esc(x)}</b><span>${t[x]}</span></a>`}).join('')}</div>`:''})()}
  <h2>Languages</h2><div class="tongues all">${L.map(tone).join('')}</div><h2>Countries</h2><div class="lands">${Object.keys(reg).sort((a,b)=>reg[b].length-reg[a].length).map(r=>`<h3>${r}</h3>`+reg[r].sort((a,b)=>head.countries[a][0].localeCompare(head.countries[b][0])).map(c=>`<a href="#country-${c.toLowerCase()}"><span class="fan">${all.filter(x=>x.c==c&&alive(x)).slice(0,3).map(x=>pic(x)).join('')}</span><span>${esc(head.countries[c][0])}</span><small>${cc[c]}</small></a>`).join('')).join('')}</div>`}
 const TESTS={topic:v=>c=>!!slug2.t[v]&&!!c.t?.includes(slug2.t[v]),genre:v=>c=>slug2.g[v]&&c.g.includes(slug2.g[v]),country:v=>c=>c.c.toLowerCase()==v,lang:v=>c=>c.l.includes(v),time:v=>c=>inTime(c,v)},slug2={g:Object.fromEntries(GENRES.map(g=>[slug(g),g])),t:Object.fromEntries(Object.keys(TOPICS).map(t=>[slug(t),t]))};
@@ -271,40 +271,53 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
  if(e.key=='/'){e.preventDefault();$('find').click()}
  if(/^\d$/.test(e.key)){digits+=e.key;$('osd').textContent=digits;$('osd').classList.add('on');clearTimeout(dt);dt=setTimeout(()=>{const n=+digits;digits='';play(n<=my.saved.length?by.get(my.saved[n-1]):all.find(c=>c.no==n))},900)}
  if(!cur||view!='live')return;if(e.key=='ArrowUp'||e.key=='PageUp'){e.preventDefault();zap(-1)}if(e.key=='ArrowDown'||e.key=='PageDown'){e.preventDefault();zap(1)}if(e.key=='m')yt?yt.toggleMute():V.muted=!V.muted;if(e.key=='f')$('fs').click();if(e.key==' '&&e.target==B){e.preventDefault();$('pp').click()}});
-// ---- web series: whole seasons from the makers' own YouTube channels (series.json) ----
-let SER=[],sp=null;
-const sAt=id=>my.series?.[id],sLang=s=>s.l.map(tongue).join(', ');
-const sPic=(s,i)=>`<span class="pic">${ident({id:'series:'+s.id,n:s.n,g:['Film and series'],pi:i},esc)}</span>`;
-const sCard=([s,i])=>{const a=sAt(s.id);return`<a class="card" href="#series-${esc(s.id)}" aria-label="${esc(s.n)}, ${esc(s.by)}">${sPic(s,i)}<small>${esc(a?`Carry on: episode ${a[0]+1}`:`${s.by}, ${sLang(s)}`)}</small></a>`};
-// Series you've started come first, the latest first
-const sOrder=()=>kidsOn()?[]:SER.map((s,i)=>[s,i]).sort((a,b)=>(sAt(b[0].id)?.[2]||0)-(sAt(a[0].id)?.[2]||0));
-const sRail=()=>{const a=sOrder();return a.length?`<section class="rail"><div><h2>Free web series</h2><a href="#series">See all</a></div><div class="slide">${a.map(sCard).join('')}</div></section>`:''};
+// ---- shows: web series (series.json) and short films (shorts.json), from their makers' own YouTube channels ----
+let SER=[],SHO=[],sp=null,sLangPick='';
+const VLANGS=['hin','tam','tel','mal','kan'];
+my.vodMiss??={};
+const sKey=x=>(x.v?'f:':'s:')+x.id,sAt=x=>(x.v?my.shorts:my.series)?.[x.id],sLang=x=>x.l.map(tongue).join(', ');
+// A title that came from the wrong channel or wouldn't play here stays off the shelves for a week
+const sGone=x=>Date.now()-(my.vodMiss[sKey(x)]||0)<7*864e5;
+const sPic=(x,i)=>`<span class="pic">${ident({id:sKey(x),n:x.n,g:['Film and series'],pi:i},esc)}</span>`;
+const sHref=x=>`#${x.v?'short':'series'}-${x.id}`;
+const sCard=([x,i])=>{const a=sAt(x);return`<a class="card" href="${sHref(x)}" aria-label="${esc(x.n)}, ${esc(x.by)}">${sPic(x,i)}<small>${esc(a?(x.v?'Carry on watching':`Carry on: episode ${a[0]+1}`):`${x.by}, ${sLang(x)}`)}</small></a>`};
+// The ones you started come first, the latest first
+const sOrder=list=>kidsOn()?[]:list.map((x,i)=>[x,i]).filter(([x])=>!sGone(x)&&(!sLangPick||x.l.includes(sLangPick))).sort((a,b)=>(sAt(b[0])?.[2]||0)-(sAt(a[0])?.[2]||0));
 const sStop=()=>{sp?.t.stop();sp=null};
 const sEps=(n,k)=>Array.from({length:n},(_,j)=>`<button data-ep="${j}" aria-pressed="${j==k}" aria-label="Episode ${j+1}">${j+1}</button>`).join('');
-function series(id){
- sStop();const el=$('series');
- if(!SER.length){el.innerHTML='<p class="none">Loading web series</p>';return}
- const i=SER.findIndex(s=>s.id==id),s=SER[i];
- if(!s||kidsOn()){el.innerHTML=`<div class="bar"><h1>Free web series</h1></div><p class="none sintro">Whole seasons from the makers’ own YouTube channels. They play here in YouTube’s player, ads included.${kidsOn()?' Kids mode is on, so they’re hidden.':''}</p><div class="grid">${sOrder().map(sCard).join('')}</div>`;return}
+function shelf(films){
+ const el=$('shows'),list=films?SHO:SER,got=sOrder(list);
+ const langs=VLANGS.filter(l=>list.some(x=>x.l.includes(l)));
+ el.innerHTML=`<div class="bar"><h1>Shows</h1></div>
+ <div class="chips stabs"><a href="#shows" aria-pressed="${!films}">Web series</a><a href="#shorts" aria-pressed="${!!films}">Short films</a></div>
+ ${kidsOn()?'<p class="none">Kids mode is on, so shows are hidden.</p>':`<div class="chips" id="slangs"><button data-sl="" aria-pressed="${!sLangPick}">All</button>${langs.map(l=>`<button data-sl="${l}" aria-pressed="${sLangPick==l}">${esc(tongue(l))}</button>`).join('')}</div>
+ <p class="none sintro">${films?'Short films':'Whole seasons'} from the makers’ own YouTube channels, in YouTube’s player, ads included.</p>
+ <div class="grid">${got.length?got.map(sCard).join(''):`<p class="none">${list.length?'None in this language yet.':'Loading'}</p>`}</div>`}`;
+ $('slangs')&&($('slangs').onclick=e=>{const b=e.target.closest('[data-sl]');if(b){sLangPick=b.dataset.sl;shelf(films)}})}
+function show(kind,id){
+ sStop();const el=$('shows');
+ if(kind=='shorts'||!id){if(!SER.length&&!SHO.length){el.innerHTML='<p class="none">Loading shows</p>';return}return shelf(kind=='shorts'||kind=='short')}
+ const list=kind=='short'?SHO:SER,i=list.findIndex(x=>x.id==id),x=list[i];
+ if(!x||kidsOn())return shelf(kind=='short');
  if(cur)off();
- const a=sAt(s.id)||[0,0];let n=s.e||0;
- el.innerHTML=`<div class="sstage"><div id="sp"></div><div class="sslate" id="ssl">${sPic(s,i)}<p id="sw">Opening episode ${a[0]+1}</p></div></div>
- <div class="shead"><a class="back" href="#series">All web series</a><h1>${esc(s.n)}</h1><p>${esc([s.by,sLang(s),s.g].filter(Boolean).join(' · '))}</p>${s.a?`<p class="about">${esc(s.a)}</p>`:''}</div>
- <h2 class="sh2">Episodes</h2><div class="eps" id="eps">${sEps(n,a[0])}</div>
- <p class="none">From ${esc(s.by)}’s own YouTube channel, with YouTube’s ads. <a href="https://www.youtube.com/playlist?list=${esc(s.list)}" target="_blank" rel="noopener">Open it on YouTube</a></p>`;
+ const film=!!x.v,a=sAt(x)||[0,0];let n=x.e||0;
+ el.innerHTML=`<div class="sstage"><div id="sp"></div><div class="sslate" id="ssl">${sPic(x,i)}<p id="sw">${film?'Opening the film':`Opening episode ${a[0]+1}`}</p></div></div>
+ <div class="shead"><a class="back" href="${film?'#shorts':'#shows'}">${film?'All short films':'All web series'}</a><h1>${esc(x.n)}</h1><p>${esc([x.by,sLang(x),x.g].filter(Boolean).join(' · '))}</p>${x.a?`<p class="about">${esc(x.a)}</p>`:''}</div>
+ ${film?'':`<h2 class="sh2">Episodes</h2><div class="eps" id="eps">${sEps(n,a[0])}</div>`}
+ <p class="none">From ${esc(x.by)}’s own YouTube channel, with YouTube’s ads. <a href="${film?`https://www.youtube.com/watch?v=${esc(x.v)}`:`https://www.youtube.com/playlist?list=${esc(x.list)}`}" target="_blank" rel="noopener">Open it on YouTube</a></p>`;
  const mark=k=>document.querySelectorAll('#eps [data-ep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ep==k));
- $('eps').onclick=e=>{const b=e.target.closest('[data-ep]');if(b&&sp){sp.t.play(+b.dataset.ep);mark(b.dataset.ep)}};
- const lost=()=>{sp=null;$('ssl').hidden=false;$('sw').textContent='This series won’t play here right now. It may still open on YouTube.'};
- Tube.api().then(()=>{if(view!='series'||!$('sp'))return;
-  sp={id:s.id,t:Tube.series($('sp'),{list:s.list,who:s.who,i:a[0],t:a[1]},{on:()=>{$('ssl').hidden=true},fail:lost,at:(k,t,m)=>{
-   (my.series??={})[s.id]=[k,t,Date.now()];keep();if(m&&m!=n){n=m;$('eps').innerHTML=sEps(n,k)}else mark(k)}})}}).catch(lost)}
+ if(!film)$('eps').onclick=e=>{const b=e.target.closest('[data-ep]');if(b&&sp){sp.t.play(+b.dataset.ep);mark(b.dataset.ep)}};
+ const lost=why=>{sp=null;if(why=='wrong'||why=='blocked'){my.vodMiss[sKey(x)]=Date.now();keep()}$('ssl').hidden=false;$('sw').textContent=`This ${film?'film':'series'} won’t play here right now. It may still open on YouTube.`};
+ const opts={on:()=>{$('ssl').hidden=true},fail:lost,at:(k,t,m)=>{const box=film?(my.shorts??={}):(my.series??={});box[x.id]=[k,t,Date.now()];keep();if(film)return;if(m&&m!=n){n=m;$('eps').innerHTML=sEps(n,k)}else mark(k)}};
+ Tube.api().then(()=>{if(view!='shows'||!$('sp'))return;
+  sp={id:x.id,t:film?Tube.film($('sp'),{v:x.v,who:x.who,t:a[1]},opts):Tube.series($('sp'),{list:x.list,who:x.who,i:a[0],t:a[1]},opts)}}).catch(()=>lost('slow'))}
 
 function route(){
- const h=location.hash.slice(1)||'home',m=h.match(/^(genre|topic|country|lang|time)-(.+)$/),sm=h.match(/^series(?:-(.+))?$/);let v=m?'set':sm?'series':({now:'home',dial:'mine'}[h]||h);if(!['home','live','tvguide','browse','set','mine','multi','series'].includes(v))v='home';if(view=='multi'&&v!='multi')mvStop();if(v!='series')sStop();
- view=v;B.dataset.view=v;for(const s of['home','live','tvguide','browse','set','mine','multi','series'])$(s).hidden=s!=v;
- const tabs={home:'#home',live:'#live',tvguide:'#tvguide',browse:'#browse',set:'#browse',mine:'#mine',multi:'#live',series:'#browse'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const h=location.hash.slice(1)||'home',m=h.match(/^(genre|topic|country|lang|time)-(.+)$/),sm=h.match(/^(shows|shorts|series|short)(?:-(.+))?$/);let v=m?'set':sm?'shows':({now:'home',dial:'mine'}[h]||h);if(!['home','live','tvguide','browse','set','mine','multi','shows'].includes(v))v='home';if(view=='multi'&&v!='multi')mvStop();if(v!='shows')sStop();
+ view=v;B.dataset.view=v;for(const s of['home','live','tvguide','browse','set','mine','multi','shows'])$(s).hidden=s!=v;
+ const tabs={home:'#home',live:'#live',tvguide:'#tvguide',browse:'#browse',set:'#browse',mine:'#mine',multi:'#live',shows:'#shows'};document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==tabs[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  scrollTo(0,0);if(v!='live')from=h;
- if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='tvguide')tvView();if(v=='multi')mvShow();if(v=='series')series(sm[1]);if(v=='home'){prompt1();home();fit();hero(stop,0)}
+ if(v=='set'){f={[m[1]]:m[2]};shown=60;setPage()}if(v=='browse')browse();if(v=='mine')mine();if(v=='tvguide')tvView();if(v=='multi')mvShow();if(v=='shows')show(sm[1],sm[2]);if(v=='home'){prompt1();home();fit();hero(stop,0)}
  if(v=='live'){if(!cur){const c=by.get(my.recent[0])||starters()[0];if(!list.length)list=Object.assign([...listOf(shelfList)],{key:shelfList});play(c,false)}guide();document.querySelector('#strip [aria-selected=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(wide())document.querySelector('.line.on')?.scrollIntoView({block:'center'});scrollTo(0,0)}}
 addEventListener('hashchange',route);addEventListener('resize',()=>{fit();wire()});
 
@@ -440,7 +453,7 @@ const get=async n=>{const i=$('data-'+n);return i?JSON.parse(i.textContent):(awa
  const at=()=>{const s=TOUR.filter(t=>by.get(t[0])).map(t=>[...t,Globe.dusk(t[2],t[3])?.to??24]);tour=s.filter(t=>alive(by.get(t[0]))).sort((a,b)=>(a[4]>23.2?a[4]-24:a[4])-(b[4]>23.2?b[4]-24:b[4]))};at();
  try{const n=count(c=>[c.z]);globe=new Globe($('earth'),{land:world.land,lights:[...Object.entries(world.zones).map(([z,p])=>[...p,n[z]||1]),...TOUR.map(t=>[t[2],t[3],6])]});if(!globe.g)globe=null}catch(e){console.warn(e);globe=null}
  if(globe){globe.sun=Globe.sun().v;globe.onframe=wire;const t=tour[0];globe.lat=aim(t)[0]+10;globe.lon=aim(t)[1]-50}
- get('series').then(x=>{SER=Array.isArray(x)?x.filter(s=>s&&s.id&&/^PL[\w-]{16,40}$/.test(s.list||'')):[];if(view=='home')home();if(view=='series')series(location.hash.match(/^#series-(.+)$/)?.[1]);if(view=='browse')browse()}).catch(()=>{});
+ {const ok=x=>x&&x.id&&x.n&&Array.isArray(x.l)&&x.l.some(l=>VLANGS.includes(l));Promise.all([get('series').catch(()=>[]),get('shorts').catch(()=>[])]).then(([a,b])=>{SER=(Array.isArray(a)?a:[]).filter(x=>ok(x)&&/^PL[\w-]{16,40}$/.test(x.list||''));SHO=(Array.isArray(b)?b:[]).filter(x=>ok(x)&&/^[\w-]{11}$/.test(x.v||''));if(view=='shows'){const m=location.hash.match(/^#(shows|shorts|series|short)(?:-(.+))?$/);show(m?.[1],m?.[2])}})}
  kidsMark();route();if(view=='home'&&globe&&!still)hero(0,2200);if(document.fonts)document.fonts.ready.then(wire);
  // Listings come separately, as the channels can play without them
  get('guide').then(g=>{if(!g?.ch)return;G=g.ch;gAt=g.at;if(view=='live')guide();if(cur)listing(cur)}).catch(()=>{});

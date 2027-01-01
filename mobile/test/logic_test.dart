@@ -140,22 +140,27 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  test('web series: only playlists, hidden in kids mode, your languages, and the ones you started first', () async {
-    final app = await makeApp(), all = Series.parse(asset('series.json'));
-    expect(all.length, greaterThan(5));
-    expect(all.every((s) => s.list.startsWith('PL') && s.who.isNotEmpty && s.by.isNotEmpty), isTrue);
-    expect(Series.parse('[{"id":"x","n":"X","list":"https://example.com"}]'), isEmpty);
+  test('shows: only playlists or videos in the five languages, hidden in kids mode, by language, the ones you started first', () async {
+    final app = await makeApp(), all = Series.parse(asset('series.json')), films = Series.parse(asset('shorts.json'), films: true);
+    expect(all.length, greaterThan(10));
+    expect(films.length, greaterThan(5));
+    expect(all.every((s) => !s.film && s.list.startsWith('PL') && s.who.isNotEmpty && s.by.isNotEmpty), isTrue);
+    expect(films.every((s) => s.film && s.video.length == 11 && s.who.isNotEmpty), isTrue);
+    expect(Series.parse('[{"id":"x","n":"X","l":["hin"],"list":"https://example.com"}]'), isEmpty);
+    expect(Series.parse('[{"id":"x","n":"X","l":["eng"],"list":"PL4x7Of-X4Xhhdfqf9FkR9r1sPnfy8Bd_n"}]'), isEmpty);
     expect(Series.parse('not json'), isEmpty);
     app.setSeries(all);
-    expect(app.seriesShelf.first.id, all.first.id);
+    app.setSeries(films, films: true);
+    expect(app.showShelf().first.id, all.first.id);
     final last = all.last;
-    app.keepSeriesAt(last.id, 2, 95);
-    expect(app.seriesShelf.first.id, last.id);
-    expect(app.seriesAt(last.id), (2, 95));
-    app.setOnly(langs: {'tam'});
-    expect(app.seriesShelf.every((s) => s.langs.contains('tam')), isTrue);
-    app.setOnly(langs: {});
+    app.keepSeriesAt(last, 2, 95);
+    expect(app.showShelf().first.id, last.id);
+    expect(app.seriesAt(last), (2, 95));
+    expect(app.showShelf(lang: 'tam').every((s) => s.langs.contains('tam')), isTrue);
+    expect(app.showShelf(films: true).every((s) => s.film), isTrue);
+    app.showFailed(films.first);
+    expect(app.showShelf(films: true).contains(films.first), isFalse);
     app.startKids('1234');
-    expect(app.seriesShelf, isEmpty);
+    expect(app.showShelf(), isEmpty);
   });
 }
