@@ -21,5 +21,23 @@ const Tube={
     onError:e=>{let v={};try{v=p.getVideoData()||{}}catch{}if(v.author)seen=v.author;if(v.isLive&&Tube.flat(v.author).includes(who||'')&&(e.data==101||e.data==150))blocked=true;next()}}};
    if(m=='one'){o.videoId='live_stream';o.playerVars.channel=id}else{o.playerVars.listType='playlist';o.playerVars.list='UULV'+id.slice(2)}
    p=new YT.Player(d,o)};
-  start(first);return{stop,pause(){p?.pauseVideo?.()},toggleMute(){p?.isMuted?.()?p.unMute():p?.mute?.()}}}
+  start(first);return{stop,pause(){p?.pauseVideo?.()},toggleMute(){p?.isMuted?.()?p.unMute():p?.mute?.()}}},
+ // A web series: the rights holder's own playlist, from episode i at t seconds. An episode from any other channel is skipped.
+ // who: the channel names it may come from, joined by |. at(episode, seconds, episodes) reports where it is every few seconds.
+ series(host,{list,who,i=0,t=0},{full=true,on=()=>{},at=()=>{},fail=()=>{}}={}){
+  const ok=(who||'').split('|').filter(Boolean),mine=a=>!ok.length||ok.some(w=>Tube.flat(a).includes(w));
+  let p=null,over=false,shown=false,skips=0;
+  const n=()=>{try{return(p.getPlaylist()||[]).length}catch{return 0}},k=()=>{try{return p.getPlaylistIndex()}catch{return-1}};
+  const stop=()=>{over=true;clearInterval(tick);clearTimeout(limit);try{p?.destroy()}catch{}host.innerHTML=''};
+  const lose=why=>{if(over)return;stop();fail(why)};
+  const limit=setTimeout(()=>shown||lose('slow'),30000);
+  const say=()=>{if(over||!shown)return;let s=0;try{s=Math.floor(p.getCurrentTime()||0)}catch{}at(Math.max(0,k()),s,n())};
+  const skip=why=>{if(over)return;if(++skips>Math.max(3,n())||k()>=n()-1)return lose(why);p.nextVideo()};
+  const d=document.createElement('div');host.innerHTML='';host.append(d);
+  p=new YT.Player(d,{width:'100%',height:'100%',playerVars:{listType:'playlist',list,index:Math.max(0,i|0),start:Math.max(0,t|0),autoplay:1,playsinline:1,rel:0,fs:full?1:0,origin:location.origin},events:{
+   onStateChange:e=>{if(over)return;let v={};try{v=p.getVideoData()||{}}catch{}if(v.author&&!mine(v.author))return skip('wrong');
+    if(e.data==1){skips=0;if(!shown){shown=true;clearTimeout(limit);on()}}say()},
+   onError:()=>skip('blocked')}});
+  const tick=setInterval(say,5000);
+  return{stop,count:n,play(x){try{p.playVideoAt(x)}catch{}},pause(){try{p.pauseVideo()}catch{}}}}
 };

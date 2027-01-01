@@ -10,6 +10,7 @@ import 'device.dart';
 import 'idents.dart';
 import 'listings.dart';
 import 'scan.dart';
+import 'series.dart';
 import 'sun.dart';
 
 /// A place in the app: home, live, browse, mine, or a set of channels under one or more filters.
@@ -572,6 +573,50 @@ class AppState extends ChangeNotifier {
     later = now();
     prefs.setInt('later', later.millisecondsSinceEpoch);
     notifyListeners();
+  }
+
+  // ---- web series ----
+
+  List<Series> series = const [];
+
+  /// A fresh list from the site replaces the one the app came with.
+  void setSeries(List<Series> s) {
+    if (s.isEmpty) return;
+    series = s;
+    notifyListeners();
+  }
+
+  /// Where each series was left: episode, seconds into it, and when.
+  late final Map<String, List<int>> _seriesAt = () {
+    try {
+      return {
+        for (final e in (jsonDecode(prefs.getString('seriesAt') ?? '{}') as Map<String, dynamic>).entries) e.key: [for (final x in e.value as List) (x as num).toInt()],
+      };
+    } catch (_) {
+      return <String, List<int>>{};
+    }
+  }();
+
+  (int, int)? seriesAt(String id) {
+    final a = _seriesAt[id];
+    return a == null || a.length < 2 ? null : (a[0], a[1]);
+  }
+
+  void keepSeriesAt(String id, int episode, int seconds) {
+    _seriesAt[id] = [episode, seconds, now().millisecondsSinceEpoch];
+    prefs.setString('seriesAt', jsonEncode(_seriesAt));
+  }
+
+  /// After watching, so the rows show where you got to.
+  void seriesSeen() => notifyListeners();
+
+  /// The series to show: none in kids mode, only your languages when you picked some, and the ones you started first.
+  List<Series> get seriesShelf {
+    if (kids) return const [];
+    final s = [for (final x in series) if (onlyLangs.isEmpty || x.langs.any(onlyLangs.contains)) x];
+    int when(Series x) => _seriesAt[x.id]?.elementAtOrNull(2) ?? 0;
+    s.sort((a, b) => when(b) != when(a) ? when(b).compareTo(when(a)) : a.index.compareTo(b.index));
+    return s;
   }
 
   // ---- pages ----

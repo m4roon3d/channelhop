@@ -8,8 +8,10 @@ import 'dart:typed_data';
 import 'package:channelhop/listings.dart';
 import 'package:channelhop/look.dart';
 import 'package:channelhop/net.dart';
+import 'package:channelhop/series.dart';
 import 'package:channelhop/state.dart';
 import 'package:channelhop/ui/home.dart';
+import 'package:channelhop/ui/series.dart';
 import 'package:channelhop/ui/shell.dart';
 import 'package:channelhop/ui/tube.dart';
 import 'package:channelhop/watch.dart';
@@ -338,6 +340,27 @@ void main() {
     await rest(tester);
     await shot(tester, '19-side');
     expect(Hue.ground.a, 1);
+    await close(tester, w);
+  });
+
+  testWidgets('web series', (tester) async {
+    final (app, w) = await boot(tester);
+    app.setSeries(Series.parse(asset('series.json')));
+    await rest(tester);
+    await tester.scrollUntilVisible(find.text('Free web series'), 300, scrollable: find.byType(Scrollable).first);
+    await rest(tester);
+    await shot(tester, '20-series-row');
+    await tester.ensureVisible(find.byType(SeriesCard).first);
+    await rest(tester);
+    await tester.tap(find.byType(SeriesCard).first);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Episodes'), findsOneWidget);
+    expect(find.text('Aspirants'), findsOneWidget);
+    await shot(tester, '21-series');
+    await tester.tap(find.text('3'));
+    await rest(tester);
     await close(tester, w);
   });
 }

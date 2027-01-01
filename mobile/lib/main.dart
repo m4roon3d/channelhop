@@ -12,7 +12,9 @@ import 'package:timezone/data/latest_all.dart' as zones;
 import 'data.dart';
 import 'device.dart';
 import 'listings.dart';
+import 'net.dart';
 import 'pictures.dart';
+import 'series.dart';
 import 'state.dart';
 import 'update.dart';
 import 'ui/home.dart';
@@ -26,15 +28,16 @@ Future<void> main() async {
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Archivo'], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
-  final (prefs, files, cache, world, bundled) = await (
+  final (prefs, files, cache, world, bundled, shows) = await (
     SharedPreferences.getInstance(),
     getApplicationSupportDirectory(),
     getTemporaryDirectory(),
     rootBundle.loadString('assets/world.json').then(World.parse),
     rootBundle.loadString('assets/channels.json'),
+    rootBundle.loadString('assets/series.json').catchError((Object _) => '[]'),
   ).wait;
   final saved = File('${files.path}/channels.json');
-  final app = AppState(prefs, world, await Updater.kept(saved, bundled));
+  final app = AppState(prefs, world, await Updater.kept(saved, bundled))..series = Series.parse(shows);
 
   final device = Device(), link = await device.start();
   final (zone, country) = await device.place();
@@ -79,6 +82,8 @@ Future<void> main() async {
   if (watch.cur != null) watch.remote!.show(watch);
   unawaited(updater.channels());
   unawaited(updater.guide());
+  // The site's list of web series is newer than the one the app came with
+  unawaited(fetch(Uri.parse('${siteBase}series.json'), max: 200000).then((g) => app.setSeries(Series.parse(g.text))).catchError((Object _) {}));
 }
 
 /// A show's start as this phone shows times, for its reminder.

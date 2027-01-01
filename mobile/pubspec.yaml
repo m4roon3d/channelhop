@@ -2,7 +2,7 @@ name: channelhop
 description: "channelhop: world live TV, tuned from where the sun is setting."
 publish_to: 'none'
 
-version: 1.5.0+1
+version: 1.6.0+1
 
 environment:
   sdk: ^3.14.0
@@ -31,6 +31,7 @@ flutter:
     # Copied in from the repo root before a build: see README.md
     - assets/channels.json
     - assets/world.json
+    - assets/series.json
     - assets/fonts/OFL.txt
   shaders:
     - shaders/globe.frag

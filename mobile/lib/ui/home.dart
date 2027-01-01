@@ -10,6 +10,7 @@ import '../look.dart';
 import '../state.dart';
 import '../sun.dart';
 import 'bits.dart';
+import 'series.dart';
 
 /// The globe's painted map and shader, made once at the start.
 class Earth {
@@ -60,6 +61,7 @@ class HomeView extends StatelessWidget {
       () => Rail('My dial', app.dial, list: 'dial', onMore: () => app.go(const Spot('mine'))),
       if (app.recent.length > 1) () => Rail('Watched lately', app.lately, list: 'lately'),
       () => Rail('Start here', app.starters, list: 'start', width: math.min(300, MediaQuery.sizeOf(context).width * .68)),
+      if (app.seriesShelf.isNotEmpty) () => const SeriesRail(),
       if (near.isNotEmpty) () => Rail(app.from(app.home), near.take(20).toList(), list: 'home', onMore: () => set('country', app.home)),
       () => const _DayParts(),
       () => _NewsRows(news, onMore: () => set('genre', 'News')),

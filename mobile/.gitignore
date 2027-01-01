@@ -50,3 +50,4 @@ app.*.map.json
 # Copied from the repo root before a build
 /assets/channels.json
 /assets/world.json
+/assets/series.json

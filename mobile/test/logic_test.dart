@@ -5,6 +5,7 @@ import 'package:channelhop/data.dart';
 import 'package:channelhop/idents.dart';
 import 'package:channelhop/net.dart';
 import 'package:channelhop/scan.dart';
+import 'package:channelhop/series.dart';
 import 'package:channelhop/state.dart';
 import 'package:channelhop/sun.dart';
 import 'package:channelhop/watch.dart';
@@ -137,5 +138,24 @@ void main() {
     expect(w.cur, isNull);
     w.dispose();
     await tester.pump(const Duration(seconds: 3));
+  });
+
+  test('web series: only playlists, hidden in kids mode, your languages, and the ones you started first', () async {
+    final app = await makeApp(), all = Series.parse(asset('series.json'));
+    expect(all.length, greaterThan(5));
+    expect(all.every((s) => s.list.startsWith('PL') && s.who.isNotEmpty && s.by.isNotEmpty), isTrue);
+    expect(Series.parse('[{"id":"x","n":"X","list":"https://example.com"}]'), isEmpty);
+    expect(Series.parse('not json'), isEmpty);
+    app.setSeries(all);
+    expect(app.seriesShelf.first.id, all.first.id);
+    final last = all.last;
+    app.keepSeriesAt(last.id, 2, 95);
+    expect(app.seriesShelf.first.id, last.id);
+    expect(app.seriesAt(last.id), (2, 95));
+    app.setOnly(langs: {'tam'});
+    expect(app.seriesShelf.every((s) => s.langs.contains('tam')), isTrue);
+    app.setOnly(langs: {});
+    app.startKids('1234');
+    expect(app.seriesShelf, isEmpty);
   });
 }
