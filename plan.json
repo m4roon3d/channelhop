@@ -1,0 +1,18084 @@
+{
+"sites": {
+"tataplay.com": 356,
+"i.mjh.nz": 290,
+"airtelxstream.in": 281,
+"dishtv.in": 277,
+"tv.blue.ch": 214,
+"sky.com": 173,
+"epg.iptvx.one": 102,
+"shahid.mbc.net": 98,
+"mi.tv": 97,
+"tv.sfr.fr": 88,
+"tvpassport.com": 67,
+"gatotv.com": 67,
+"sat.tv": 60,
+"teleboy.ch": 58,
+"tvplus.com.tr": 57,
+"webtv.delta.nl": 54,
+"m.tv.sms.cz": 53,
+"programetv.ro": 43,
+"tv.mail.ru": 41,
+"plex.tv": 39,
+"zee5.com": 34,
+"chaines-tv.orange.fr": 33,
+"web.magentatv.de": 33,
+"ontvtonight.com": 32,
+"visionplus.id": 31,
+"elcinema.com": 29,
+"gigatv.3bbtv.co.th": 28,
+"tv.trueid.net": 28,
+"watchyour.tv": 25,
+"digiturk.com.tr": 24,
+"programtv.onet.pl": 19,
+"neo.io": 17,
+"teliatv.ee": 16,
+"ziggogo.tv": 16,
+"wavve.com": 15,
+"tv-programme.telecablesat.fr": 14,
+"reportv.com.ar": 13,
+"siba.com.co": 13,
+"sctv.com.vn": 13,
+"tv24.se": 13,
+"magticom.ge": 12,
+"watch.whaletvplus.com": 11,
+"tv2go.t-2.net": 11,
+"freeview.co.uk": 10,
+"nzxmltv.com": 10,
+"meuguia.tv": 10,
+"tv.nu": 10,
+"programacion-tv.elpais.com": 9,
+"musor.tv": 9,
+"movistarplus.es": 8,
+"horizon.tv": 8,
+"distro.tv": 8,
+"ipko.tv": 8,
+"tv.dir.bg": 8,
+"rthk.hk": 8,
+"cgates.lt": 7,
+"maxstream.tv": 7,
+"galamtv.kz": 7,
+"freetv.tv": 7,
+"tv.cctv.com": 7,
+"tvguide.com": 7,
+"botflix.tv": 6,
+"turksatkablo.com.tr": 6,
+"meo.pt": 6,
+"superguidatv.it": 6,
+"mtel.ba": 6,
+"mytelly.co.uk": 6,
+"nowplayer.now.com": 6,
+"vidio.com": 5,
+"dens.tv": 5,
+"epg.telemach.ba": 5,
+"mujtvprogram.cz": 5,
+"tv.movistar.com.pe": 5,
+"singtel.com": 5,
+"mewatch.sg": 5,
+"telkussa.fi": 5,
+"tvhebdo.com": 5,
+"vrt.be": 5,
+"cableplus.com.uy": 4,
+"dstv.com": 4,
+"tvireland.ie": 4,
+"xumo.tv": 4,
+"maxtvgo.mk": 4,
+"tv.post.lu": 4,
+"orangetv.orange.es": 4,
+"tvguide.myjcom.jp": 4,
+"telsu.fi": 4,
+"vantagetv.ee": 4,
+"ayn.om": 3,
+"tv.lv": 3,
+"epgshare01.online": 3,
+"guidatv.sky.it": 3,
+"osn.com": 3,
+"tapdmv.com": 3,
+"telenet.tv": 3,
+"tvgids.nl": 3,
+"zuragt.mn": 3,
+"directv.com.uy": 2,
+"cubmu.com": 2,
+"dsmart.com.tr": 2,
+"pluto.tv": 2,
+"melita.com": 2,
+"nostv.pt": 2,
+"ruv.is": 2,
+"sjonvarp.is": 2,
+"skyperfectv.co.jp": 2,
+"9tv.co.il": 1,
+"starhubtvplus.com": 1,
+"alexastream.kanal8.mk": 1,
+"aljazeera.com": 1,
+"app.tvufop.com.br": 1,
+"bein.com": 1,
+"canalplus.com": 1,
+"playtv.unifi.com.my": 1,
+"content.astro.com.my": 1,
+"derana.lk": 1,
+"dtv8.net": 1,
+"mako.co.il": 1,
+"frikanalen.no": 1,
+"guida.tv": 1,
+"ionplustv.com": 1,
+"i24news.tv": 1,
+"whattowatch.com": 1,
+"mytvsuper.com": 1,
+"programacion.tcc.com.uy": 1,
+"riahstudio.github.io": 1,
+"rts.ch": 1,
+"virgintvgo.virginmedia.com": 1,
+"tvcesoir.fr": 1,
+"zap.co.ao": 1
+},
+"channels": {
+"Channel9.il": [
+[
+"9tv.co.il",
+"id"
+]
+],
+"AajKiKhabar.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"dishtv.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"Aastha.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"sky.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"AsianNews.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"BigTV24x7.in": [
+[
+"airtelxstream.in",
+"name"
+]
+],
+"GoldminesBollywood.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"GTCPunjabi.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"GuaranteeNews.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"INews.in": [
+[
+"airtelxstream.in",
+"name"
+]
+],
+"IndiaNews.in": [
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"LiveTimes.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"dishtv.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"NewsHour.in": [
+[
+"airtelxstream.in",
+"name"
+]
+],
+"PearTV.in": [
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"PolimerNews.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"PolimerTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"PragNews.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"PrarthanaLife.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"dishtv.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"RozanaSpokesman.in": [
+[
+"airtelxstream.in",
+"name"
+]
+],
+"SandeshNews.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"TNews.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"TNPNews.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"dishtv.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"TV5Kannada.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+]
+],
+"TV27News.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"PocketFilms.in": [
+[
+"airtelxstream.in",
+"name"
+]
+],
+"NewsNation.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"NewsStateUPUK.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"NHBollyFlix.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"NHBollyRaga.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"GreenGoldTV.in": [
+[
+"airtelxstream.in",
+"name"
+]
+],
+"PickleballNow.in": [
+[
+"airtelxstream.in",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"7SMusic.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"9XJalwa.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"9XM.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"9XTashan.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"10TV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AadinathTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AajTak.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"AakaashAath.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AaseervathamTV.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"ABPAnanda.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ABPAsmita.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ABPMajha.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ABPNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"AlankarTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AllTimeMovies.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"OnlyBharat.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"ANBNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ArgusNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AsianetNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"AssamTalks.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"B4UBhojpuri.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"B4UKadak.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"B4UMovies.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"B4UMusic.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"BansalNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"BBCNews.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Bharat24.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"BharatExpress.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"BharatSamachar.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"BhojpuriCinema.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"BIGTV.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"BRKNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ChannelWIN.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ChardiklaTimeTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"CNBCAwaaz.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"CNBCBajar.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"CNBCTV18.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"CNBCTV18PrimeHD.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"CNNNews18.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"CVRNews.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"Dangal2.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DangalTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDArunPrabha.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDBangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDBihar.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDChandana.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDIndia.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"tvpassport.com",
+"id"
+]
+],
+"DDKashir.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDKisan.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDMadhyaPradesh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDNational.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"tvpassport.com",
+"id"
+]
+],
+"DDOdia.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDRajasthan.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDSports.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDTamil.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DDUrdu.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"tvpassport.com",
+"id"
+]
+],
+"DharmSandesh.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"DhoomMusic.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"DivyavaniTV.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"DY365.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"E24.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"Enterr10Bangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"EpicTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ETNowSwadesh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ETVAndhraPradesh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ETVTelangana.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"FaktMarathi.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"EpicBhojpuri.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"France24.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Goldmines.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"GoodnessTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"GoodNewsToday.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"GoodNewsTV.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"EpicKids.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"GulistanNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Gyandarshan.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"HarKhabar.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"HarvestTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"HindiKhabar.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"HistoryTV18.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"HNN24x7.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"HornbillTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"IBC24.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Ind24.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"IndiaAhead.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"IndiaToday.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"IndiaTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"IndiaTVSpeedNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"INH24x7.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"IsaiAruvi.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"IshwarBhaktiTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"JaihindTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"JaiMaharashtra.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"JanamTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"JanTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Jonack.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"KairaliNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KairaliTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KairaliWe.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KalaignarMurasu.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KalaignarTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"starhubtvplus.com",
+"id"
+]
+],
+"KalingaTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KanakNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KaumudyTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KhabarFast.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"KhushbooBangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"LivingIndiaNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"LokshahiNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MadhaTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MahaaMax.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"MakkalTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ManoramaNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ManoranjanTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MathrubhumiNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MazhavilManorama.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MediaOne.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Mh1Music.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Mh1News.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MHOneDilSe.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"MHOneShraddha.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MirrorNow.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MunsifTV.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"NambikkaiTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NDTV24x7.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"NDTVGoodTimes.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"tvpassport.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"NDTVIndia.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"NDTVMadhyaPradeshChhattisgarh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NDTVMarathi.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"NDTVProfit.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"NDTVRajasthan.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News1India.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News7Tamil.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News9Live.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"zee5.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18AssamNorthEast.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News18Bangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18BiharJharkhand.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News18Gujarati.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18India.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18Kannada.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18Kerala.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18MadhyaPradeshChhattisgarh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News18Odia.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18PunjabHaryanaHimachal.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18Rajasthan.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News18TamilNadu.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News18UttarPradeshUttarakhand.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News24.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"News24MPChhattisgarh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NewsLive.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NewsMalayalam24x7.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NewsStateMPCHG.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NewsTamil24x7.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NortheastLive.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"OdishaTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ParasGold.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"PeaceofMindTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Pitaara.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"PowerTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PrarthanaBhawanTV.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"PratidinTime.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Prime9News.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PTCChakde.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PTCMusic.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PTCNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PTCPunjabi.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"PTCPunjabiGold.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PTCSimran.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PublicMovies.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PublicMusic.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PublicTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PudhariNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PuthiyaThalaimurai.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PuthuyugamTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"RaftaarMedia.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"RajDigitalPlus.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajMusixKannada.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajMusixMalayalam.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajMusixTamil.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajMusixTelugu.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajNewsKannada.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajNewsMalayalam.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajNewsTelugu.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RajTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Ramdhenu.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Rang.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ReporterTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RepublicBangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RepublicBharat.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"RepublicKannada.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"RepublicTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"RTIndia.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"RupasiBangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SaamTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Sadhna.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"SafariTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SaiTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"SakshiTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SalaamTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"SangeetBangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SangeetMarathi.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SansadTV1.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SansadTV2.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SanskarTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"SantvaniChannel.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"SathiyamTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SatsangTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Shalom.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ShemarooJosh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ShemarooMarathiBana.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ShemarooTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ShemarooUmang.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"EpicMusic.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ShubhsandeshTV.in": [
+[
+"airtelxstream.in",
+"id"
+]
+],
+"ShubhTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SirippoliTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SubhavaarthaTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SudarshanNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SunNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"TabbarHits.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+]
+],
+"TamilJanam.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"TarangMusic.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"TarangTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"TimesNow.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"TimesNowNavbharat.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"TotalTVHaryana.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Travelxp.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"TV5MondeAsia.fr": [
+[
+"tataplay.com",
+"id"
+],
+[
+"airtelxstream.in",
+"id"
+]
+],
+"TV5News.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"TV9Bangla.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"TV9Bharatvarsh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"TV9Gujarati.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"TV9Kannada.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"TV9Marathi.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"TV9Telugu.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"V6News.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"VasanthTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"VissaTV.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"VistaarNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"VTVNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"WION.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"Zee24Ghanta.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"Zee24Kalak.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"Zee24Taas.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeBharat.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeBiharJharkhand.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeBusiness.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeDelhiNCRHaryana.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeMadhyaPradeshChhattisgarh.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeNews.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeePunjabHaryanaHimachal.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeRajasthan.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"ZeeUttarPradeshUttarakhand.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"Zoom.in": [
+[
+"airtelxstream.in",
+"id"
+],
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Kanal8.mk": [
+[
+"alexastream.kanal8.mk",
+"id"
+]
+],
+"AlJazeera2.qa": [
+[
+"aljazeera.com",
+"id"
+]
+],
+"AlJazeera.qa": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Canal5.uy": [
+[
+"mi.tv",
+"id"
+],
+[
+"cableplus.com.uy",
+"id"
+]
+],
+"UCL.uy": [
+[
+"movistarplus.es",
+"id"
+],
+[
+"cableplus.com.uy",
+"id"
+]
+],
+"Telesur.ve": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"mi.tv",
+"id"
+]
+],
+"DW.de": [
+[
+"tataplay.com",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"TVUFOP.br": [
+[
+"app.tvufop.com.br",
+"id"
+]
+],
+"ArirangTV.kr": [
+[
+"sky.com",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"OmanTV.om": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"OmanSportsTV.om": [
+[
+"ayn.om",
+"id"
+]
+],
+"OmanTVCultural.om": [
+[
+"ayn.om",
+"id"
+]
+],
+"OmanTVMubashir.om": [
+[
+"ayn.om",
+"id"
+]
+],
+"AlJazeeraDocumentary.qa": [
+[
+"bein.com",
+"id"
+]
+],
+"BloombergTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"EuronewsEnglish.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"beINSPORTSXTRA.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"BotflixTV.us": [
+[
+"botflix.tv",
+"id"
+]
+],
+"BotflixRadioo.us": [
+[
+"botflix.tv",
+"id"
+]
+],
+"VH010RobotMusicTelevision.us": [
+[
+"botflix.tv",
+"id"
+]
+],
+"PleasantProgrammingTheRobotMeditationChannel.us": [
+[
+"botflix.tv",
+"id"
+]
+],
+"BotflixKids.us": [
+[
+"botflix.tv",
+"id"
+]
+],
+"BotflixNewsNetwork.us": [
+[
+"botflix.tv",
+"id"
+]
+],
+"Canal26.ar": [
+[
+"mi.tv",
+"id"
+],
+[
+"directv.com.uy",
+"id"
+]
+],
+"TVN.cl": [
+[
+"gatotv.com",
+"id"
+],
+[
+"cableplus.com.uy",
+"id"
+]
+],
+"ArgentinisimaSatelital.ar": [
+[
+"mi.tv",
+"id"
+],
+[
+"cableplus.com.uy",
+"id"
+]
+],
+"CNNenEspanol.us": [
+[
+"mi.tv",
+"id"
+],
+[
+"mi.tv",
+"id"
+]
+],
+"RTenEspanol.ru": [
+[
+"mi.tv",
+"id"
+],
+[
+"reportv.com.ar",
+"id"
+]
+],
+"ZooMoo.sg": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"mi.tv",
+"id"
+]
+],
+"Clan.es": [
+[
+"gatotv.com",
+"id"
+],
+[
+"programacion-tv.elpais.com",
+"id"
+]
+],
+"NHKWorldJapan.jp": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"6ter.fr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"AB1.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"Action.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"Animaux.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"arte.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Automotolachaine.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"BFMBusiness.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"BFMTV.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"ChassePeche.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"CStar.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"DasErste.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"EuronewsFrench.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"France2.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"France3.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"France4.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"France5.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Franceinfo.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Gulli.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"i24NEWSFrench.il": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"LCP.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"LEquipe.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"M6.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"M6Music.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"Mangas.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"Melody.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"MGGTV.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"NRJHits.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"ORF1.at": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ParisPremiere.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"RMCDecouverte.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"RMCStory.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"RTL9.lu": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"SerieClub.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"Teva.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"TF1.fr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"TFX.fr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"ToutelHistoire.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"TraceLatina.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"TV5MondeFranceBelgiumSwitzerlandMonaco.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"UshuaiaTV.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"W9.fr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"AntenneReunion.fr": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+],
+[
+"canalplus.com",
+"id"
+]
+],
+"2TV.lt": [
+[
+"cgates.lt",
+"id"
+]
+],
+"DelfiTV.lt": [
+[
+"cgates.lt",
+"id"
+]
+],
+"FilmUADrama.ua": [
+[
+"cgates.lt",
+"id"
+]
+],
+"InfoTV.lt": [
+[
+"cgates.lt",
+"id"
+]
+],
+"LietuvosRytasTV.lt": [
+[
+"cgates.lt",
+"id"
+]
+],
+"LRTPlius.lt": [
+[
+"cgates.lt",
+"id"
+]
+],
+"LRTTV.lt": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"cgates.lt",
+"id"
+]
+],
+"CurrentTimeTV.cz": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"ChadaTV.ma": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"2MMonde.ma": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"24Horas.es": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Africa24.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"Alarabiya.ae": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"AlArabyTV.qa": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"AlpedHuezTV.fr": [
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"Armenia1.am": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"AsharqNews.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"BFMLyon.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"CCTV4Europe.cn": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"CrimeDistrict.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"CRTV.cm": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"FUSIONTV.mq": [
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"HaberturkTV.tr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"IqraaAfricaEurope.sa": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"KTO.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"LeFigaroTVIledeFrance.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"MadrasFMTV.gp": [
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"Matele.be": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"MBCMasr.eg": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"Medi1TVAfrique.ma": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"MediasetItalia.it": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"MoselleTV.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"MyZenTV.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"ORTM1.ml": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"Rai1.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Rai2.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Rai3.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RaiStoria.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RealMadridTV.es": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"RecordNews.br": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"RotanaClassic.sa": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"RotanaClip.sa": [
+[
+"chaines-tv.orange.fr",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"RotanaMusic.sa": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"RTI1.ci": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"RTNC.cd": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"ScienceVieTV.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"SkyNews.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"T18.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"TebeoTV.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"TRTWorld.tr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TV2.dz": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"TV3CAT.es": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"TVMonaco.mc": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"TVPanorama.sk": [
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"TVR.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"TVRI.id": [
+[
+"chaines-tv.orange.fr",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"VosgesTV.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"ZhejiangInternationalChannel.cn": [
+[
+"chaines-tv.orange.fr",
+"id"
+],
+[
+"maxstream.tv",
+"id"
+]
+],
+"ZitataTV.mq": [
+[
+"chaines-tv.orange.fr",
+"id"
+]
+],
+"RaiNews24.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TGCom24.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"AnimaxAsia.sg": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"CNA.sg": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"TV1.my": [
+[
+"playtv.unifi.com.my",
+"id"
+],
+[
+"content.astro.com.my",
+"id"
+]
+],
+"CGTN.cn": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"NHKWorldPremium.jp": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"mi.tv",
+"id"
+]
+],
+"BBCEarth.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"BBCFirst.uk": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"MoonbugKids.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"AlQuranAlKareemTV.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"BTV.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"CGTNDocumentary.cn": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"DAAITV.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"DaystarTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"DensFoodChannel.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"GarudaTV.id": [
+[
+"cubmu.com",
+"id"
+],
+[
+"vidio.com",
+"id"
+]
+],
+"MDTV.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"MetroTV.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"RT.ru": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"programetv.ro",
+"id"
+]
+],
+"SuperyachtTV.mc": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"cubmu.com",
+"id"
+]
+],
+"Thrill.hk": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"Trans7.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"TransTV.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"TV9Nusantara.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"TVMu.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"AlSunnahAlNabawiyahTV.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"DanceTelevision.nl": [
+[
+"ziggogo.tv",
+"id"
+],
+[
+"dens.tv",
+"id"
+]
+],
+"DIM.ua": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"dens.tv",
+"id"
+]
+],
+"FREEDOM.ua": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"MagnaChannel.id": [
+[
+"dens.tv",
+"id"
+],
+[
+"vidio.com",
+"id"
+]
+],
+"NusantaraTV.id": [
+[
+"dens.tv",
+"id"
+],
+[
+"vidio.com",
+"id"
+]
+],
+"RodjaTV.id": [
+[
+"maxstream.tv",
+"id"
+],
+[
+"dens.tv",
+"id"
+]
+],
+"TVDerana.lk": [
+[
+"derana.lk",
+"id"
+]
+],
+"24TV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"360.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"A2TV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"AHaber.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"APara.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"ASpor.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"ATV.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"BenguturkTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"BeyazTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"BloombergHT.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"DiyanetTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"Ekoturk.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"FlashHaberTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"HaberGlobal.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"HalkTV.tr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"Kanal7.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"KanalD.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"MinikaGo.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"NTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"ShowTV.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"StarTV.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"Tele1.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TGRTHaber.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TRT1.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TRT2.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TRTArabi.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TRTAvaz.tr": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TRTBelgesel.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TRTCocuk.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TRTEBA.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TRTHaber.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TRTKurdi.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TRTMuzik.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TRTSpor.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TRTSporYildiz.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"TRTTurk.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"TV8.tr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"VavTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"digiturk.com.tr",
+"id"
+]
+],
+"PasionesLatinAmerica.us": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"TlnovelasLatinAmerica.mx": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"Enlace.cr": [
+[
+"mi.tv",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"CineLatino.mx": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"TyCSports.ar": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"NTN24.co": [
+[
+"gatotv.com",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"TVChile.cl": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"NuestraTeleInternacional.co": [
+[
+"directv.com.uy",
+"id"
+]
+],
+"9XJhakaas.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"MBCTV.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"NewsLiveBangla.in": [
+[
+"dishtv.in",
+"name"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"AasthaBhajan.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ABNAndhraJyoti.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AmritaTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AsianetSuvarnaNews.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"AyushTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"BalleBalle.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"BhakthiTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AKDCalcuttaNews.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"CTVNAKDPlus.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"DarshanaTV.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"GoldminesMovies.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ChannelDivya.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"GujaratFirst.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"HareKrsnaTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"HinduDharmam.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"HMTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"JinvaniChannel.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"JK24x7News.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"KNewsIndia.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"KhabrainAbhiTak.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"KolkataTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MalaiMurasuTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ManoranjanGrand.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"ManoranjanMovies.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"MusicIndia.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"Nepal1.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Network10.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News1st.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NewsIndia24x7.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"News18DelhiNCRJK.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"News18Marathi.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NewsX.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"OscarMoviesBhojpuri.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PasandTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"PowervisionTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Rengoni.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SadhnaTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SangeetBhojpuri.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SiriKannada.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"SVBC.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"SVBC2.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"Vedic.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"VelichamTV.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"ManoranjanPrime.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"NTVTelugu.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"AasthaKannada.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"AasthaTelugu.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"EpicBharat.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"UniqueTV.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NENews.in": [
+[
+"dishtv.in",
+"id"
+]
+],
+"NewsStatePunjabHaryanaHimachal.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"name"
+]
+],
+"GTCNews.in": [
+[
+"dishtv.in",
+"id"
+],
+[
+"tataplay.com",
+"id"
+]
+],
+"NewsmaxTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"OANPlus.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"StingrayRememberthe80s.ca": [
+[
+"watch.whaletvplus.com",
+"id"
+],
+[
+"distro.tv",
+"id"
+]
+],
+"BusinessRockstars.us": [
+[
+"distro.tv",
+"id"
+]
+],
+"CinePride.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"DungeonTV.us": [
+[
+"distro.tv",
+"id"
+]
+],
+"FrightFlix.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"GalxyTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"SlopesTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"WatchitScream.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"Revry.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"EuronewsSpanish.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"XFCTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"ShopLC.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"RealAmericasVoice.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"FightNetwork.ca": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"AfricanewsEnglish.fr": [
+[
+"watch.whaletvplus.com",
+"id"
+],
+[
+"distro.tv",
+"id"
+]
+],
+"FUELTV.pt": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"GustoTV.ca": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"JewishLifeTelevision.us": [
+[
+"distro.tv",
+"id"
+],
+[
+"tvpassport.com",
+"name"
+]
+],
+"RVTV.us": [
+[
+"distro.tv",
+"id"
+]
+],
+"WineWatchesWhiskey.us": [
+[
+"distro.tv",
+"id"
+]
+],
+"OnTV4U.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"distro.tv",
+"id"
+]
+],
+"LoveNature.ca": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"DreamTurk.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"dsmart.com.tr",
+"id"
+]
+],
+"TV4.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"turksatkablo.com.tr",
+"id"
+]
+],
+"EuroD.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"HTSporTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"dsmart.com.tr",
+"id"
+]
+],
+"EWTN.us": [
+[
+"sky.com",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"SABC1.za": [
+[
+"dstv.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SABC2.za": [
+[
+"dstv.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SABC3.za": [
+[
+"dstv.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SABCNews.za": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"dstv.com",
+"name"
+]
+],
+"DTV8.gy": [
+[
+"dtv8.net",
+"id"
+]
+],
+"MBC1.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBC4.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBCPlusDrama.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"SharjahTV.ae": [
+[
+"sat.tv",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"MBCDrama.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"iFilmArabic.ir": [
+[
+"sat.tv",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"AlJadeed.lb": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"MBCBollywood.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"ZeeAlwan.ae": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"AlSharqiyaMinKabla.ae": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"MBCMasr2.eg": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"RotanaCinemaKSA.sa": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"SBC.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AmmanTV.jo": [
+[
+"sat.tv",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"FujairahTV.ae": [
+[
+"sat.tv",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"AlRasheedTV.iq": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"ElWatania1.tn": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"KTV1.kw": [
+[
+"sky.com",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"LanaTV.lb": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"JordanTV.jo": [
+[
+"sky.com",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"QatarTelevision.qa": [
+[
+"sat.tv",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"AlManar.lb": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"ElWatania2.tn": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"MBCIraq.iq": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"LBC.sa": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"AlIraqia.iq": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"AlSaudiya.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBC5.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"ThikrayatTV.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"UTV.iq": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"BahrainTV.bh": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"AlArabyTV2.qa": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"DijlahTV.iq": [
+[
+"sat.tv",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"Althania.sy": [
+[
+"elcinema.com",
+"id"
+],
+[
+"elcinema.com",
+"id"
+]
+],
+"MBCMasrDrama.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"BBCFour.uk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"BBCOne.uk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Channel4.uk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"GREATmovies.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"GREATromance.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"TG4.ie": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"1Plus1International.ua": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"meo.pt",
+"id"
+]
+],
+"2x2.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Channel8.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"360News.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"360TuneBox.nl": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"AbaiTV.kz": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"ABCNewsLive.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"AgroTVMoldova.md": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"ArmyTV.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Astrahan24.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Avers.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Balapan.kz": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"galamtv.kz",
+"id"
+]
+],
+"Balastan.kg": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Belgorod24.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"BTV.ug": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"CBCSport.az": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Dacha.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"ducktv.sk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"ducktvPLUS.sk": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"EspresoTV.ua": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Eurasia.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"FoxBusinessNetwork.us": [
+[
+"sky.com",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"GolfChannel.us": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"Groznyj.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Armenia2.am": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"StingrayiConcerts.ca": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Carousel.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"Crimea24.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Music.kg": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Sport.kg": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"KusKus.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Kyiv.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Legendarnyy24.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Pingviins.lv": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"LRTLituanica.lt": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"LTV1.lv": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.lv",
+"id"
+]
+],
+"LTV7.lv": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.lv",
+"id"
+]
+],
+"Maidan.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Mega.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Millet.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Ministerstvoidey.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Moldova1.md": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Moldova2.md": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Muzhskoy.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Muzvar.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"HopeChannelRussia.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"NashaTema.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"NauticalChannel.it": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"NizhniyNovgorod24.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"NST.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"NTM.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"NTN.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"NTV.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"OckoBlack.cz": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"Ocko.cz": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"OckoExpres.cz": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"OckoStar.cz": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"PerviyInformationniy.by": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"PerviyKrymskiy.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Friday.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Polsat.pl": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"PolsatNews.pl": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"PolsatNews2.pl": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"Prima.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"ProBusiness.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Prodvizhenie.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"PTV.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"RadostMoya.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Rivne1.ua": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"RTVi.ru": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"RUTV.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Russkiyroman.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"SanktPeterburg.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Sever.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"ShoppingLive.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Soyuz.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Spas.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"STV.by": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Subbota.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Tamyr.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"TBNArmenia.us": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"TSV.md": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"TeleDom.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"TiJi.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"TraceSportStars.fr": [
+[
+"mi.tv",
+"id"
+],
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"3ABNRussia.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"TVPuls.pl": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"TVCentr.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"TVPPolonia.pl": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Ulytau.kz": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"UniverTV.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"Vitebsk.by": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"VIVARussia.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"HuzurTV.ru": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"5Sport.il": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"5Sport4K.il": [
+[
+"epg.iptvx.one",
+"id"
+]
+],
+"U.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Yuvelirochka.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"ZDF.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Zvezda.ru": [
+[
+"epg.iptvx.one",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"IDJTV.rs": [
+[
+"epg.telemach.ba",
+"id"
+],
+[
+"epg.telemach.ba",
+"id"
+]
+],
+"RTVNoviPazar.rs": [
+[
+"epg.telemach.ba",
+"id"
+],
+[
+"epg.telemach.ba",
+"id"
+]
+],
+"Nova.rs": [
+[
+"epg.telemach.ba",
+"id"
+]
+],
+"AMGTV.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"epgshare01.online",
+"name"
+]
+],
+"BizTV.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"epgshare01.online",
+"name"
+]
+],
+"HopeChannelNorthAmerica.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"Movies.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"PBSKids.us": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"tvpassport.com",
+"name"
+]
+],
+"RetroTV.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"WATCDT571.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"epgshare01.online",
+"name"
+]
+],
+"Channel13.il": [
+[
+"freetv.tv",
+"id"
+]
+],
+"Keshet12.il": [
+[
+"freetv.tv",
+"id"
+],
+[
+"mako.co.il",
+"id"
+]
+],
+"KnessetChannel.il": [
+[
+"freetv.tv",
+"id"
+]
+],
+"Kan11.il": [
+[
+"freetv.tv",
+"id"
+]
+],
+"KanEducational.il": [
+[
+"freetv.tv",
+"id"
+]
+],
+"Makan33.il": [
+[
+"freetv.tv",
+"id"
+]
+],
+"Now14.il": [
+[
+"freetv.tv",
+"id"
+]
+],
+"BBCTwo.uk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"GBNews.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"HobbyMaker.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"LatestTV.uk": [
+[
+"freeview.co.uk",
+"id"
+]
+],
+"Pop.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"QVC.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"RevelationTV.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"S4C.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"talkSPORT.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"TalkTV.uk": [
+[
+"freeview.co.uk",
+"id"
+],
+[
+"tvireland.ie",
+"id"
+]
+],
+"TBNUK.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"TinyPop.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"TJC.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"TogetherTV.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"freeview.co.uk",
+"id"
+]
+],
+"WildEarth.za": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Frikanalen.no": [
+[
+"frikanalen.no",
+"id"
+]
+],
+"TDK42.kz": [
+[
+"galamtv.kz",
+"id"
+]
+],
+"Mir.ru": [
+[
+"tv.mail.ru",
+"id"
+],
+[
+"galamtv.kz",
+"id"
+]
+],
+"JibekJoly.kz": [
+[
+"galamtv.kz",
+"id"
+]
+],
+"Novoetelevidenie.kz": [
+[
+"galamtv.kz",
+"id"
+]
+],
+"KTK.kz": [
+[
+"galamtv.kz",
+"id"
+]
+],
+"Qazaqstan.kz": [
+[
+"galamtv.kz",
+"id"
+]
+],
+"AgrotendenciaTV.cr": [
+[
+"gatotv.com",
+"id"
+],
+[
+"reportv.com.ar",
+"id"
+]
+],
+"Antena7.do": [
+[
+"gatotv.com",
+"id"
+]
+],
+"AztecaUno.mx": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"BabyFirst.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal1.co": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal3.gt": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal4.cr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal5ElLider.hn": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal6.cr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal8.cr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal11.cr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Canal13.cl": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"CanalInstitucional.co": [
+[
+"gatotv.com",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"CanalSurAndalucia.es": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"CaracolTV.co": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"CDN.do": [
+[
+"gatotv.com",
+"id"
+]
+],
+"CDNDeportes.do": [
+[
+"gatotv.com",
+"id"
+]
+],
+"ChileVision.cl": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"ColorVision.do": [
+[
+"gatotv.com",
+"id"
+]
+],
+"EcuadorTV.ec": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Ecuavisa.ec": [
+[
+"gatotv.com",
+"id"
+]
+],
+"ETB1.es": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"ETB2.es": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"Gamavision.ec": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Guatevision.gt": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"IngenioTV.mx": [
+[
+"gatotv.com",
+"id"
+]
+],
+"IntiTV.ec": [
+[
+"gatotv.com",
+"id"
+]
+],
+"La1.es": [
+[
+"gatotv.com",
+"id"
+],
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"La2.es": [
+[
+"gatotv.com",
+"id"
+],
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"Latina.pe": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"MariaVision.mx": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"Mega.cl": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"MegavisionCanal21.sv": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"MexiquenseTV.mx": [
+[
+"gatotv.com",
+"id"
+]
+],
+"ParaguayTV.py": [
+[
+"gatotv.com",
+"id"
+]
+],
+"RCNNovelas.co": [
+[
+"gatotv.com",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"SemillitasTV.us": [
+[
+"gatotv.com",
+"id"
+]
+],
+"SenalColombia.co": [
+[
+"gatotv.com",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"SNT.py": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Teleamazonas.ec": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Teledeporte.es": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"TeleFormula.mx": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Teleislas.co": [
+[
+"gatotv.com",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"Telemadrid.es": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"Telemicro.do": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Telepacifico.co": [
+[
+"gatotv.com",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"Telesistema11.do": [
+[
+"gatotv.com",
+"id"
+]
+],
+"Teleuniverso.do": [
+[
+"gatotv.com",
+"id"
+]
+],
+"TelevisionCanaria.es": [
+[
+"gatotv.com",
+"id"
+],
+[
+"programacion-tv.elpais.com",
+"id"
+]
+],
+"Trece.py": [
+[
+"gatotv.com",
+"id"
+]
+],
+"TSi.hn": [
+[
+"gatotv.com",
+"id"
+]
+],
+"TUDN.mx": [
+[
+"gatotv.com",
+"id"
+]
+],
+"TUDN.us": [
+[
+"gatotv.com",
+"id"
+],
+[
+"tvpassport.com",
+"name"
+]
+],
+"TVEInternacionalAmerica.es": [
+[
+"mi.tv",
+"id"
+],
+[
+"mi.tv",
+"id"
+]
+],
+"UniversalTVLatinAmerica.us": [
+[
+"mi.tv",
+"id"
+],
+[
+"mi.tv",
+"id"
+]
+],
+"VivaNicaraguaCanal13.ni": [
+[
+"gatotv.com",
+"id"
+]
+],
+"VTV.hn": [
+[
+"mi.tv",
+"id"
+],
+[
+"gatotv.com",
+"id"
+]
+],
+"WAPATV41.pr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"WAPATV42.pr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"WIPRTV61.pr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"WKAQTV22.pr": [
+[
+"gatotv.com",
+"id"
+]
+],
+"ThaiPBS.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"ALTV.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+]
+],
+"TSports7.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+]
+],
+"ThaiParliamentTelevision.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+]
+],
+"TNN16.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"NationTV.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"WorkpointTV.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"True4U.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"GMM25.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"MCOTHD.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"One31.th": [
+[
+"gigatv.3bbtv.co.th",
+"name"
+]
+],
+"ThairathTV.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"AmarinTV.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"id"
+]
+],
+"DLTV1.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV2.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV3.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV4.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV5.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV6.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV7.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV8.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV9.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV10.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV11.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV12.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV13.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV14.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"DLTV15.th": [
+[
+"gigatv.3bbtv.co.th",
+"id"
+],
+[
+"tv.trueid.net",
+"name"
+]
+],
+"Canale5.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Italia1.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Italia2.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Rete4.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"LA7.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Rai4.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"7Gold.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"superguidatv.it",
+"id"
+]
+],
+"Cine34.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ClassCNBC.it": [
+[
+"sky.com",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"DonnaTV.it": [
+[
+"superguidatv.it",
+"id"
+],
+[
+"guida.tv",
+"id"
+]
+],
+"GamberoRossoChannel.it": [
+[
+"sky.com",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"InterTV.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Iris.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Super.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TV2000.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"La5.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"20.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RaiGulp.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RadioNorbaTV.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RTL1025TV.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RaiYoyo.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"EuronewsItalian.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"SanMarinoRTV.sm": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Sportitalia.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"SuperTennis.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"DeejayTV.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"HorseTV.it": [
+[
+"sky.com",
+"id"
+],
+[
+"guidatv.sky.it",
+"id"
+]
+],
+"ACISportTV.it": [
+[
+"sky.com",
+"id"
+],
+[
+"superguidatv.it",
+"id"
+]
+],
+"EQUtv.it": [
+[
+"sky.com",
+"id"
+],
+[
+"guidatv.sky.it",
+"id"
+]
+],
+"RadioItaliaTV.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TopCrime.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Radiofreccia.it": [
+[
+"sky.com",
+"id"
+],
+[
+"superguidatv.it",
+"id"
+]
+],
+"Value24TV.it": [
+[
+"sky.com",
+"id"
+],
+[
+"guidatv.sky.it",
+"id"
+]
+],
+"TVLux.sk": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"mujtvprogram.cz",
+"id"
+]
+],
+"BarrandovKrimi.cz": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"mujtvprogram.cz",
+"id"
+]
+],
+"TVNoe.cz": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"mujtvprogram.cz",
+"id"
+]
+],
+"MnauTV.cz": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"mujtvprogram.cz",
+"id"
+]
+],
+"TVRaj.sk": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"RetroMusicTV.cz": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"mujtvprogram.cz",
+"id"
+]
+],
+"SlagerOriginal.cz": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"SlagerMuzika.cz": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"ORF2.at": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"ORFIII.at": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"FastFunBox.nl": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"HirTV.hu": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"ATV.hu": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"EuronewsHungarian.fr": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"WELT.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"VOX.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TurboTV.sk": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"horizon.tv",
+"id"
+]
+],
+"FashionBox.nl": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"ABCEntertains.au": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"ABCTV.au": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"CricketGold.au": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"SkyRacing1.au": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SkyRacing2.au": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ABCKids.au": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ABCNews.au": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"Channel9.au": [
+[
+"ontvtonight.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"9Gem.au": [
+[
+"ontvtonight.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"9Life.au": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"9Go.au": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"ontvtonight.com",
+"id"
+]
+],
+"10Bold.au": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ABCTVPlus.au": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"C31Melbourne.au": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Channel44.au": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"AusbizTV.au": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"i24NEWSEnglishWorld.il": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tv.blue.ch",
+"id"
+]
+],
+"MSNOW.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"BloombergOriginals.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"tickerNews.au": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"NatureTime.ca": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"MeTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tvpassport.com",
+"id"
+]
+],
+"EurovisionSport.uk": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"IONPlus.us": [
+[
+"ionplustv.com",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ScaresbyShudder.us": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"HasbroLegends.us": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"TheDoctors.us": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ACLCornholeTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"AdventureEarth.de": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"AfroLandTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"AMCenEspanol.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"AztecaInternacional.mx": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"BounceXL.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"BratTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Buzzr.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"CampSpoopy.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"CBCNewsNetwork.ca": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"CheddarNews.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"CNNHeadlines.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"CookingPanda.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"CourtTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"CuriosityNOW.de": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"DocumentaryPlus.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"EuronewsGerman.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"EuronewsPortuguese.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"F1Channel.ie": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"FIFAPlus.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"FilmRiseClassicTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"FoxWeather.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"FTFSports.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"GritXtra.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"HallmarkMoviesMore.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Heartland.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"InsideCrime.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"InWonder.nl": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ITVDeportes.mx": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"JustforLaughsGags.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"LiveNOWfromFOX.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"MrBeanLiveAction.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"MysteryTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Newsmax2.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"PeopleAreAwesome.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"RacerSelect.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"RCNMas.co": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"RevryLatinX.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"ScrippsNews.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ShemarooBollywood.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"SNLVault.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"SonicTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"StingrayGreatestHolidayHits.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"TennisChannel.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"TheGrahamNortonShow.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ToonGoggles.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"TopGear.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"TSNTheOcho.ca": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"TV5MondeInfo.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"Unbeaten.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"WatchitKID.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"WillowSports.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"WuTangCollection.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"YahooFinance.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"YuGiOh.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"Actualidad360.es": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"TV5MONDEChefs.fr": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"RedBullTV.at": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"TerraMaterWILD.de": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"SalemNewsChannel.us": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"QVC2.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"xumo.tv",
+"id"
+]
+],
+"HSN.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"KartoonChannel.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"pluto.tv",
+"id"
+]
+],
+"Now90s00s.uk": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TheFirstTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"pluto.tv",
+"id"
+]
+],
+"VevoPop.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ImagenTV.mx": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"TVCultura.br": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"TikTokRadioBrasil.br": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"LoveThePlanet.es": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"MVSTV.mx": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"QVC.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tvpassport.com",
+"id"
+]
+],
+"DraftKingsNetwork.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"xumo.tv",
+"id"
+]
+],
+"WeatherNation.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"Caillou.fr": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"TOPBarca.pl": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"NBCLXHome.us": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"VenevisionInternacional.ve": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"AmericanNinjaWarrior.us": [
+[
+"i.mjh.nz",
+"name"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"JewelryTV.us": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"tvpassport.com",
+"id"
+]
+],
+"Nachrichten360.de": [
+[
+"plex.tv",
+"id"
+],
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"DeluxeLounge.de": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"DeluxeRap.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"MoreThanSportsTV.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"plex.tv",
+"id"
+]
+],
+"SpaceLivepoweredbysen.uk": [
+[
+"xumo.tv",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"FIFAPlusWomen.uk": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"Now80s.uk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ZeeOne.uk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"PitaaraComedy.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"DivyaBhajan.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ZeeComedyNation.in": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ZeeDilSe.in": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ZeeHorrorNights.in": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"ZeeSouthFlix.in": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"CineJomjomat.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"IndiaTVAapKiAdalat.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"SouthStation.in": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"BollywoodMasala.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"Bollygold.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"BhaktiPlay.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"ZeeCineClassic.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"TheJungleBook.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"TheMovieClub.in": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"HappyKids.us": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"HollyWire.us": [
+[
+"i.mjh.nz",
+"id"
+]
+],
+"NegociosTV.es": [
+[
+"watch.whaletvplus.com",
+"id"
+],
+[
+"movistarplus.es",
+"id"
+]
+],
+"BFM2.fr": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"i.mjh.nz",
+"name"
+]
+],
+"RMCLife.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"ClassTVModa.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ItalianFishingTV.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"GiornaleRadioTV.it": [
+[
+"i.mjh.nz",
+"name"
+]
+],
+"Firstlight.nz": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"nzxmltv.com",
+"id"
+]
+],
+"ParliamentTV.nz": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"nzxmltv.com",
+"id"
+]
+],
+"TVNZ1.nz": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"nzxmltv.com",
+"id"
+]
+],
+"TVNZ2.nz": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"nzxmltv.com",
+"id"
+]
+],
+"TVNZDUKE.nz": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"nzxmltv.com",
+"id"
+]
+],
+"WhakaataMaori.nz": [
+[
+"i.mjh.nz",
+"id"
+],
+[
+"nzxmltv.com",
+"id"
+]
+],
+"i24NEWSArabic.il": [
+[
+"sat.tv",
+"id"
+],
+[
+"i24news.tv",
+"id"
+]
+],
+"A2CNN.al": [
+[
+"ipko.tv",
+"id"
+]
+],
+"KanalDDrama.tr": [
+[
+"ipko.tv",
+"id"
+],
+[
+"tv.movistar.com.pe",
+"id"
+]
+],
+"Kohavision.xk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"ipko.tv",
+"id"
+]
+],
+"RTK3.xk": [
+[
+"ipko.tv",
+"id"
+]
+],
+"RTV21.xk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"ipko.tv",
+"id"
+]
+],
+"ShowTurk.tr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"Syri.al": [
+[
+"ipko.tv",
+"id"
+]
+],
+"T7.xk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"ipko.tv",
+"id"
+]
+],
+"TV5MondeEurope.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TVArta.xk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"ipko.tv",
+"id"
+]
+],
+"VizionPlus.al": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"3sat.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"4FunKids.pl": [
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"4FunTV.pl": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"Channel5.ua": [
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"AnixeHDSerie.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ARDalpha.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"BVN.nl": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TVCentral.sk": [
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"CredoTV.ro": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programetv.ro",
+"id"
+]
+],
+"DeluxeMusic.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"EuronewsRussian.fr": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"Galaxy4.hu": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programetv.ro",
+"id"
+]
+],
+"HAHATV.sk": [
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"hrfernsehen.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"HRT2.hr": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"neo.io",
+"id"
+]
+],
+"HRT3.hr": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"neo.io",
+"id"
+]
+],
+"HRT4.hr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"K2.ua": [
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"KiKA.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"phoenix.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Puls2.pl": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"Russia24.ru": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"tagesschau24.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TVDK.sk": [
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"TV3.es": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programacion-tv.elpais.com",
+"id"
+]
+],
+"TV4.pl": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"Belarus24.by": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"TVPovazie.sk": [
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"TVTrwam.pl": [
+[
+"m.tv.sms.cz",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"TVCGMNE.me": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"m.tv.sms.cz",
+"id"
+]
+],
+"ZDFinfo.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ZDFneo.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"1TV.ge": [
+[
+"magticom.ge",
+"id"
+]
+],
+"ImediTV.ge": [
+[
+"magticom.ge",
+"id"
+]
+],
+"GulliGirl.ru": [
+[
+"tv.mail.ru",
+"id"
+],
+[
+"magticom.ge",
+"id"
+]
+],
+"RussiaK.ru": [
+[
+"tv.mail.ru",
+"id"
+],
+[
+"magticom.ge",
+"id"
+]
+],
+"Ertsulovneba.ge": [
+[
+"magticom.ge",
+"id"
+]
+],
+"PalitraNews.ge": [
+[
+"magticom.ge",
+"id"
+]
+],
+"RBKTV.ru": [
+[
+"tv.mail.ru",
+"id"
+],
+[
+"magticom.ge",
+"id"
+]
+],
+"AzTV.az": [
+[
+"turksatkablo.com.tr",
+"id"
+],
+[
+"magticom.ge",
+"id"
+]
+],
+"2TV.ge": [
+[
+"magticom.ge",
+"id"
+]
+],
+"RioniTV.ge": [
+[
+"magticom.ge",
+"id"
+]
+],
+"Nauka.ru": [
+[
+"magticom.ge",
+"id"
+]
+],
+"Formula.ge": [
+[
+"magticom.ge",
+"id"
+]
+],
+"AniplusAsia.sg": [
+[
+"maxstream.tv",
+"id"
+],
+[
+"singtel.com",
+"id"
+]
+],
+"DaVinciAsia.de": [
+[
+"maxstream.tv",
+"id"
+]
+],
+"DMITV.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"Moji.id": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"MQTV.id": [
+[
+"maxstream.tv",
+"id"
+]
+],
+"MyKidz.id": [
+[
+"maxstream.tv",
+"id"
+]
+],
+"TheIndonesiaChannel.id": [
+[
+"maxstream.tv",
+"id"
+]
+],
+"TVRIWorld.id": [
+[
+"tataplay.com",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Sitel.mk": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"Kanal5.mk": [
+[
+"tv2go.t-2.net",
+"id"
+],
+[
+"maxtvgo.mk",
+"id"
+]
+],
+"NasaTV.mk": [
+[
+"neo.io",
+"id"
+],
+[
+"maxtvgo.mk",
+"id"
+]
+],
+"MRT2.mk": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"Alsat.mk": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"MRTSobraniskikanal.mk": [
+[
+"maxtvgo.mk",
+"id"
+]
+],
+"TVShenja.mk": [
+[
+"maxtvgo.mk",
+"id"
+]
+],
+"CanaleItalia.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"GODTV.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"SmashTV.mt": [
+[
+"melita.com",
+"id"
+]
+],
+"One.mt": [
+[
+"melita.com",
+"id"
+]
+],
+"ARTV.pt": [
+[
+"meo.pt",
+"id"
+],
+[
+"nostv.pt",
+"id"
+]
+],
+"BNT4.bg": [
+[
+"meo.pt",
+"id"
+],
+[
+"tv.dir.bg",
+"id"
+]
+],
+"GaliciaTVEuropa.es": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"KuriakosTV.pt": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"meo.pt",
+"id"
+]
+],
+"PortoCanal.pt": [
+[
+"tv.sfr.fr",
+"id"
+],
+[
+"tv.post.lu",
+"id"
+]
+],
+"RedeGlobo.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meo.pt",
+"id"
+]
+],
+"TVMaanaim.br": [
+[
+"meo.pt",
+"id"
+]
+],
+"Band.br": [
+[
+"meuguia.tv",
+"id"
+]
+],
+"BandSports.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"TVCamara.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"TVGazeta.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"BandNews.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"Record.br": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"mi.tv",
+"id"
+]
+],
+"RedeTV.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"TVAparecida.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"TVBrasil.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"TerraViva.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"RedeVida.br": [
+[
+"mi.tv",
+"id"
+],
+[
+"meuguia.tv",
+"id"
+]
+],
+"Channel8.sg": [
+[
+"singtel.com",
+"id"
+],
+[
+"mewatch.sg",
+"id"
+]
+],
+"ChannelU.sg": [
+[
+"singtel.com",
+"id"
+],
+[
+"mewatch.sg",
+"id"
+]
+],
+"DragonTVInternational.cn": [
+[
+"singtel.com",
+"id"
+],
+[
+"mewatch.sg",
+"id"
+]
+],
+"meWATCHLIVE1.sg": [
+[
+"mewatch.sg",
+"id"
+]
+],
+"Suria.sg": [
+[
+"singtel.com",
+"id"
+],
+[
+"mewatch.sg",
+"id"
+]
+],
+"247CanaldeNoticias.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"Canal10Cordoba.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"CanalLuz.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"CanalOrbe21.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"GarageTVLatinAmerica.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"HispanTV.ir": [
+[
+"mi.tv",
+"id"
+]
+],
+"HolaTVLatinAmerica.us": [
+[
+"mi.tv",
+"id"
+],
+[
+"reportv.com.ar",
+"id"
+]
+],
+"MusicTop.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"NETTV.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"TelefeRosario.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"Telemax.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"AmazonSat.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"TVAssembleiaCeara.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"RedeMeioNorte.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"RBATV.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"RecordTVSaoPaulo.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"BoasNovas.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"RedeBrasil.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"RedeGospel.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"RedeMinas.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"SBTNacional.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"SESCTV.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"SICTV.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"SBNTVInternational.us": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"TVACritica.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"TVClube.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"TVGuara.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"TVERS.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"Canal7Jujuy.ar": [
+[
+"mi.tv",
+"id"
+]
+],
+"Canal9BioBioTelevision.cl": [
+[
+"mi.tv",
+"id"
+]
+],
+"13C.cl": [
+[
+"mi.tv",
+"id"
+]
+],
+"CanalISB.cl": [
+[
+"mi.tv",
+"id"
+]
+],
+"LaRed.cl": [
+[
+"mi.tv",
+"id"
+]
+],
+"NuevoTiempo.br": [
+[
+"mi.tv",
+"id"
+]
+],
+"TVSenado.cl": [
+[
+"mi.tv",
+"id"
+]
+],
+"UCVTV.cl": [
+[
+"mi.tv",
+"id"
+]
+],
+"AlientoVision.us": [
+[
+"mi.tv",
+"id"
+],
+[
+"tvpassport.com",
+"name"
+]
+],
+"CanalCapital.co": [
+[
+"mi.tv",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"CanalRCN.co": [
+[
+"mi.tv",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"Cosmovision.co": [
+[
+"mi.tv",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"Cristovision.co": [
+[
+"mi.tv",
+"id"
+],
+[
+"siba.com.co",
+"id"
+]
+],
+"EnlaceJuvenil.cr": [
+[
+"mi.tv",
+"id"
+]
+],
+"AlfaOmegaVision.hn": [
+[
+"mi.tv",
+"id"
+]
+],
+"BethelTV.pe": [
+[
+"mi.tv",
+"id"
+],
+[
+"reportv.com.ar",
+"id"
+]
+],
+"Canal11.hn": [
+[
+"mi.tv",
+"id"
+]
+],
+"CCIChannel.hn": [
+[
+"mi.tv",
+"id"
+]
+],
+"CDMInternacional.pr": [
+[
+"mi.tv",
+"id"
+]
+],
+"DTV.hn": [
+[
+"mi.tv",
+"id"
+]
+],
+"HCH.hn": [
+[
+"mi.tv",
+"id"
+]
+],
+"Teleceiba.hn": [
+[
+"mi.tv",
+"id"
+]
+],
+"ATVSur.pe": [
+[
+"mi.tv",
+"id"
+]
+],
+"LaTele.pe": [
+[
+"mi.tv",
+"id"
+]
+],
+"GlobalTV.pe": [
+[
+"mi.tv",
+"id"
+],
+[
+"tv.movistar.com.pe",
+"id"
+]
+],
+"TVPeru.pe": [
+[
+"mi.tv",
+"id"
+],
+[
+"tv.movistar.com.pe",
+"id"
+]
+],
+"TVOCanal23.sv": [
+[
+"mi.tv",
+"id"
+]
+],
+"Canal10.sv": [
+[
+"mi.tv",
+"id"
+]
+],
+"MegavisionCanal19.sv": [
+[
+"mi.tv",
+"id"
+]
+],
+"NPO1.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"NPO2.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"NPO3.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"RTS1.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Trece.es": [
+[
+"orangetv.orange.es",
+"id"
+],
+[
+"movistarplus.es",
+"id"
+]
+],
+"ClanInternacional.es": [
+[
+"movistarplus.es",
+"id"
+]
+],
+"ETB2On.es": [
+[
+"movistarplus.es",
+"id"
+]
+],
+"ETB1On.es": [
+[
+"movistarplus.es",
+"id"
+]
+],
+"ElToroTV.es": [
+[
+"programacion-tv.elpais.com",
+"id"
+],
+[
+"orangetv.orange.es",
+"id"
+]
+],
+"Squirrel.es": [
+[
+"movistarplus.es",
+"id"
+]
+],
+"TelemadridINT.es": [
+[
+"movistarplus.es",
+"id"
+]
+],
+"TVHram.rs": [
+[
+"mtel.ba",
+"id"
+],
+[
+"mtel.ba",
+"id"
+]
+],
+"KurirTV.rs": [
+[
+"mtel.ba",
+"id"
+],
+[
+"mtel.ba",
+"id"
+]
+],
+"RTSSvet.rs": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"mtel.ba",
+"name"
+]
+],
+"RTS1.rs": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"RTS2.rs": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"SOSKanalPlus.rs": [
+[
+"mtel.ba",
+"id"
+]
+],
+"arte.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"7TV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"ApostolTV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"BalatonTV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"EWTNBonumTV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"FehervarTV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"HegyvidekTV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"KaposTV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"PannonTV.rs": [
+[
+"musor.tv",
+"id"
+]
+],
+"ZalaegerszegiTV.hu": [
+[
+"musor.tv",
+"id"
+]
+],
+"MUTV.uk": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"CNBCUK.uk": [
+[
+"mytelly.co.uk",
+"id"
+],
+[
+"tvireland.ie",
+"id"
+]
+],
+"Channels24.ng": [
+[
+"sky.com",
+"id"
+],
+[
+"mytelly.co.uk",
+"id"
+]
+],
+"SanskarUK.in": [
+[
+"mytelly.co.uk",
+"id"
+],
+[
+"tvireland.ie",
+"id"
+],
+[
+"whattowatch.com",
+"id"
+]
+],
+"QVCBeauty.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"mytelly.co.uk",
+"id"
+]
+],
+"QVCExtra.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"mytelly.co.uk",
+"id"
+]
+],
+"QVCStyle.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"mytelly.co.uk",
+"id"
+]
+],
+"CNAInternational.sg": [
+[
+"mytvsuper.com",
+"id"
+]
+],
+"AdriaMusicTelevision.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"neo.io",
+"id"
+]
+],
+"CMCTV.hr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"neo.io",
+"id"
+]
+],
+"ExodusTV.si": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"FolxMusicTelevision.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"KlapeiTambureTV.hr": [
+[
+"neo.io",
+"id"
+]
+],
+"MotorvisionPlus.de": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"OneAdria.de": [
+[
+"neo.io",
+"id"
+]
+],
+"RTRSTV.ba": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"neo.io",
+"id"
+]
+],
+"TrzicTV.si": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"TVJadran.hr": [
+[
+"neo.io",
+"id"
+],
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"CanalMacau.mo": [
+[
+"nostv.pt",
+"id"
+]
+],
+"TVRInternational.ro": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"CCTV1.cn": [
+[
+"nowplayer.now.com",
+"id"
+],
+[
+"nowplayer.now.com",
+"id"
+]
+],
+"ShenzhenSatelliteTV.cn": [
+[
+"nowplayer.now.com",
+"id"
+],
+[
+"nowplayer.now.com",
+"id"
+]
+],
+"TV5MondeStyle.fr": [
+[
+"nowplayer.now.com",
+"id"
+],
+[
+"nowplayer.now.com",
+"id"
+]
+],
+"TeReo.nz": [
+[
+"nzxmltv.com",
+"id"
+],
+[
+"nzxmltv.com",
+"id"
+]
+],
+"WairarapaTV.nz": [
+[
+"nzxmltv.com",
+"id"
+]
+],
+"Channel200.nz": [
+[
+"nzxmltv.com",
+"id"
+]
+],
+"RFDTV.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"TBNInspire.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"CornerstoneTV.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"PositivTV.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"FreeSpeechTV.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"ClassicArtsShowcase.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"CatholicFaithNetwork.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"WLMB.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"News12Westchester.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"TheWordNetwork.us": [
+[
+"sky.com",
+"id"
+],
+[
+"tvpassport.com",
+"name"
+]
+],
+"AXSTV.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"BetterLifeTV.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"AmazingFactsTV.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"UniMas.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"Laff.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"AMGATV.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"StrykTV.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"QVC3.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"Roar.us": [
+[
+"ontvtonight.com",
+"name"
+]
+],
+"MarqueeSportsNetwork.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"HSN2.us": [
+[
+"tvpassport.com",
+"name"
+],
+[
+"ontvtonight.com",
+"name"
+]
+],
+"ABC.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"ontvtonight.com",
+"id"
+]
+],
+"Comet.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"ontvtonight.com",
+"id"
+]
+],
+"BetisTV.es": [
+[
+"orangetv.orange.es",
+"id"
+]
+],
+"SolMusica.es": [
+[
+"programacion-tv.elpais.com",
+"id"
+],
+[
+"orangetv.orange.es",
+"id"
+]
+],
+"AlHadath.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"KSASports1.sa": [
+[
+"sat.tv",
+"id"
+],
+[
+"osn.com",
+"id"
+]
+],
+"MBCMood.sa": [
+[
+"osn.com",
+"id"
+],
+[
+"osn.com",
+"id"
+]
+],
+"SaudiThaqafiyaTV.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"SkyNewsArabia.ae": [
+[
+"sky.com",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"INFAST.nl": [
+[
+"plex.tv",
+"id"
+],
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"SX3.es": [
+[
+"programacion-tv.elpais.com",
+"id"
+]
+],
+"CanalParlamento.es": [
+[
+"programacion-tv.elpais.com",
+"id"
+]
+],
+"TVEInternacionalAsiaOceania.es": [
+[
+"programacion-tv.elpais.com",
+"id"
+]
+],
+"Taroteame.es": [
+[
+"programacion-tv.elpais.com",
+"id"
+]
+],
+"bitMeLatinAmerica.mx": [
+[
+"programacion.tcc.com.uy",
+"id"
+]
+],
+"A7TV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"AgroTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"AlephNews.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"AlfaOmegaTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"Antena1.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"AntenaInternational.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"AntenaStars.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"B1.ro": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"programetv.ro",
+"id"
+]
+],
+"BollywoodClassic.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"Digi24.ro": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"programetv.ro",
+"id"
+]
+],
+"EtnoTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"EuronewsRomania.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"FavoritTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"FilmNow.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"HappyChannel.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"IneditTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"KanalD.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"KissTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"MagicTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"NasulTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"National24Plus.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"NationalTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"PrimaSport4.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"RealitateaPlus.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"RockTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"RomaniaTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"SperantaTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TarafTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TravelMix.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TrinitasTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVR1.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVR2.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVR3.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVRCluj.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVRCraiova.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVRIasi.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVRMoldova.md": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVRTarguMures.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"TVRTimisoara.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"UTV.ro": [
+[
+"programetv.ro",
+"id"
+]
+],
+"RTPMundo.pt": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"BibelTV.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"DMF.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"dlaCiebietv.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"Echo24.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"WDR1Live.de": [
+[
+"sky.com",
+"id"
+],
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"NewTV.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"MunchenTV.de": [
+[
+"sky.com",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"QVC.de": [
+[
+"sky.com",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"Sport1.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"TBNPolska.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"TVASTA.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"TVRegionalnaLubin.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"TVOkazje.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"TVT.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"WPolscePL.pl": [
+[
+"programtv.onet.pl",
+"id"
+]
+],
+"Globovision.ve": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"CanalI.ve": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"LaVozdeMaria.do": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"Venevision.ve": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"TVes.ve": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"VepacoTV.ve": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"ValeTV.ve": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"TVFamilia.ve": [
+[
+"siba.com.co",
+"id"
+],
+[
+"reportv.com.ar",
+"id"
+]
+],
+"BoliviaTV.bo": [
+[
+"reportv.com.ar",
+"id"
+]
+],
+"RiahTV.us": [
+[
+"riahstudio.github.io",
+"id"
+]
+],
+"RTHKTV31.hk": [
+[
+"rthk.hk",
+"id"
+],
+[
+"rthk.hk",
+"id"
+]
+],
+"RTHKTV32.hk": [
+[
+"rthk.hk",
+"id"
+],
+[
+"rthk.hk",
+"id"
+]
+],
+"RTHKTV33.hk": [
+[
+"rthk.hk",
+"id"
+],
+[
+"rthk.hk",
+"id"
+]
+],
+"RTHKTV34.hk": [
+[
+"rthk.hk",
+"id"
+],
+[
+"rthk.hk",
+"id"
+]
+],
+"RTSInfo.ch": [
+[
+"rts.ch",
+"id"
+]
+],
+"RUV.is": [
+[
+"ruv.is",
+"id"
+],
+[
+"sjonvarp.is",
+"id"
+]
+],
+"RUV2.is": [
+[
+"ruv.is",
+"id"
+],
+[
+"sjonvarp.is",
+"id"
+]
+],
+"AlRayyanTV.qa": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlEkhbariya.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"SudanTV.sd": [
+[
+"sat.tv",
+"id"
+]
+],
+"SharjahSports.ae": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlSharqiya.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlSharqiyaNews.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlMayadeenTV.lb": [
+[
+"sat.tv",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"KTV2.kw": [
+[
+"sat.tv",
+"id"
+]
+],
+"QatarTelevision2.qa": [
+[
+"sat.tv",
+"id"
+]
+],
+"AfaqTV.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"AghapyTV.eg": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlGhadTV.eg": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlIttihadTV.lb": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlMahdiTV.us": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlQamarTV.ae": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlSahatTV.ye": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlghadeerTV.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlistiqamaTV.om": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlkarmaTVPraise.us": [
+[
+"sat.tv",
+"id"
+]
+],
+"AmozhgaryTV.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"AngelTV.in": [
+[
+"sat.tv",
+"id"
+],
+[
+"tv.mail.ru",
+"id"
+]
+],
+"AryenTV.se": [
+[
+"sat.tv",
+"id"
+]
+],
+"AsilTV.ir": [
+[
+"sat.tv",
+"id"
+]
+],
+"BahrainInternational.bh": [
+[
+"sat.tv",
+"id"
+]
+],
+"CiraTV.de": [
+[
+"sat.tv",
+"id"
+]
+],
+"CNBCArabiya.ae": [
+[
+"sat.tv",
+"id"
+]
+],
+"FalastiniTV.ps": [
+[
+"sat.tv",
+"id"
+]
+],
+"HalabTodayTV.sy": [
+[
+"sat.tv",
+"id"
+]
+],
+"ImamHusseinTV2.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"IraqFuture.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"JeddahRadio.sa": [
+[
+"sat.tv",
+"id"
+]
+],
+"KoogiTV.eg": [
+[
+"sat.tv",
+"id"
+]
+],
+"Kurdistan24.iq": [
+[
+"sky.com",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"KurdistanTV.iq": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"Kurdsat.iq": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sat.tv",
+"id"
+]
+],
+"MakkahTV.sa": [
+[
+"sat.tv",
+"id"
+],
+[
+"vidio.com",
+"id"
+]
+],
+"ManuChat.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"MBCFM.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"NabaaTV.lb": [
+[
+"sat.tv",
+"id"
+]
+],
+"NogoumFMTV.eg": [
+[
+"sat.tv",
+"id"
+]
+],
+"NourAlKoddass.lb": [
+[
+"sat.tv",
+"id"
+]
+],
+"NourMariam.lb": [
+[
+"sat.tv",
+"id"
+]
+],
+"PalestineToday.ps": [
+[
+"sat.tv",
+"id"
+]
+],
+"PayamTV.iq": [
+[
+"sat.tv",
+"id"
+]
+],
+"PressTV.ir": [
+[
+"sat.tv",
+"id"
+]
+],
+"AlRiyadhRadio.sa": [
+[
+"sat.tv",
+"id"
+]
+],
+"Sat7Arabic.cy": [
+[
+"sat.tv",
+"id"
+]
+],
+"Sat7Kids.cy": [
+[
+"sat.tv",
+"id"
+]
+],
+"SCTV2.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV3.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV4.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV6.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV7.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV9.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV11.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV12.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV13.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV14.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV16.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV18.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"SCTV19.vn": [
+[
+"sctv.com.vn",
+"id"
+]
+],
+"AbdulmajeedAbdullah.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"Aflam.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AlArabiyaBusiness.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AlArabiyaEnglish.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AlArabiyaPrograms.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AlkhuzamaRadio.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AlSaudiyaAlaan.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AlSouriyaTV.sy": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AsharqDiscovery.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"AsharqDocumentary.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"BabAlHara.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"BigTimePlus.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"Fairuz.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"IqraaArabic.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MajidAlMohandis.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"Maraya.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBC1Egypt.eg": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBC1USA.us": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBC3USA.us": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBCDramaUSA.us": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBCMasrUSA.us": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MBCPersia.ae": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MohammedAbdo.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MoviesAction.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"MoviesThriller.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"PanoramaFM.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"RabehSaqer.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"RashidAlMajed.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"Tarab.sa": [
+[
+"shahid.mbc.net",
+"id"
+],
+[
+"shahid.mbc.net",
+"id"
+]
+],
+"RedPlus.co": [
+[
+"siba.com.co",
+"id"
+]
+],
+"AnixePlus.de": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"AugsburgTV.de": [
+[
+"sky.com",
+"id"
+]
+],
+"BRFernsehen.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"DASDING908.de": [
+[
+"sky.com",
+"id"
+]
+],
+"DeluxeDance.de": [
+[
+"sky.com",
+"id"
+]
+],
+"Dokusat.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Handystar.de": [
+[
+"sky.com",
+"id"
+]
+],
+"HopeChannelGerman.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"HSE.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"HSEExtra.de": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"HSETrend.de": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Juwelo.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"MDRFernsehen.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"NDRFernsehen.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ORFSportPlus.at": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"QVCStyle.de": [
+[
+"sky.com",
+"id"
+]
+],
+"QVCZwei.de": [
+[
+"sky.com",
+"id"
+]
+],
+"R9.at": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RadioBremenFernsehen.de": [
+[
+"sky.com",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"rbbFernsehen.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RFO.de": [
+[
+"sky.com",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"RiC.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"RockAntenne.de": [
+[
+"sky.com",
+"id"
+]
+],
+"SachsenEins.de": [
+[
+"sky.com",
+"id"
+]
+],
+"ServusTV.at": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"SRFernsehen.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"SWRFernsehenBadenWurttemberg.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"SWRFernsehenRheinlandPfalz.de": [
+[
+"sky.com",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"TVIngolstadt.de": [
+[
+"sky.com",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"TVMainfranken.de": [
+[
+"sky.com",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"VolksmusikTV.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"WDRFernsehen.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"ZweiMusicTelevision.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"AkaalChannel.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"ATNBanglaUK.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"ChannelS.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"DeenTV.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"DunamisTV.ng": [
+[
+"sky.com",
+"id"
+]
+],
+"FaithWorldTV.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"IslamChannel.uk": [
+[
+"sky.com",
+"id"
+],
+[
+"virgintvgo.virginmedia.com",
+"id"
+]
+],
+"KanshiTV.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"MadaniChannelEnglish.pk": [
+[
+"sky.com",
+"id"
+]
+],
+"MasalaTV.pk": [
+[
+"sky.com",
+"id"
+]
+],
+"MTA1World.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"NoorTV.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"OireachtasTV.ie": [
+[
+"sky.com",
+"id"
+],
+[
+"tvireland.ie",
+"id"
+]
+],
+"PanjabTV.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"SangatTV.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"SkyNews.ie": [
+[
+"sky.com",
+"id"
+]
+],
+"TakbeerTV.uk": [
+[
+"sky.com",
+"id"
+]
+],
+"AlIraqiaNews.iq": [
+[
+"sky.com",
+"id"
+]
+],
+"AlJazeeraMubasher.qa": [
+[
+"sky.com",
+"id"
+]
+],
+"BeJoykids.it": [
+[
+"sky.com",
+"id"
+]
+],
+"CameradeiDeputati.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"Juwelo.it": [
+[
+"sky.com",
+"id"
+]
+],
+"KissKissTV.it": [
+[
+"sky.com",
+"id"
+]
+],
+"LaCTV.it": [
+[
+"sky.com",
+"id"
+]
+],
+"OrlerTV.it": [
+[
+"sky.com",
+"id"
+]
+],
+"PadrePioTV.it": [
+[
+"sky.com",
+"id"
+]
+],
+"ParolediVita.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"QVC.it": [
+[
+"sky.com",
+"id"
+],
+[
+"superguidatv.it",
+"id"
+]
+],
+"RadioZeta.it": [
+[
+"sky.com",
+"id"
+]
+],
+"RDSSocialTV.it": [
+[
+"sky.com",
+"id"
+]
+],
+"RTL1025Caliente.it": [
+[
+"sky.com",
+"id"
+]
+],
+"SenderNeuJerusalem.de": [
+[
+"sky.com",
+"id"
+]
+],
+"UniNettunoUniversityTV.it": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"sky.com",
+"id"
+]
+],
+"VaticanMedia.va": [
+[
+"sky.com",
+"id"
+]
+],
+"QVC.jp": [
+[
+"tvguide.myjcom.jp",
+"id"
+],
+[
+"skyperfectv.co.jp",
+"id"
+]
+],
+"ShopChannel.jp": [
+[
+"tvguide.myjcom.jp",
+"id"
+],
+[
+"skyperfectv.co.jp",
+"id"
+]
+],
+"LazioStyleChannel.it": [
+[
+"superguidatv.it",
+"id"
+]
+],
+"TAPSports.ph": [
+[
+"tapdmv.com",
+"id"
+]
+],
+"PremierSports.ph": [
+[
+"tapdmv.com",
+"id"
+]
+],
+"PremierSports2.ph": [
+[
+"tapdmv.com",
+"id"
+]
+],
+"7XMusic.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"ABCNews.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"AnandTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"AnjanTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"APN.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"AwakeningTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"BhaktiSagar.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"BHIChannel.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"BSTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"CnewsBharat.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"CalvaryTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"DDJharkhand.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"DharsanTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"EkamraBharatOdia.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"FashionTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"FatehTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"FirstIndiaNews.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"FoodFood.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"GangaurTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"GlobalIndia.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"HeadlinesTripura.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"IN24News.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"IndiaDailyLive.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"IndiaNewsGujarati.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"IndiaNewsPunjabHimachal.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"IndiaVoice.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"JantantraTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"KappaTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"KashishNews.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"KBCNews.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"MahotsavTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"Media9.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"NandighoshaTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"NEBharat24.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"News11.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"News21.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"NewsNation81.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"NewsTVIndia.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"NewsXWorld.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"NijamTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"NireekshanaTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"NKTV24x7.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"PeppersTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"PrimeAsiaTV.ca": [
+[
+"tataplay.com",
+"id"
+]
+],
+"PublicFirst.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"RDXGoa.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"RealNewsKerala.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"RongeenTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SadhnaNewsMadhyaPradeshChhattisgarh.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SadhnaPlusNews.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SadvidyaTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SamacharPlus24x7.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SanaPlus.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SanaTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SharnamTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"ShekinahTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SiriKannadaAllTime.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"SankaraTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SristiTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"SubinTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SuriyanTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SVBC3.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SwadeshNews.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"SwarajExpressSMBC.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"TopNewsMarathi.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"TV13Gujarati.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"UltimateTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"VandeBharatNews.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"VanithaTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"VendharTV.in": [
+[
+"tataplay.com",
+"id"
+]
+],
+"ZeeKannadaNews.in": [
+[
+"tataplay.com",
+"id"
+],
+[
+"zee5.com",
+"id"
+]
+],
+"VillageTV.in": [
+[
+"tataplay.com",
+"name"
+]
+],
+"SRFinfo.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"TeleM1.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"TeleZuri.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"TVEInternacionalEurope.es": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"CanalAlphaNeuchatel.ch": [
+[
+"teleboy.ch",
+"id"
+]
+],
+"TeleTicino.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Carac1.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"TVM3.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Carac5.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Canal9.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"WeltderWunderTV.de": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Carac3.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"Carac2.ch": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"teleboy.ch",
+"id"
+]
+],
+"CanalAlphaJura.ch": [
+[
+"teleboy.ch",
+"id"
+]
+],
+"Kanal7Avrupa.tr": [
+[
+"teleboy.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"KanaalZ.be": [
+[
+"telenet.tv",
+"id"
+]
+],
+"QMusic.be": [
+[
+"telenet.tv",
+"id"
+]
+],
+"RadioContact.be": [
+[
+"telenet.tv",
+"id"
+]
+],
+"TheIsraeliNetwork.il": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"YleTV1.fi": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"teliatv.ee",
+"id"
+]
+],
+"YleTV2.fi": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"teliatv.ee",
+"id"
+]
+],
+"SVT1.se": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"tv24.se",
+"id"
+]
+],
+"SVT2.se": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"tv24.se",
+"id"
+]
+],
+"ETV.ee": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"teliatv.ee",
+"id"
+]
+],
+"ETV2.ee": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"teliatv.ee",
+"id"
+]
+],
+"LifeTV.ee": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"teliatv.ee",
+"id"
+]
+],
+"TaevasTV7.fi": [
+[
+"teliatv.ee",
+"id"
+]
+],
+"ETVPlus.ee": [
+[
+"teliatv.ee",
+"id"
+],
+[
+"teliatv.ee",
+"id"
+]
+],
+"Nelonen.fi": [
+[
+"tv.nu",
+"id"
+],
+[
+"telkussa.fi",
+"id"
+]
+],
+"YleTeemaFem.fi": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"Jim.fi": [
+[
+"telkussa.fi",
+"id"
+],
+[
+"telsu.fi",
+"id"
+]
+],
+"Liv.fi": [
+[
+"telkussa.fi",
+"id"
+],
+[
+"telsu.fi",
+"id"
+]
+],
+"TaivasTV7.fi": [
+[
+"telkussa.fi",
+"id"
+]
+],
+"Hero.fi": [
+[
+"telkussa.fi",
+"id"
+],
+[
+"telsu.fi",
+"id"
+]
+],
+"Eveo.fi": [
+[
+"telsu.fi",
+"id"
+]
+],
+"BRT1.cy": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"turksatkablo.com.tr",
+"id"
+]
+],
+"Tivi6.tr": [
+[
+"tvplus.com.tr",
+"id"
+],
+[
+"turksatkablo.com.tr",
+"id"
+]
+],
+"CNBCe.tr": [
+[
+"turksatkablo.com.tr",
+"id"
+]
+],
+"TV41.tr": [
+[
+"turksatkablo.com.tr",
+"id"
+]
+],
+"ViaATV.mq": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"BX1.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"Telesambre.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"CanalZoom.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"TeleMB.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"ACTV.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"Bouke.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"Vedia.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"TVLux.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+],
+[
+"tv.post.lu",
+"id"
+]
+],
+"CanalZ.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"Notele.be": [
+[
+"tv-programme.telecablesat.fr",
+"id"
+]
+],
+"KTV.at": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"web.magentatv.de",
+"id"
+]
+],
+"MaxTV.ch": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"PowerTurkTV.tr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"RIKSat.cy": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"RudawTV.iq": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"Telenova.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"Carac4.ch": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"AntennaTre.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"EspansioneTV.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"RTRSplus.ba": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"ZICOTV.rs": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"OneMusicTelevision.de": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"GOTVCanale163.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"TVSyri.xk": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"TV21.mk": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"SportitaliaSolocalcio.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"BikeChannel.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"BomCine.es": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"TrentinoTV.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"ImmaculataTV.ch": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"PixelTV.ua": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"RhoneTV.ch": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"HellenicParliamentTV.gr": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"Parlamentsfernsehen1.de": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"Rete55.it": [
+[
+"tv.blue.ch",
+"id"
+]
+],
+"NOVO19.fr": [
+[
+"tv.blue.ch",
+"id"
+],
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"AnhuiTV.cn": [
+[
+"visionplus.id",
+"id"
+],
+[
+"visionplus.id",
+"id"
+]
+],
+"CCTV5Plus.cn": [
+[
+"tv.cctv.com",
+"id"
+]
+],
+"CCTV6.cn": [
+[
+"tv.cctv.com",
+"id"
+]
+],
+"GuizhouTV.cn": [
+[
+"tv.cctv.com",
+"id"
+]
+],
+"HebeiTV.cn": [
+[
+"tv.cctv.com",
+"id"
+]
+],
+"QinghaiTV.cn": [
+[
+"tv.cctv.com",
+"id"
+]
+],
+"XizangTVChinese.cn": [
+[
+"tv.cctv.com",
+"id"
+]
+],
+"XizangTVTibetan.cn": [
+[
+"tv.cctv.com",
+"id"
+]
+],
+"CodeFashionTV.bg": [
+[
+"tv.dir.bg",
+"id"
+]
+],
+"CodeHealthTV.bg": [
+[
+"tv.dir.bg",
+"id"
+]
+],
+"BNT1.bg": [
+[
+"tv.dir.bg",
+"id"
+]
+],
+"Eurocom.bg": [
+[
+"tv.dir.bg",
+"id"
+]
+],
+"TV1.bg": [
+[
+"tv.dir.bg",
+"id"
+]
+],
+"BNT3.bg": [
+[
+"tv.dir.bg",
+"id"
+]
+],
+"BNT2.bg": [
+[
+"tv.dir.bg",
+"id"
+]
+],
+"ReTV.lv": [
+[
+"tv.lv",
+"id"
+]
+],
+"360.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"KinoTV.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Moskva24.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"MoskvaDoveriye.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Russia1.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"ShansonTV.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"Solnce.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"SONGTVRussia.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"TNVTatarstan.ru": [
+[
+"tv.mail.ru",
+"id"
+]
+],
+"ExitosaTV.pe": [
+[
+"tv.movistar.com.pe",
+"id"
+]
+],
+"RPPTV.pe": [
+[
+"tv.movistar.com.pe",
+"id"
+]
+],
+"ATGLive.se": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"DR1.dk": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"DR2.dk": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"DRRamasjang.dk": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"HorseCountryTV.uk": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"Kunskapskanalen.se": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"NRK1.no": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"NRK2.no": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"NRK3.no": [
+[
+"tv24.se",
+"id"
+],
+[
+"tv.nu",
+"id"
+]
+],
+"RTLZwee.lu": [
+[
+"tv.post.lu",
+"id"
+]
+],
+"eldoTV.lu": [
+[
+"tv.post.lu",
+"id"
+]
+],
+"SWRFernsehenHD.de": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"TV78.fr": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"TVMInternacional.mz": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"OTV.lb": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"ILTV.fr": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"viaTelePaese.fr": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"UnionTV.py": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"OneNationTV.sn": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"CannesLerinsTV.fr": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"PuissanceTV.fr": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"SyriaTV.sy": [
+[
+"tv.sfr.fr",
+"id"
+]
+],
+"Channel7.th": [
+[
+"tv.trueid.net",
+"id"
+]
+],
+"Channel8.th": [
+[
+"tv.trueid.net",
+"id"
+]
+],
+"NBT2HD.th": [
+[
+"tv.trueid.net",
+"id"
+]
+],
+"RamaChannel.th": [
+[
+"tv.trueid.net",
+"name"
+]
+],
+"NRKSuper.no": [
+[
+"tv24.se",
+"id"
+]
+],
+"SVTBarnSVT24.se": [
+[
+"tv24.se",
+"id"
+]
+],
+"OTV.hr": [
+[
+"tv2go.t-2.net",
+"id"
+]
+],
+"Gong.fr": [
+[
+"tvcesoir.fr",
+"id"
+]
+],
+"AT5.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"OmroepBrabant.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"RTVDrenthe.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"OmroepFlevoland.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"OmroepGelderland.nl": [
+[
+"ziggogo.tv",
+"id"
+],
+[
+"tvgids.nl",
+"id"
+]
+],
+"L1TV.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"NDRFernsehenInternational.de": [
+[
+"tvgids.nl",
+"id"
+]
+],
+"OmropFryslan.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"RTVOost.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"RTVRijnmond.nl": [
+[
+"ziggogo.tv",
+"id"
+],
+[
+"tvgids.nl",
+"id"
+]
+],
+"RTVUtrecht.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"OmroepZeeland.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"Univision.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvguide.com",
+"id"
+]
+],
+"CBS.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvguide.com",
+"id"
+]
+],
+"MNT.us": [
+[
+"tvguide.com",
+"id"
+]
+],
+"Fox.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvguide.com",
+"id"
+]
+],
+"PBS.us": [
+[
+"tvguide.com",
+"id"
+]
+],
+"NBC.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvguide.com",
+"id"
+]
+],
+"TheWeatherChannel.us": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvguide.com",
+"id"
+]
+],
+"TV5MondePacific.fr": [
+[
+"tvguide.myjcom.jp",
+"id"
+]
+],
+"GSTV.jp": [
+[
+"tvguide.myjcom.jp",
+"id"
+]
+],
+"BNNBloomberg.ca": [
+[
+"tvhebdo.com",
+"id"
+]
+],
+"CPACEnglish.ca": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvhebdo.com",
+"id"
+]
+],
+"LCN.ca": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvhebdo.com",
+"id"
+]
+],
+"IciRDI.ca": [
+[
+"tvpassport.com",
+"id"
+],
+[
+"tvhebdo.com",
+"id"
+]
+],
+"TSC.ca": [
+[
+"tvhebdo.com",
+"id"
+]
+],
+"AceTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"AWEPlus.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"BerksCommunityTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"BetterHealthTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"Create.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"DiyaTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"FaithTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"FunRoads.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"GemShoppingNetwork.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"iHolyfieldTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"LocalNow.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"MegaTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"NRBTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"ShalomWorld.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"SmartLifeStyleTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"TheCountryNetwork.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"TheWalkTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"TVQuisqueya.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"VideoMixTV.us": [
+[
+"tvpassport.com",
+"name"
+]
+],
+"Charge.us": [
+[
+"tvpassport.com",
+"id"
+]
+],
+"CP24.ca": [
+[
+"tvpassport.com",
+"id"
+]
+],
+"LegislativeAssemblyofOntario.ca": [
+[
+"tvpassport.com",
+"id"
+]
+],
+"TBN.us": [
+[
+"tvpassport.com",
+"id"
+]
+],
+"TheNest.us": [
+[
+"tvpassport.com",
+"id"
+]
+],
+"WorldChannel.us": [
+[
+"tvpassport.com",
+"id"
+]
+],
+"ASTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"CiftciTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"Kanal23.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"Kanal26.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"KanalV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"AdaTV.cy": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"MeltemTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"MinikaCocuk.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"Number1Damar.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"Number1TV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"PowerTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"SemerkandTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TRTDiyanetCocuk.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"TurkHaberTV.tr": [
+[
+"tvplus.com.tr",
+"id"
+]
+],
+"VantageMusic.ee": [
+[
+"vantagetv.ee",
+"id"
+]
+],
+"VantageDance.ee": [
+[
+"vantagetv.ee",
+"id"
+]
+],
+"VantageRock.ee": [
+[
+"vantagetv.ee",
+"id"
+]
+],
+"VantageClassic.ee": [
+[
+"vantagetv.ee",
+"id"
+]
+],
+"RealMadridTVEnglish.es": [
+[
+"vidio.com",
+"id"
+]
+],
+"Klara.be": [
+[
+"vrt.be",
+"id"
+]
+],
+"MNM.be": [
+[
+"vrt.be",
+"id"
+]
+],
+"Radio1.be": [
+[
+"vrt.be",
+"id"
+]
+],
+"Radio2.be": [
+[
+"vrt.be",
+"id"
+]
+],
+"StuBru.be": [
+[
+"vrt.be",
+"id"
+]
+],
+"AutenticHistory.de": [
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"AutenticTravel.de": [
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"CNAOriginals.sg": [
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"InTrouble.nl": [
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"ShiftTV.hr": [
+[
+"watch.whaletvplus.com",
+"id"
+]
+],
+"TVSClassicSports.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSBoxing.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSTurbo.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSTavern.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSNostalgia.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSWomenSports.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSMainstreet.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSFlashbackNetwork.us": [
+[
+"watchyour.tv",
+"name"
+]
+],
+"TVSHiTops.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSDriveInMovie.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSClassicMovies.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSWesternMovie.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSNostalgiaMovies.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSHollywoodHistory.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSTallyHo.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSSelectNetwork.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSComedyNetwork.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSQuizShowNetwork.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSBowlingNetwork.us": [
+[
+"watchyour.tv",
+"name"
+]
+],
+"TVSPinballNetwork.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSConsumerDirect.us": [
+[
+"watchyour.tv",
+"name"
+]
+],
+"TVSFilmNoirNetwork.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSCipherNetwork.us": [
+[
+"watchyour.tv",
+"id"
+]
+],
+"TVSTalkNetwork.us": [
+[
+"watchyour.tv",
+"name"
+]
+],
+"TVSVintageNetwork.us": [
+[
+"watchyour.tv",
+"name"
+]
+],
+"HyundaiHomeShopping.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"HyundaiHomeShoppingPlusShop.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"GSShop.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"GSMyShop.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"ShinsegaeTVShopping.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"ShoppingNT.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"LotteHomeShopping.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"LotteOneTV.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"NSHomeShopping.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"NSShopPlus.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"EBS1TV.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"EBSKids.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"EBS2TV.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"BTNTV.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"KShopping.kr": [
+[
+"wavve.com",
+"id"
+]
+],
+"AlexBerlin.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"AllgauTV.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"AltenburgTV.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"BadenTV.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"FrankenFernsehen.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"Hamburg1.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"Lausitzwelle.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"NiederbayernTVDeggendorfStraubing.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"NiederbayernTVLandshut.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"NiederbayernTVPassau.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"NRWision.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"OberpfalzTV.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"OFTVOffenbach.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"OK4.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"OK54.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"OKWeinstrasseNeustadt.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"RFH.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"SachsenFernsehenChemnitz.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"SachsenFernsehenDresden.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"SachsenFernsehenLeipzig.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"SalveTV.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"TVA.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"TVOberfranken.de": [
+[
+"web.magentatv.de",
+"id"
+]
+],
+"OmroepHulst.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"SchieTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"NOOSTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"RN7.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"WOS.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"OmroepOnsWestBrabant.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"VechtdalTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"StreekTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"NH.nl": [
+[
+"webtv.delta.nl",
+"id"
+],
+[
+"ziggogo.tv",
+"id"
+]
+],
+"Regio90TV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"RadioAalsmeerTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"BR6TV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"AltenaTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"AssenTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"FeelGoodTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"IdeaalTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"ML5TV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"RTVRijnstreekTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"LansingerlandTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"OmroepTilburg.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"OPENRotterdamTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"LOETV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"RTV1.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"LONTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"OmroepVenlo.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"RTVVeluwezoomTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"DTVOssBernheze.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"SirisTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"RTVHorizon.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"OmroepMeierijstad.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"RTVPurmerend.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"OOGTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"A1TV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"StudioRheden.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"LangstraatTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"KempenTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"Studio040TV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"HTRTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"OmroepCentraalTV.nl": [
+[
+"webtv.delta.nl",
+"id"
+]
+],
+"Newsy.us": [
+[
+"xumo.tv",
+"id"
+]
+],
+"TVZimbo.ao": [
+[
+"zap.co.ao",
+"id"
+]
+],
+"ZeeAflam.ae": [
+[
+"zee5.com",
+"id"
+]
+],
+"OmroepWest.nl": [
+[
+"ziggogo.tv",
+"id"
+]
+],
+"RTVNoord.nl": [
+[
+"ziggogo.tv",
+"id"
+]
+],
+"MNB.mn": [
+[
+"zuragt.mn",
+"id"
+]
+],
+"MNBSport.mn": [
+[
+"zuragt.mn",
+"id"
+]
+],
+"MNBMongoliinMedee.mn": [
+[
+"zuragt.mn",
+"id"
+]
+]
+},
+"countries": {
+"IN": [
+423,
+673
+],
+"US": [
+193,
+526
+],
+"DE": [
+96,
+148
+],
+"FR": [
+77,
+106
+],
+"IT": [
+65,
+220
+],
+"TR": [
+64,
+143
+],
+"NL": [
+63,
+134
+],
+"RU": [
+63,
+163
+],
+"GB": [
+53,
+90
+],
+"SA": [
+42,
+56
+],
+"RO": [
+41,
+135
+],
+"BR": [
+34,
+158
+],
+"ES": [
+34,
+198
+],
+"TH": [
+32,
+55
+],
+"PL": [
+20,
+45
+],
+"ID": [
+20,
+54
+],
+"IQ": [
+19,
+52
+],
+"BE": [
+19,
+31
+],
+"AE": [
+19,
+36
+],
+"UA": [
+18,
+72
+],
+"CH": [
+18,
+26
+],
+"AU": [
+17,
+35
+],
+"KR": [
+16,
+53
+],
+"CA": [
+16,
+59
+],
+"CO": [
+15,
+93
+],
+"CN": [
+15,
+44
+],
+"IL": [
+14,
+74
+],
+"MX": [
+13,
+124
+],
+"AR": [
+13,
+141
+],
+"VN": [
+13,
+54
+],
+"CL": [
+11,
+183
+],
+"HU": [
+11,
+60
+],
+"CZ": [
+11,
+23
+],
+"RS": [
+11,
+26
+],
+"SG": [
+10,
+12
+],
+"SK": [
+10,
+16
+],
+"FI": [
+10,
+17
+],
+"VE": [
+9,
+63
+],
+"LB": [
+9,
+25
+],
+"QA": [
+9,
+15
+],
+"HN": [
+9,
+74
+],
+"MK": [
+9,
+21
+],
+"NZ": [
+9,
+10
+],
+"PE": [
+8,
+158
+],
+"DO": [
+8,
+216
+],
+"KZ": [
+8,
+15
+],
+"BG": [
+8,
+22
+],
+"AT": [
+8,
+26
+],
+"EE": [
+8,
+18
+],
+"HR": [
+8,
+13
+],
+"GE": [
+7,
+10
+],
+"LT": [
+7,
+12
+],
+"CR": [
+7,
+54
+],
+"EG": [
+7,
+13
+],
+"SE": [
+6,
+11
+],
+"XK": [
+6,
+9
+],
+"CY": [
+5,
+13
+],
+"PT": [
+5,
+26
+],
+"MD": [
+5,
+18
+],
+"OM": [
+5,
+5
+],
+"EC": [
+5,
+70
+],
+"ZA": [
+5,
+16
+],
+"PR": [
+5,
+25
+],
+"NO": [
+5,
+9
+],
+"JP": [
+5,
+10
+],
+"HK": [
+5,
+6
+],
+"BY": [
+4,
+11
+],
+"IR": [
+4,
+25
+],
+"PY": [
+4,
+49
+],
+"SV": [
+4,
+27
+],
+"SY": [
+4,
+7
+],
+"IE": [
+4,
+11
+],
+"LV": [
+4,
+7
+],
+"MA": [
+3,
+6
+],
+"AL": [
+3,
+12
+],
+"PH": [
+3,
+9
+],
+"KG": [
+3,
+6
+],
+"LU": [
+3,
+11
+],
+"DK": [
+3,
+8
+],
+"MQ": [
+3,
+6
+],
+"MN": [
+3,
+4
+],
+"PK": [
+2,
+51
+],
+"NG": [
+2,
+52
+],
+"PS": [
+2,
+15
+],
+"JO": [
+2,
+11
+],
+"GT": [
+2,
+41
+],
+"AZ": [
+2,
+14
+],
+"AM": [
+2,
+3
+],
+"BH": [
+2,
+5
+],
+"BA": [
+2,
+11
+],
+"UY": [
+2,
+5
+],
+"KW": [
+2,
+11
+],
+"TN": [
+2,
+4
+],
+"SI": [
+2,
+4
+],
+"IS": [
+2,
+4
+],
+"MT": [
+2,
+3
+],
+"MC": [
+2,
+3
+],
+"UG": [
+1,
+26
+],
+"CI": [
+1,
+18
+],
+"SN": [
+1,
+15
+],
+"GR": [
+1,
+54
+],
+"CM": [
+1,
+14
+],
+"LK": [
+1,
+18
+],
+"YE": [
+1,
+4
+],
+"DZ": [
+1,
+5
+],
+"BO": [
+1,
+70
+],
+"CD": [
+1,
+10
+],
+"NI": [
+1,
+16
+],
+"MO": [
+1,
+6
+],
+"ML": [
+1,
+3
+],
+"SD": [
+1,
+2
+],
+"GY": [
+1,
+4
+],
+"GP": [
+1,
+4
+],
+"AO": [
+1,
+3
+],
+"MY": [
+1,
+3
+],
+"MZ": [
+1,
+7
+],
+"SM": [
+1,
+2
+],
+"ME": [
+1,
+5
+],
+"VA": [
+1,
+1
+],
+"AF": [
+0,
+14
+],
+"KE": [
+0,
+36
+],
+"MM": [
+0,
+14
+],
+"SX": [
+0,
+6
+],
+"TG": [
+0,
+10
+],
+"ET": [
+0,
+3
+],
+"GH": [
+0,
+11
+],
+"GN": [
+0,
+9
+],
+"LY": [
+0,
+3
+],
+"TM": [
+0,
+8
+],
+"BD": [
+0,
+21
+],
+"AD": [
+0,
+1
+],
+"KH": [
+0,
+21
+],
+"SO": [
+0,
+5
+],
+"AW": [
+0,
+11
+],
+"TT": [
+0,
+8
+],
+"TJ": [
+0,
+14
+],
+"TW": [
+0,
+8
+],
+"CG": [
+0,
+4
+],
+"BJ": [
+0,
+11
+],
+"UZ": [
+0,
+5
+],
+"JM": [
+0,
+8
+],
+"BQ": [
+0,
+4
+],
+"CW": [
+0,
+5
+],
+"LA": [
+0,
+6
+],
+"RW": [
+0,
+6
+],
+"PA": [
+0,
+20
+],
+"BI": [
+0,
+3
+],
+"BF": [
+0,
+6
+],
+"NP": [
+0,
+7
+],
+"LC": [
+0,
+2
+],
+"BB": [
+0,
+1
+],
+"VG": [
+0,
+2
+],
+"MV": [
+0,
+9
+],
+"TZ": [
+0,
+5
+],
+"NE": [
+0,
+4
+],
+"ER": [
+0,
+1
+],
+"BZ": [
+0,
+2
+],
+"BS": [
+0,
+3
+],
+"HT": [
+0,
+9
+],
+"KP": [
+0,
+3
+],
+"SL": [
+0,
+1
+],
+"MW": [
+0,
+1
+],
+"NA": [
+0,
+2
+],
+"PG": [
+0,
+1
+],
+"KN": [
+0,
+3
+],
+"AG": [
+0,
+1
+],
+"CU": [
+0,
+1
+],
+"GM": [
+0,
+1
+],
+"EH": [
+0,
+1
+],
+"BN": [
+0,
+2
+],
+"MR": [
+0,
+1
+],
+"SR": [
+0,
+2
+],
+"GQ": [
+0,
+2
+],
+"GU": [
+0,
+2
+],
+"VC": [
+0,
+1
+],
+"GF": [
+0,
+1
+],
+"TD": [
+0,
+1
+],
+"CV": [
+0,
+1
+],
+"WS": [
+0,
+1
+],
+"ZW": [
+0,
+1
+]
+}
+}
